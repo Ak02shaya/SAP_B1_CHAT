@@ -3,7 +3,7 @@ import re
 import requests
 from datetime import datetime
 from dotenv import load_dotenv
-from config import CONV_SELECT_URL, CONV_INSERT_URL, LIVE_QUERY_URL, DB_API_KEY
+from config import CONV_SELECT_URL, CONV_INSERT_URL, DB_API_KEY
 
 
 load_dotenv()
@@ -26,10 +26,11 @@ def get_next_chat_id(u_id: int) -> int:
     WHERE "U_ID" = {int(u_id)}
     """
     try:
-        response = requests.post(
-            LIVE_QUERY_URL,
+        response = requests.get(
+            CONV_SELECT_URL,
             headers=HEADERS,
-            data=sql.strip().encode("utf-8"),
+            params={"query": sql},
+            #data=sql.strip().encode("utf-8"),
             timeout=30,
         )
         response.raise_for_status()
@@ -39,6 +40,31 @@ def get_next_chat_id(u_id: int) -> int:
             return int(rows[0].get("NEXT_CHAT_ID", 1))
     except Exception as e:
         print(f"get_next_chat_id error: {e}")
+    return 1
+
+def get_next_ques_id(u_id: int, chat_id: int) -> int:
+    """Fetches MAX(QUES_ID) from SAP HANA and returns + 1 (returns 1 if NULL/no rows)."""
+    sql = (
+        f'SELECT MAX("QUES_ID") AS "MAX_QUES_ID" '
+        f'FROM "{HANA_USER_SCHEMA}"."{CONV_TABLE}" '
+        f'WHERE "U_ID" = {int(u_id)} AND "CHAT_ID" = {int(chat_id)}'
+    )
+    try:
+        response = requests.get(
+            CONV_SELECT_URL,
+            headers=HEADERS,
+            params={"query": sql},
+            #data=sql.encode("utf-8"),
+            timeout=30,
+        )
+        response.raise_for_status()
+        data = response.json()
+        rows = data if isinstance(data, list) else data.get("value", data.get("results", data.get("data", [])))
+        if rows and isinstance(rows, list):
+            max_id = rows[0].get("MAX_QUES_ID")
+            return int(max_id or 0) + 1
+    except Exception as e:
+        print(f"get_next_ques_id error: {e}", flush=True)
     return 1
 
 FILLER_PREFIXES = re.compile(
@@ -73,44 +99,50 @@ def extract_chat_title(question: str, max_words: int = 6, max_chars: int = 45 ) 
 
 def get_conversation_history(u_id: int, chat_id: int, n: int | None = None) -> list[dict]:
     """
-    Fetches the last N pairs (N * 2 rows) strictly for this U_ID and CHAT_ID.
-    User 1 (U_ID=1) can never read User 2's (U_ID=2) rows.
+    Fetches the last N pairs (N * 2 rows) strictly for this U_ID and CHAT_ID using SQL,
+    then sorts them oldest -> newest so Claude reads the conversation in order.
     """
     row_limit = (n if n is not None else DEFAULT_CONTEXT_N) * 2
-    payload = {
-        "table": f"{HANA_USER_SCHEMA}.{CONV_TABLE}",
-        "U_ID": u_id,
-        "CHAT_ID": chat_id,
-        "limit": row_limit,
-    }
-    # GET uses params= (query string)
-    resp = requests.get(CONV_SELECT_URL, params=payload, headers=HEADERS, timeout=15)
-    if resp.status_code != 200:
-        print("GetLastDetails Error:", resp.status_code, resp.text, flush=True)
-    #resp = requests.get(CONV_SELECT_URL, json=payload, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
+    if row_limit <= 0:
+        return []
 
-    #rows = data if isinstance(data, list) else data.get("data", data.get("results", []))
-    # Sort oldest -> newest so Claude reads the conversation in order
-    #rows.sort(key=lambda r: (r.get("QUES_ID", 0), 0 if str(r.get("ROLE", "")).lower() == "user" else 1))
-    #return rows[-row_limit:] if row_limit > 0 else []
-    # Debug log so you can see the exact response structure in your terminal
-    print(f"\n[HISTORY FETCH] u_id={u_id}, chat_id={chat_id} -> raw response: {str(data)[:400]}", flush=True)
+    sql = (
+        f'SELECT "QUES_ID", "ROLE", "CONTEXT", "CHAT_TITLE" '
+        f'FROM "{HANA_USER_SCHEMA}"."{CONV_TABLE}" '
+        f'WHERE "U_ID" = {int(u_id)} AND "CHAT_ID" = {int(chat_id)} '
+        f'ORDER BY "QUES_ID" DESC, CASE WHEN LOWER("ROLE") = \'assistant\' THEN 1 ELSE 2 END ASC '
+        f'LIMIT {int(row_limit)}'
+    )
+    try:
+        resp = requests.get(
+            CONV_SELECT_URL,
+            headers=HEADERS,
+            params={"query": sql},
+            #data=sql.encode("utf-8"),
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            print("GetLastDetails Error:", resp.status_code, resp.text, flush=True)
+        resp.raise_for_status()
+        data = resp.json()
 
-    if isinstance(data, list):
-        rows = data
-    else:
-        rows = data.get("data") or data.get("results") or data.get("value") or []
+        print(f"\n[HISTORY FETCH] u_id={u_id}, chat_id={chat_id} -> raw response: {str(data)[:400]}", flush=True)
 
-    # Sort oldest -> newest (handles both UPPERCASE and camelCase keys)
-    def sort_key(r):
-        q_id = r.get("QUES_ID") or r.get("questionID") or r.get("ques_id") or 0
-        role = str(r.get("ROLE") or r.get("role") or "").lower()
-        return (int(q_id), 0 if role == "user" else 1)
+        if isinstance(data, list):
+            rows = data
+        else:
+            rows = data.get("data") or data.get("results") or data.get("value") or []
 
-    rows.sort(key=sort_key)
-    return rows[-row_limit:] if row_limit > 0 else []
+        def sort_key(r):
+            q_id = r.get("QUES_ID") or r.get("questionID") or r.get("ques_id") or 0
+            role = str(r.get("ROLE") or r.get("role") or "").lower()
+            return (int(q_id), 0 if role == "user" else 1)
+
+        rows.sort(key=sort_key)
+        return rows
+    except Exception as e:
+        print(f"get_conversation_history error: {e}", flush=True)
+        return []
 
 
 def build_context_messages(u_id: int, chat_id: int, current_question: str, n: int | None = None) -> list[dict]:
@@ -119,11 +151,13 @@ def build_context_messages(u_id: int, chat_id: int, current_question: str, n: in
     messages = []
 
     for row in rows:
-        role = str(row.get("ROLE") or "user").lower()
-        context = row.get("CONTEXT") or ""
-        messages.append({"role": role, "content": context})
+        role = str(row.get("ROLE") or row.get("role") or "user").lower()
+        context = row.get("CONTEXT") or row.get("context") or ""
+        if context.strip():
+            messages.append({"role": role, "content": context})
 
     messages.append({"role": "user", "content": current_question})
+    print(f"[CONTEXT SENT TO CLAUDE] {len(messages)} messages (prior={len(messages)-1})", flush=True)
     return messages
     
 
@@ -141,30 +175,8 @@ def insert_conversation_turn(
     Returns the CHAT_TITLE so the session can reuse it for subsequent questions.
     """
     title = chat_title if (chat_title and ques_id > 1) else extract_chat_title(question)
-    #sql_text = (sql_query or "").strip()
     sql_text = (sql_query or "").strip() or "N/A"
     
-    #rows = [
-     #   {
-      #      "table": f"{HANA_USER_SCHEMA}.{CONV_TABLE}",
-       #     "U_ID": u_id,
-        #    "CHAT_ID": chat_id,
-         ##  "QUES_ID": ques_id,
-           # "ROLE": "user",
-            #"CONTEXT": question,
-           # "CREATED_AT": created_at,
-        #},
-        #{
-         #   "table": f"{HANA_USER_SCHEMA}.{CONV_TABLE}",
-          #  "U_ID": u_id,
-           # "CHAT_ID": chat_id,
-            #"CHAT_TITLE": title,
-            #"QUES_ID": ques_id,
-            #"ROLE": "assistant",
-            #"CONTEXT": summary,
-            #"CREATED_AT": created_at,
-        #},
-    #]
     rows = [
         {
             "chatId": str(chat_id),
@@ -187,13 +199,6 @@ def insert_conversation_turn(
         },
     ]
 
-    for payload in rows:
-        print("\n" + "=" * 55, flush=True)
-        print(f"  INSERTING ROW ({payload['role'].upper()})", flush=True)
-        print("=" * 55, flush=True)
-        for key, value in payload.items():
-            print(f"  {key:<12}: {value}", flush=True)
-        print("-" * 55, flush=True)
 
     for payload in rows:
         #resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)

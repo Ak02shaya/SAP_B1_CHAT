@@ -20,6 +20,7 @@ from conversation_cache import (
     build_context_messages,
     insert_conversation_turn,
     get_next_chat_id,
+    get_next_ques_id,
 )
 
 from excel_exporter import router as excel_router
@@ -691,15 +692,16 @@ FORMATTING RULES (all answers):
                         yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
 
                     # Save turns into conversation cache so future follow-up questions retain context
+                    current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
                     saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
-                        ques_id=request.ques_id,
+                        ques_id=current_ques_id,
                         question=request.question,
                         #sql_query=cached_sql,
-                        sql_query=joined_sql(executed),
+                        #sql_query=joined_sql(executed),
+                        sql_query=generated_sql,
                         summary=clean_summary(response_text),
-                        #result_preview=joined_preview(executed), #follow up
                         chat_title=request.chat_title,
                     )
                     yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
@@ -729,11 +731,12 @@ FORMATTING RULES (all answers):
                     "type": "chunk",
                     "text": fallback_msg
                 }) + "\n"
-
+                current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
                 saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
-                        ques_id=request.ques_id,
+                        #ques_id=request.ques_id,
+                        ques_id=current_ques_id,
                         question=request.question,
                         summary=fallback_msg,
                         #sql_query=cached_sql,
@@ -771,13 +774,16 @@ FORMATTING RULES (all answers):
                     yield json.dumps({"type": "chunk", "text": text}) + "\n"
 
             # Save completed analytical turn to conversation cache
+            current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
             saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
-                        ques_id=request.ques_id,
+                        #ques_id=request.ques_id,
+                        ques_id=current_ques_id,
                         question=request.question,
                         summary=clean_summary(full_final_resp),
-                        sql_query=joined_sql(executed),
+                        #sql_query=joined_sql(executed),
+                        sql_query=generated_sql,
                         chat_title=request.chat_title,
             )
             yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
