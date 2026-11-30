@@ -14,18 +14,20 @@ from fastapi.responses import StreamingResponse
 from datetime import datetime
 from chart_generator import build_visual_from_summary
 from entity_cache import smart_spell_check, refresh_ram_dictionary
-from sqlite_cache import init_db, get_cached_sql, save_cached_sql
+#from sqlite_cache import init_db, get_cached_sql, save_cached_sql
+
 from conversation_cache import (
-    get_conversation_history,
     build_context_messages,
     insert_conversation_turn,
+    get_next_chat_id,
 )
+
 from excel_exporter import router as excel_router
 from auth import router as auth_router
 from config import LIVE_QUERY_URL, DB_API_KEY
 
 
-init_db()
+#init_db()
 #init_conversation_db()
 
 load_dotenv()
@@ -273,6 +275,9 @@ def clear_schema_cache():
 class ClearConversationRequest(BaseModel):
     session_id: str = "default"
 
+@app.get("/api/v1/next_chat_id/{u_id}")
+def fetch_next_chat_id(u_id: int):
+    return {"chat_id": get_next_chat_id(u_id)}
 
 @app.post("/api/v1/clear_conversation")
 def clear_conversation_history(request: ClearConversationRequest):
@@ -286,7 +291,7 @@ def ask_copilot(request: AskRequest):
     def generate_stream():
         start_time = time.time()
         current_date = datetime.now().strftime("%Y-%m-%d")
-        normalized_q = request.question.strip().lower()
+        #normalized_q = request.question.strip().lower()
         #session_id = request.session_id or "default"
 
         total_in_tokens = 0
@@ -450,74 +455,74 @@ FORMATTING RULES (all answers):
             # so follow-up questions always take conversation history into account!)
             # ==========================================
             #conversation_history = get_conversation_history(session_id)
-            conversation_history = get_conversation_history(request.u_id, request.chat_id)
-            cached_sql = get_cached_sql(normalized_q) if not conversation_history else None
+            #conversation_history = get_conversation_history(request.u_id, request.chat_id)
+            #cached_sql = get_cached_sql(normalized_q) if not conversation_history else None
 
-            if cached_sql:
-                logger.info("🚀 SQLite Cache Hit! Skipping SQL Generation.")
+            #if cached_sql:
+              #  logger.info("🚀 SQLite Cache Hit! Skipping SQL Generation.")
 
-                yield json.dumps({
-                    "type": "metadata",
-                    "sql": cached_sql,
-                    "tables": ["Served from SQLite Cache"],
-                    "udfs": log_field_usage(cached_sql)
-                }) + "\n"
+                #yield json.dumps({
+                 #  "type": "metadata",
+               #     "sql": cached_sql,
+                 #   "tables": ["Served from SQLite Cache"],
+                #    "udfs": log_field_usage(cached_sql)
+                #) + "\n"
 
-                db_start_time = time.time()
-                raw_data = execute_via_company_api(cached_sql)
-                cache_db_exec_sec = round(time.time() - db_start_time, 2)
+            #db_start_time = time.time()
+                #raw_data = execute_via_company_api(cached_sql)
+                #cache_db_exec_sec = round(time.time() - db_start_time, 2)
                 #cache_preview = make_result_preview(raw_data)
 
-                cache_prompt = f"""Here is the database JSON: {to_model_json(raw_data)}
-                If it is empty ([]), reply exactly with 'No records found for this criteria.' and stop.
-                Otherwise answer the user's question following the RESPONSE FORMAT rules in your instructions."""
+            #cache_prompt = f"""Here is the database JSON: {to_model_json(raw_data)}
+                #If it is empty ([]), reply exactly with 'No records found for this criteria.' and stop.
+                #Otherwise answer the user's question following the RESPONSE FORMAT rules in your instructions."""
 
-                messages = [
-                    {"role": "user", "content": request.question},
-                    {"role": "assistant", "content": f"I have run this SQL query: {cached_sql}"},
-                    {"role": "user", "content": cache_prompt}
-                ]
+            #messages = [
+                 #   {"role": "user", "content": cache_prompt}, #cache sql could not be send to model
+                    #{"role": "assistant", "content": f"I have run this SQL query: {cached_sql}"},
+                    #{"role": "user", "content": cache_prompt}
+               # ]
 
-                summary_start_time = time.time()
-                full_cached_resp = ""
-                with client.messages.stream(
-                    model=CLAUDE_MODEL,
-                    max_tokens=4000,
-                    system=cached_system,
-                    messages=messages,
-                    **llm_options(EFFORT_ANSWER)
-                ) as stream:
-                    for text in stream.text_stream:
-                        full_cached_resp += text
-                        yield json.dumps({"type": "chunk", "text": text}) + "\n"
+            #summary_start_time = time.time()
+            #full_cached_resp = ""
+            #with client.messages.stream(
+             #       model=CLAUDE_MODEL,
+              #      max_tokens=4000,
+               #     system=cached_system,
+                    #messages=messages,
+                #    **llm_options(EFFORT_ANSWER)
+                ##   for text in stream.text_stream:
+                  #      full_cached_resp += text
+                   #     yield json.dumps({"type": "chunk", "text": text}) + "\n"
 
                 # Persist turn to conversation cache
-                saved_title = insert_conversation_turn(
-                    u_id=request.u_id,
-                    chat_id=request.chat_id,
-                    ques_id=request.ques_id,
-                    question=request.question,
-                    summary=clean_summary(full_cached_resp),
-                    chat_title=request.chat_title,
-                )
-                yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
+            #saved_title = insert_conversation_turn(
+                  #  u_id=request.u_id,
+                  #  chat_id=request.chat_id,
+                   # ques_id=request.ques_id,
+                    #question=request.question,
+                    #summary=clean_summary(full_cached_resp),
+                    #sql_query=cached_sql,
+                    #chat_title=request.chat_title,
+            #)
+            #yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
 
-                visual = build_visual_from_summary(full_cached_resp, user_prompt=request.question)
-                if visual:
-                    yield json.dumps({"type": "visual", "visual": visual}) + "\n"
+            #visual = build_visual_from_summary(full_cached_resp, user_prompt=request.question)
+            #if visual:
+             #       yield json.dumps({"type": "visual", "visual": visual}) + "\n"
         
-                execution_time = round(time.time() - start_time, 2)
-                summary_generation_time = round(time.time() - summary_start_time, 2)
-                yield json.dumps({
-                    "type": "metrics",
-                    "time_seconds": execution_time,
-                    "sql_gen_sec": 0.0,
-                    "db_exec_sec": cache_db_exec_sec,
-                    "summary_sec": summary_generation_time,
-                    "input_tokens": stream.get_final_message().usage.input_tokens,
-                    "output_tokens": stream.get_final_message().usage.output_tokens
-                }) + "\n"
-                return
+            #execution_time = round(time.time() - start_time, 2)
+            #summary_generation_time = round(time.time() - summary_start_time, 2)
+            #yield json.dumps({
+                 #   "type": "metrics",
+                  #  "time_seconds": execution_time,
+                   # "sql_gen_sec": 0.0,
+                    #"db_exec_sec": cache_db_exec_sec,
+                    #"summary_sec": summary_generation_time,
+                    #"input_tokens": stream.get_final_message().usage.input_tokens,
+                    #"output_tokens": stream.get_final_message().usage.output_tokens
+            #}) + "\n"
+            #return
 
             # ==========================================
             # PHASE 2: STANDARD GENERATION FLOW
@@ -589,7 +594,7 @@ FORMATTING RULES (all answers):
                     max_tokens=4000,
                     system=cached_system,
                     tools=tools,
-                    messages=messages,
+                    messages=messages, # <--- ONLY this list of role/content messages goes to Claude
                     **llm_options(EFFORT_SQL)
                 )
                 sql_generation_time += round(time.time() - sql_start_time, 2)
@@ -675,9 +680,9 @@ FORMATTING RULES (all answers):
                     messages.append({"role": "user", "content": tool_results_list})
                     loop_count += 1
                 else:
-                    if final_analytical_sql and len(executed) == 1:
-                        save_cached_sql(normalized_q, final_analytical_sql)
-                        logger.info("Saved new query to SQLite Cache.")
+                    #if final_analytical_sql and len(executed) == 1:
+                        #save_cached_sql(normalized_q, final_analytical_sql)
+                        #logger.info("Saved new query to SQLite Cache.")
 
                     response_text = ""
                     if any(b.type == "text" for b in response.content):
@@ -691,7 +696,10 @@ FORMATTING RULES (all answers):
                         chat_id=request.chat_id,
                         ques_id=request.ques_id,
                         question=request.question,
+                        #sql_query=cached_sql,
+                        sql_query=joined_sql(executed),
                         summary=clean_summary(response_text),
+                        #result_preview=joined_preview(executed), #follow up
                         chat_title=request.chat_title,
                     )
                     yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
@@ -728,6 +736,8 @@ FORMATTING RULES (all answers):
                         ques_id=request.ques_id,
                         question=request.question,
                         summary=fallback_msg,
+                        #sql_query=cached_sql,
+                        sql_query=None,
                         chat_title=request.chat_title,
                 )
                 yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
@@ -743,9 +753,9 @@ FORMATTING RULES (all answers):
                 }) + "\n"
                 return
 
-            if final_analytical_sql and len(executed) == 1:
-                save_cached_sql(normalized_q, final_analytical_sql)
-                logger.info("Saved new query to SQLite Cache.")
+            #if final_analytical_sql and len(executed) == 1:
+                #save_cached_sql(normalized_q, final_analytical_sql)
+                #logger.info("Saved new query to SQLite Cache.")
 
             summary_start_time = time.time()
             full_final_resp = ""
@@ -761,14 +771,15 @@ FORMATTING RULES (all answers):
                     yield json.dumps({"type": "chunk", "text": text}) + "\n"
 
             # Save completed analytical turn to conversation cache
-                saved_title = insert_conversation_turn(
+            saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
                         ques_id=request.ques_id,
                         question=request.question,
                         summary=clean_summary(full_final_resp),
+                        sql_query=joined_sql(executed),
                         chat_title=request.chat_title,
-                )
+            )
             yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
 
             visual = build_visual_from_summary(full_final_resp, user_prompt=request.question)

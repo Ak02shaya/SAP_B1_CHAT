@@ -1,26 +1,22 @@
 import os
 import requests
 from dotenv import load_dotenv
+from config import LIVE_QUERY_URL, DB_API_KEY
 
 load_dotenv()
-
-COMPANY_API_URL = os.getenv("COMPANY_API_URL")
-COMPANY_API_KEY = os.getenv("COMPANY_API_KEY")
-
-if not COMPANY_API_URL:
-    print("ERROR: COMPANY_API_URL is missing from your .env file.")
+if not LIVE_QUERY_URL or LIVE_QUERY_URL == "/":
+    print("ERROR: HANA_BASE_URL / LIVE_QUERY_URL is missing from your .env file.")
     exit()
 
 test_session = requests.Session()
 headers = {
-    "QIKCHAT-API-KEY": COMPANY_API_KEY,
+    "QIKCHAT-API-KEY": DB_API_KEY,
     "Content-Type": "text/plain",
 }
 
-
 def run_query(sql: str):
     response = test_session.post(
-        COMPANY_API_URL,
+        LIVE_QUERY_URL,
         headers=headers,
         data=sql.encode("utf-8"),
         timeout=120,

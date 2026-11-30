@@ -30,7 +30,7 @@ def authenticate_user(username: str, password: str) -> int | str | None:
         SELECT "U_ID", "U_NAME", "U_PASSWORD"
         FROM "{USER_DB}"."{USER_TABLE}"
         WHERE "U_NAME" = '{safe_user}'
-        LIMIT 1
+    
     '''
 
     headers = {

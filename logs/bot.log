@@ -105,3 +105,289 @@
 2026-11-27 21:24:44,617 - INFO - Saved new query to SQLite Cache.
 2026-11-27 21:25:29,970 - INFO - Cleared conversation history for session: default
 2026-11-27 21:25:29,972 - INFO - Conversation history cleared for session: default
+2026-11-28 11:22:20,879 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 11:22:20,882 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 11:22:21,034 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,149 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,328 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,450 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,603 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,744 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:21,916 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:22,086 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:22,196 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:22,354 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:22:22,355 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 11:42:02,424 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 11:42:02,425 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 11:42:02,568 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:02,691 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:02,831 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:02,966 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,083 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,208 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,318 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,417 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,548 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,652 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 11:42:03,653 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 12:00:20,608 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 12:00:20,609 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 12:00:20,735 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:20,863 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:20,987 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,089 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,223 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,326 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,444 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,545 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,673 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,798 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 12:00:21,799 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 13:30:54,106 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 13:30:54,109 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 13:30:57,926 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:58,050 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:58,183 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:58,572 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:58,798 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:59,015 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:59,198 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:59,546 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:30:59,814 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:31:00,124 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:31:00,126 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 13:31:39,292 - INFO - Cleared conversation history for session: default
+2026-11-28 13:31:39,292 - INFO - Conversation history cleared for session: default
+2026-11-28 13:39:44,181 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 13:39:44,184 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 13:39:44,325 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:44,435 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:44,559 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:44,701 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:44,810 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:44,959 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:45,106 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:45,212 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:45,338 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:45,443 - ERROR - Cache Fetch Error: 405 Client Error: Method Not Allowed for url: http://40.80.94.144:7077/api/GetMethod/GetUserData
+2026-11-28 13:39:45,445 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 13:40:14,331 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 13:40:17,140 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 13:40:20,034 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 13:40:22,172 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 13:47:29,397 - INFO - Cleared conversation history for session: default
+2026-11-28 13:47:29,403 - INFO - Conversation history cleared for session: default
+2026-11-28 14:53:46,810 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 14:53:46,812 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 14:53:46,942 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,055 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,158 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,259 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,368 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,480 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,593 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,704 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,832 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,972 - ERROR - Cache Fetch Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/
+2026-11-28 14:53:47,973 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 14:54:35,134 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 14:54:37,438 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-28 14:54:37,472 - INFO - Saved new query to SQLite Cache.
+2026-11-28 14:55:59,904 - INFO - Cleared conversation history for session: default
+2026-11-28 14:55:59,906 - INFO - Conversation history cleared for session: default
+2026-11-28 16:16:01,848 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:16:01,851 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:16:09,295 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:17:39,587 - INFO - Session ended cleanly: default
+2026-11-28 16:19:59,343 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:19:59,346 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:20:03,202 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:20:41,536 - INFO - Session ended cleanly: default
+2026-11-28 16:28:33,254 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:28:33,256 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:28:36,892 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:29:26,267 - INFO - Session ended cleanly: default
+2026-11-28 16:32:41,576 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:32:41,654 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:32:45,256 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:33:16,172 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 16:33:38,417 - INFO - Session ended cleanly: default
+2026-11-28 16:40:41,545 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:40:41,549 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:40:45,077 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:41:05,567 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 16:41:23,578 - INFO - Session ended cleanly: default
+2026-11-28 16:48:29,258 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:48:29,262 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:48:42,008 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:49:02,646 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 16:49:11,086 - INFO - Session ended cleanly: default
+2026-11-28 16:56:18,919 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:56:18,922 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:56:22,272 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 16:56:53,211 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 16:57:05,387 - INFO - Session ended cleanly: default
+2026-11-28 16:59:51,964 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 16:59:51,968 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 16:59:55,102 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 17:00:11,427 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 17:00:19,224 - INFO - Session ended cleanly: default
+2026-11-28 19:32:29,503 - INFO - Starting background RAM dictionary fetch...
+2026-11-28 19:32:29,506 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-28 19:32:37,549 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-28 19:33:03,981 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/GetLastDetails
+2026-11-28 19:33:08,376 - INFO - Session ended cleanly: default
+2026-11-29 18:39:48,337 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 18:39:48,340 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 18:39:55,088 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 18:40:19,207 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 18:40:29,530 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 18:40:31,401 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 18:40:31,437 - INFO - Saved new query to SQLite Cache.
+2026-11-29 18:40:31,715 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?table=PAI_AI.AI_CONVERSATIONS&U_ID=1&CHAT_ID=1795957791&CHAT_TITLE=Lastest+Customer+Details&QUES_ID=1&ROLE=user&CONTEXT=give+the+lastest+customer+details+&CREATED_AT=2026-11-29+18%3A40%3A31
+2026-11-29 18:42:14,268 - INFO - Session ended cleanly: default
+2026-11-29 19:00:07,309 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 19:00:07,311 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 19:00:12,156 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 19:00:36,881 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:00:39,723 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:00:42,399 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:00:42,478 - INFO - Saved new query to SQLite Cache.
+2026-11-29 19:00:42,654 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1795959012&chatTitle=Lastest+Invoice&userId=1&questionID=1&role=user&context=give+the+lastest+invoice+and+customer+details&query=&CREATED_AT=2026-11-29+19%3A00%3A42
+2026-11-29 19:01:34,571 - INFO - Session ended cleanly: default
+2026-11-29 19:07:49,457 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 19:07:49,459 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 19:07:53,353 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 19:08:14,905 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:08:17,124 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:08:17,162 - INFO - Saved new query to SQLite Cache.
+2026-11-29 19:09:41,978 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:09:46,063 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:09:46,341 - INFO - UDFs Detected in SQL: U_Brand
+2026-11-29 19:09:48,041 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:09:48,115 - INFO - Saved new query to SQLite Cache.
+2026-11-29 19:11:57,655 - INFO - Session ended cleanly: default
+2026-11-29 19:19:25,731 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 19:19:25,733 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 19:19:29,237 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 19:20:09,017 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:20:14,565 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:20:14,592 - INFO - Saved new query to SQLite Cache.
+2026-11-29 19:22:51,420 - INFO - Session ended cleanly: default
+2026-11-29 19:57:44,348 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 19:57:44,351 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 19:57:50,718 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 19:58:16,773 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:58:21,653 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 19:58:21,675 - INFO - Saved new query to SQLite Cache.
+2026-11-29 19:58:21,681 - ERROR - System Error: 'str' object has no attribute 'sub'
+2026-11-29 19:59:08,662 - INFO - Session ended cleanly: default
+2026-11-29 20:01:23,797 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:01:23,800 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:01:27,303 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 20:01:41,301 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:01:44,444 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:01:44,521 - INFO - Saved new query to SQLite Cache.
+2026-11-29 20:04:16,270 - INFO - Session ended cleanly: default
+2026-11-29 20:13:51,655 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:13:51,657 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:13:56,656 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 20:14:33,614 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:14:36,665 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:14:36,704 - INFO - Saved new query to SQLite Cache.
+2026-11-29 20:15:06,164 - INFO - Session ended cleanly: default
+2026-11-29 20:16:02,762 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:16:02,764 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:16:07,600 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 20:16:26,978 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:16:29,831 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:16:29,845 - INFO - Saved new query to SQLite Cache.
+2026-11-29 20:19:33,177 - INFO - Session ended cleanly: default
+2026-11-29 20:34:22,877 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:34:22,880 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:34:27,499 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 20:45:07,493 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:45:07,496 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:45:11,093 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 20:49:35,258 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:49:36,244 - INFO - UDFs Detected in SQL: U_DelWC
+2026-11-29 20:49:38,413 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:49:38,509 - INFO - Saved new query to SQLite Cache.
+2026-11-29 20:52:06,352 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:52:06,754 - INFO - UDFs Detected in SQL: U_Brand
+2026-11-29 20:52:08,797 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 20:52:08,863 - INFO - Saved new query to SQLite Cache.
+2026-11-29 20:55:09,604 - INFO - Session ended cleanly: default
+2026-11-29 20:59:26,161 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:59:26,164 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:59:56,434 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 20:59:56,436 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 20:59:59,782 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 21:04:38,490 - INFO - Session ended cleanly: default
+2026-11-29 21:05:31,221 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 21:05:31,224 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 21:05:35,834 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-29 21:16:33,009 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 21:16:37,597 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 21:16:37,972 - INFO - UDFs Detected in SQL: U_Brand
+2026-11-29 21:16:40,972 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-29 21:16:41,102 - INFO - Saved new query to SQLite Cache.
+2026-11-29 21:16:41,537 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1795967125&chatTitle=Compare+The+Lg+Brand+And+Samsung&userId=1&questionID=1&role=assistant&context=%F0%9F%93%8A+Here+is+the+comparison+of+Samsung+and+LG+sales+for+the+current+year+%281+Jan+2026+to+date%29%3A%0A%0ASamsung+leads+with+%E2%82%B9317.39+Cr+%28%E2%82%B93%2C17%2C38%2C78%2C377%29+in+sales%2C+compared+with+%E2%82%B9238.83+Cr+%28%E2%82%B92%2C38%2C83%2C47%2C085%29+for+LG.+Samsung+is+ahead+by+about+%E2%82%B978.55+Cr+%28%E2%82%B978%2C55%2C31%2C291%29.%0A%0A%7C+Brand+%7C+Sales+%7C+%25+Share+%7C%0A%7C---%7C---%7C---%7C%0A%7C+Samsung+%7C+%E2%82%B9317.39+Cr+%7C+57.1%25+%7C%0A%7C+LG+%7C+%E2%82%B9238.83+Cr+%7C+42.9%25+%7C%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Check+which+categories+%28e.g.%2C+TV%2C+AC%29+drive+Samsung%27s+lead+over+LG+to+see+where+LG+could+close+the+gap.&query=SELECT%0A++T.%22Brand%22+AS+%22Brand%22%2C%0A++SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0A++SELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22OINV%22+T0%0A++INNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T3.%22U_Brand%22+IN+%28%27LG%27%2C+%27SAMSUNG%27%29%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0A++UNION+ALL%0A++SELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22ORIN%22+T0%0A++INNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T3.%22U_Brand%22+IN+%28%27LG%27%2C+%27SAMSUNG%27%29%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%22Brand%22&CREATED_AT=2026-11-29+21%3A16%3A41
+2026-11-29 21:20:33,286 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 21:20:33,287 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 21:20:52,843 - INFO - Starting background RAM dictionary fetch...
+2026-11-29 21:20:52,844 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-29 21:20:56,761 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-30 11:02:40,439 - INFO - Starting background RAM dictionary fetch...
+2026-11-30 11:02:40,440 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-30 11:02:46,907 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-30 11:03:18,429 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:03:22,248 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:04:33,164 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:04:38,788 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:04:39,102 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1796016781&chatTitle=Live+Sales+On+Today&userId=1&questionID=2&role=assistant&context=%F0%9F%93%8A+Here+are+your+top+5+customers+by+sales+for+1+January+2026+to+30+November+2026.%0A%0AThe+top+customer%2C+Devi+International+Electronic+Appliances+Private+Limited%2C+accounts+for+%E2%82%B9194.7+Cr+in+sales.+The+top+5+together+total+about+%E2%82%B9389.3+Cr.%0A%0A%7C+Customer+%7C+Sales+%7C+%25+Share+%28of+top+5%29+%7C%0A%7C---%7C---%7C---%7C%0A%7C+Devi+International+Electronic+Appliances+Private+Limited+%7C+%E2%82%B9194.7+Cr+%28%E2%82%B91%2C94%2C65%2C74%2C789%29+%7C+50.0%25+%7C%0A%7C+Aarhasi+Global+LLP+%7C+%E2%82%B9136.7+Cr+%28%E2%82%B91%2C36%2C66%2C55%2C700%29+%7C+35.1%25+%7C%0A%7C+Devi+International+%7C+%E2%82%B926.4+Cr+%28%E2%82%B926%2C36%2C54%2C013%29+%7C+6.8%25+%7C%0A%7C+Aarhasi+Global+Private+Limited+%7C+%E2%82%B920.9+Cr+%28%E2%82%B920%2C93%2C04%2C060%29+%7C+5.4%25+%7C%0A%7C+5G+Ventures+LLP+%7C+%E2%82%B910.7+Cr+%28%E2%82%B910%2C69%2C78%2C750%29+%7C+2.7%25+%7C%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Half+of+the+top-5+sales+comes+from+one+customer%2C+so+check+whether+this+concentration+is+a+dependency+risk.+The+two+Devi+entities+and+the+two+Aarhasi+entities+may+belong+to+the+same+groups.&query=SELECT+TOP+5+T.%22CardCode%22+AS+%22CardCode%22%2C+T.%22CardName%22+AS+%22Customer%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%22CardCode%22%2C+T.%22CardName%22%0AORDER+BY+SUM%28T.%22Amount%22%29+DESC
+2026-11-30 11:05:49,572 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:05:54,568 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:05:54,862 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1796016781&chatTitle=Live+Sales+On+Today&userId=1&questionID=2&role=assistant&context=%F0%9F%93%8A+Here+are+the+top+5+customers+by+sales+today+%2830+Nov+2026%29.+Together+they+account+for+about+%E2%82%B947.4+L+in+sales.%0A%0A%7C+Customer+%7C+Sales+%7C+%25+Share+%7C%0A%7C---%7C---%7C---%7C%0A%7C+DEVI+INTERNATIONAL+ELECTRONIC+APPLIANCES+PRIVATE+LIMITED+%7C+%E2%82%B941.2+L+%28%E2%82%B941%2C17%2C128%29+%7C+87.1%25+%7C%0A%7C+Bagyamma+RAMANJI+%7C+%E2%82%B974.9+K+%28%E2%82%B974%2C900%29+%7C+1.6%25+%7C%0A%7C+SATHYANARAYANA+K+%7C+%E2%82%B965.3+K+%28%E2%82%B965%2C250%29+%7C+1.4%25+%7C%0A%7C+Siddharth+Dewani+%28AMAZON+BLR%29+%7C+%E2%82%B939.5+K+%28%E2%82%B939%2C529%29+%7C+0.8%25+%7C%0A%7C+CHANDRA+HALAGERI+%7C+%E2%82%B939.1+K+%28%E2%82%B939%2C100%29+%7C+0.8%25+%7C%0A%0APercentages+are+shares+of+the+top+5+total.%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Devi+International+accounts+for+most+of+today%27s+top-5+sales%2C+so+check+whether+this+is+a+bulk+or+one-off+order+and+whether+stock+and+payment+terms+are+in+place.&query=SELECT+T.%22CardCode%22+AS+%22CardCode%22%2C+T.%22CardName%22+AS+%22Customer%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%22CardCode%22%2C+T.%22CardName%22%0AORDER+BY+SUM%28T.%22Amount%22%29+DESC%0ALIMIT+5
+2026-11-30 11:06:51,313 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:07:09,109 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:07:41,626 - INFO - Session ended cleanly: default
+2026-11-30 11:16:40,433 - INFO - Starting background RAM dictionary fetch...
+2026-11-30 11:16:40,435 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-30 11:16:44,403 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-30 11:17:58,870 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:18:46,388 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:18:50,370 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:18:50,374 - ERROR - System Error: insert_conversation_turn() got an unexpected keyword argument 'result_preview'
+2026-11-30 11:19:12,974 - INFO - Session ended cleanly: default
+2026-11-30 11:29:26,273 - INFO - Starting background RAM dictionary fetch...
+2026-11-30 11:29:26,274 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-30 11:29:30,074 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-30 11:29:56,450 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:30:02,124 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:30:02,418 - INFO - UDFs Detected in SQL: U_Brand
+2026-11-30 11:30:05,130 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:30:05,483 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1796018374&chatTitle=Samsung+Brnads+Sales+On+1St+Week&userId=1&questionID=1&role=assistant&context=%F0%9F%93%8A+Here+are+the+Samsung+sales+for+the+first+week+%281%E2%80%937%29+of+October+and+November+2026%3A%0A%0A%7C+Period+%7C+Samsung+Sales+%7C%0A%7C---%7C---%7C%0A%7C+1%E2%80%937+October+2026+%7C+%E2%82%B96.57+Cr+%28%E2%82%B96%2C57%2C43%2C985%29+%7C%0A%7C+1%E2%80%937+November+2026+%7C+%E2%82%B914.23+Cr+%28%E2%82%B914%2C23%2C07%2C740%29+%7C%0A%0ASamsung+sales+in+the+first+week+of+November+were+higher+than+in+October+by+%E2%82%B97.66+Cr+%28%E2%82%B97%2C65%2C63%2C755%29%2C+an+increase+of+about+116.5%25.%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Check+which+Samsung+categories+%28for+example+TV+or+AC%29+and+branches+drove+the+rise+in+November%2C+and+confirm+stock+is+sufficient+for+the+top+sellers.&query=SELECT%0A++T.%22Period%22%2C%0A++SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0A++SELECT%0A++++CASE+WHEN+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27+THEN+%27October%27+ELSE+%27November%27+END+AS+%22Period%22%2C%0A++++T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22OINV%22+T0%0A++INNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+T3.%22U_Brand%22+%3D+%27SAMSUNG%27%0A++++AND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A++UNION+ALL%0A++SELECT%0A++++CASE+WHEN+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27+THEN+%27October%27+ELSE+%27November%27+END+AS+%22Period%22%2C%0A++++-T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22ORIN%22+T0%0A++INNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+T3.%22U_Brand%22+%3D+%27SAMSUNG%27%0A++++AND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A%29+T%0AGROUP+BY+T.%22Period%22
+2026-11-30 11:32:02,375 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:32:02,753 - INFO - UDFs Detected in SQL: U_GProp
+2026-11-30 11:32:08,235 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:32:08,387 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1796018374&chatTitle=From+The+Above+Give+The+Which&userId=1&questionID=1&role=user&context=from+the+above+give+the+which+category+is+perform+best&query=SELECT%0A++T.%22Period%22%2C%0A++T.%22Category%22%2C%0A++SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0A++SELECT%0A++++CASE+WHEN+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27+THEN+%27October%27+ELSE+%27November%27+END+AS+%22Period%22%2C%0A++++T3.%22U_GProp%22+AS+%22Category%22%2C%0A++++T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22OINV%22+T0%0A++INNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A++UNION+ALL%0A++SELECT%0A++++CASE+WHEN+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27+THEN+%27October%27+ELSE+%27November%27+END+AS+%22Period%22%2C%0A++++T3.%22U_GProp%22+AS+%22Category%22%2C%0A++++-T1.%22GTotal%22+AS+%22Amount%22%0A++FROM+%22ORIN%22+T0%0A++INNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0A++INNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0A++INNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0A++WHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0A++++AND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0A++++AND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0A++++AND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A%29+T%0AGROUP+BY+T.%22Period%22%2C+T.%22Category%22%0AORDER+BY+T.%22Period%22%2C+SUM%28T.%22Amount%22%29+DESC
+2026-11-30 11:34:23,721 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:34:28,424 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:34:36,214 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 11:34:36,427 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=1796018374&chatTitle=From+The+Above+Give+The+Top&userId=1&questionID=1&role=user&context=from+the+above+give+the+top+customres&query=SELECT+T.%22Period%22%2C+T.%22CardCode%22%2C+T.%22CardName%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+CASE+WHEN+T0.%22DocDate%22+%3C%3D+%2720261007%27+AND+T0.%22DocDate%22+%3E%3D+%2720261001%27+THEN+%27Oct+1-7%27+ELSE+%27Nov+1-7%27+END+AS+%22Period%22%2C+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0AUNION+ALL%0ASELECT+CASE+WHEN+T0.%22DocDate%22+%3C%3D+%2720261007%27+AND+T0.%22DocDate%22+%3E%3D+%2720261001%27+THEN+%27Oct+1-7%27+ELSE+%27Nov+1-7%27+END+AS+%22Period%22%2C+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A%29+T%0AGROUP+BY+T.%22Period%22%2C+T.%22CardCode%22%2C+T.%22CardName%22%0AORDER+BY+T.%22Period%22%2C+%22Sales%22+DESC%0ALIMIT+200%0A%0ASELECT+T.%22Period%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+CASE+WHEN+T0.%22DocDate%22+%3C%3D+%2720261007%27+AND+T0.%22DocDate%22+%3E%3D+%2720261001%27+THEN+%27Oct+1-7%27+ELSE+%27Nov+1-7%27+END+AS+%22Period%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0AUNION+ALL%0ASELECT+CASE+WHEN+T0.%22DocDate%22+%3C%3D+%2720261007%27+AND+T0.%22DocDate%22+%3E%3D+%2720261001%27+THEN+%27Oct+1-7%27+ELSE+%27Nov+1-7%27+END+AS+%22Period%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+%28%28T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%29+OR+%28T0.%22DocDate%22+%3E%3D+%2720261101%27+AND+T0.%22DocDate%22+%3C%3D+%2720261107%27%29%29%0A%29+T%0AGROUP+BY+T.%22Period%22%0A%0ASELECT+T.%22CardCode%22%2C+T.%22CardName%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%0AUNION+ALL%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720261001%27+AND+T0.%22DocDate%22+%3C%3D+%2720261007%27%0A%29+T%0AGROUP+BY+T.%22CardCode%22%2C+T.%22CardName%22%0AORDER+BY+%22Sales%22+DESC%0ALIMIT+10
+2026-11-30 11:49:20,425 - INFO - Session ended cleanly: default
+2026-11-30 12:54:11,317 - INFO - Starting background RAM dictionary fetch...
+2026-11-30 12:54:11,321 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-11-30 12:54:17,634 - INFO - SAP Entity Dictionary updated successfully.
+2026-11-30 12:54:42,967 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 12:54:46,584 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 12:57:06,430 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 12:57:06,815 - INFO - UDFs Detected in SQL: U_Brand
+2026-11-30 12:57:10,988 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 12:57:11,353 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=2&chatTitle=Yesterday+Sales&userId=1&questionID=2&role=assistant&context=%F0%9F%93%8A+Here+are+the+top+2+brands+by+sales+for+2026+year+to+date+%281+Jan+to+30+Nov+2026%29%3A%0A%0A%7C+Brand+%7C+Sales+%7C+%25+Share+%28of+top+2%29+%7C%0A%7C---%7C---%7C---%7C%0A%7C+APPLE+%7C+%E2%82%B9709.27+Cr+%28%E2%82%B97%2C09%2C27%2C04%2C278%29+%7C+67.2%25+%7C%0A%7C+VIVO+%7C+%E2%82%B9346.87+Cr+%28%E2%82%B93%2C46%2C86%2C58%2C750%29+%7C+32.8%25+%7C%0A%0AThis+brand+ranking+is+the+only+figure+I+have+now+verified+with+a+live+query.+The+Apple+figure+is+close+to+what+I+quoted+earlier%2C+but+the+other+numbers+in+my+last+reply+were+not+verified.+These+were%3A%0A-+The+first-week+October+vs+November+comparison.%0A-+The+%E2%82%B93%2C132.99+Cr+total+sales.%0A-+The+stock+table.%0A%0APlease+disregard+them.+I+can+re-run+each+one+properly.%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Apple+alone+brings+in+about+two-thirds+of+the+combined+sales+of+the+top+2+brands.+Check+Apple+stock+levels+and+pending+purchase+orders+to+avoid+a+stockout.&query=SELECT+T.%22Brand%22+AS+%22Brand%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AINNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0AINNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AINNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0AINNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3E%3D+%2720260101%27+AND+T0.%22DocDate%22+%3C%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%22Brand%22%0AORDER+BY+SUM%28T.%22Amount%22%29+DESC%0ALIMIT+2
+2026-11-30 13:05:41,135 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 13:05:46,347 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-30 13:05:46,712 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=2&chatTitle=Yesterday+Sales&userId=1&questionID=2&role=assistant&context=%C3%B0%C5%B8%E2%80%98%27+Here+are+the+top+customers+by+sales+for+yesterday+%2829+Nov+2026%29.+Devi+International+Electronic+Appliances+Private+Limited+led+with+%E2%82%B91.31+Cr+%28%E2%82%B91%2C30%2C89%2C221%29.%0A%0A%7C+Customer+%7C+Sales+%7C+%25+Share+%28of+top+10%29+%7C%0A%7C---%7C---%7C---%7C%0A%7C+Devi+International+Electronic+Appliances+Private+Limited+%7C+%E2%82%B91.31+Cr+%28%E2%82%B91%2C30%2C89%2C221%29+%7C+87.5%25+%7C%0A%7C+Velox+Exim+%7C+%E2%82%B96.48+L+%28%E2%82%B96%2C48%2C000%29+%7C+4.3%25+%7C%0A%7C+Raj+Kumar+%7C+%E2%82%B92.54+L+%28%E2%82%B92%2C53%2C736%29+%7C+1.7%25+%7C%0A%7C+MD+Mobin+%7C+%E2%82%B92.26+L+%28%E2%82%B92%2C26%2C200%29+%7C+1.5%25+%7C%0A%7C+Sameer+Saif+FaizulAhmed+%7C+%E2%82%B92.26+L+%28%E2%82%B92%2C26%2C000%29+%7C+1.5%25+%7C%0A%7C+Thejas+Kumar+S+%7C+%E2%82%B92.05+L+%28%E2%82%B92%2C05%2C265%29+%7C+1.4%25+%7C%0A%7C+Mr.+A+S+Mahadesha+%7C+%E2%82%B91.87+L+%28%E2%82%B91%2C87%2C489%29+%7C+1.3%25+%7C%0A%7C+Vishnu+%7C+%E2%82%B91.84+L+%28%E2%82%B91%2C83%2C990%29+%7C+1.2%25+%7C%0A%7C+Dhakshyani+V+%7C+%E2%82%B91.84+L+%28%E2%82%B91%2C83%2C830%29+%7C+1.2%25+%7C%0A%7C+Reshma+Begum+%7C+%E2%82%B91.83+L+%28%E2%82%B91%2C83%2C000%29+%7C+1.2%25+%7C%0A%0AShowing+the+top+10+customers.+The+%25+share+is+calculated+among+these+10+only.%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+Devi+International+accounts+for+most+of+yesterday%27s+top-10+sales.+Check+whether+this+was+a+one-off+bulk+order+and+how+it+affects+the+day%27s+total.&query=SELECT+T.%22CardCode%22+AS+%22CardCode%22%2C+T.%22CardName%22+AS+%22Customer%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+ADD_DAYS%28CURRENT_DATE%2C+-1%29%0AUNION+ALL%0ASELECT+T0.%22CardCode%22+AS+%22CardCode%22%2C+T0.%22CardName%22+AS+%22CardName%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+ADD_DAYS%28CURRENT_DATE%2C+-1%29%0A%29+T%0AGROUP+BY+T.%22CardCode%22%2C+T.%22CardName%22%0AORDER+BY+SUM%28T.%22Amount%22%29+DESC%0ALIMIT+10
+2026-11-30 13:06:08,894 - INFO - Session ended cleanly: default

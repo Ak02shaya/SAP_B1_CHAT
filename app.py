@@ -10,6 +10,17 @@ import holidays
 load_dotenv()
 MIDDLEWARE_BASE_URL = os.getenv("MIDDLEWARE_BASE_URL", "http://localhost:8000")
 
+def get_fresh_chat_id(u_id: int) -> int:
+    try:
+        r = requests.get(f"{MIDDLEWARE_BASE_URL}/api/v1/next_chat_id/{u_id}", timeout=10)
+        if r.status_code == 200:
+            return int(r.json().get("chat_id", 1))
+        print(f"next_chat_id failed: {r.status_code} {r.text}")
+    except Exception as e:
+        print(f"next_chat_id error: {e}")
+
+    return int(st.session_state.get("chat_id", 0)) + 1
+
 st.set_page_config(page_title="SAP B1 Copilot", layout="centered")
 
 # --- Auth (Database Sign-In Gate) ---
@@ -51,7 +62,8 @@ if not st.session_state.authenticated:
                         st.session_state.authenticated = True
                         st.session_state.u_id = auth_data.get("U_ID")
                         st.session_state.username = auth_data.get("username", u.strip())
-                        st.session_state.chat_id = int(datetime.now().timestamp())
+                        #st.session_state.chat_id = int(datetime.now().timestamp()) #time
+                        st.session_state.chat_id = get_fresh_chat_id(st.session_state.u_id) #number based 01 o2
                         st.session_state.ques_id = 1
                         st.session_state.chat_title = None
                         st.session_state.login_attempts = 0
@@ -90,6 +102,14 @@ def is_followup_export(prompt: str) -> bool:
     remaining = re.sub(r"[^a-z0-9]", "", remaining)
     return len(remaining) == 0
 
+def handle_new_chat():  #for clicking newchat
+    #st.session_state.chat_id = int(datetime.now().timestamp())#time
+    st.session_state.chat_id = get_fresh_chat_id(st.session_state.u_id)
+    st.session_state.ques_id = 1
+    st.session_state.chat_title = None
+    st.session_state.messages = []
+
+st.sidebar.button("➕ New Chat", on_click=handle_new_chat)
 
 def get_last_captured_sql(messages: list) -> str | None:
     """Finds the most recent SQL query stored in chat history."""
@@ -113,12 +133,24 @@ def handle_logout():
         )
     except Exception:
         pass
+   
     st.session_state.update(
         authenticated=False,
+        u_id=None,
         username=None,
+        chat_id=None,
+        ques_id=1,
+        chat_title=None,
         login_attempts=0,
         messages=[],
     )
+
+   # st.session_state.update(
+     #   authenticated=False,
+       # username=None,
+       # login_attempts=0,
+       # messages=[],
+   # )
 
 
 if st.session_state.username:
@@ -126,6 +158,11 @@ if st.session_state.username:
 
 st.sidebar.button("Logout", on_click=handle_logout)
 st.sidebar.divider()
+#show the title on side
+if st.session_state.get("chat_title"):
+    st.sidebar.markdown(f"**💬 Current Chat:**\n\n{st.session_state.chat_title}")
+else:
+    st.sidebar.caption("💬 Current Chat: New Chat")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -319,6 +356,9 @@ if st.session_state.messages and st.session_state.messages[-1]["role"] == "user"
                             options = chunk.get("options", [])
                             insight_placeholder.warning(full_response)
                             break
+                        
+                        elif chunk["type"] == "chat_title": #return the title on sidebar
+                            st.session_state.chat_title = chunk.get("title")
 
                         elif chunk["type"] == "chunk":
                             full_response += chunk["text"]
@@ -400,7 +440,10 @@ if st.session_state.messages and st.session_state.messages[-1]["role"] == "user"
                 elif follow_ups:
                     msg_data["follow_ups"] = follow_ups
 
+                #st.session_state.messages.append(msg_data)
                 st.session_state.messages.append(msg_data)
+                if not is_clarification: #ambigious question is not counted
+                    st.session_state.ques_id += 1 #increment the question id
                 st.rerun()
 
             except requests.exceptions.RequestException as e:
