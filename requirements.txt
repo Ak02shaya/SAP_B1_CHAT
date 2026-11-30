@@ -6,3 +6,6 @@ requests
 pydantic
 python-dotenv
 sqlparse
+openpyxl
+plotly-express
+yake
