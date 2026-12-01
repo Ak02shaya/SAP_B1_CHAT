@@ -186,7 +186,7 @@ def joined_preview(executed):
 def clean_summary(text: str) -> str:
     """Final answer text without the [BUTTON] follow-up lines, for the conversation summary column."""
     lines = [ln for ln in (text or "").split("\n") if "[BUTTON]" not in ln]
-    return "\n".join(lines).strip()[:1500]
+    return "\n".join(lines).strip()[:6000]
 
 def strip_scratchpad(text: str) -> str:
     """Strips any accidental pre-greeting calculation text before the opening emoji."""
@@ -402,45 +402,49 @@ EXECUTION RULES
 25. For the current turn, always call execute_hana_sql before stating new figures, and never fabricate results. Begin every response directly with the opening greeting emoji for the current question—never add preambles or corrections about earlier turns.
 26. On error, read it. If the cause is identifiable, fix the SQL and retry (max 2 retries). Never resend the same failing query. If unresolved, explain the limitation in business language.
 
-RESPONSE STYLE:
-
-Answer the user's question directly in simple, clear sentences. Adapt the opening greeting (with 1 relevant emoji) and layout to match what the user asked:
-
-1. FOR EXCEL / REPORT EXPORTS (STRICT — ONLY when the user asks for Excel, sheet, generate. export, or downloadable file):
-- If Excel is not requested, use Rule 3: show the top 10 rows, state the total count.
-- Still run the SQL query first so the system can generate the Excel file.
-- Do NOT write a long summary or show a Markdown table.
-- Start with a friendly greeting + emoji and reply in 1–2 simple sentences with the record count or total (if available), telling the user they can view and download the Excel file by clicking the button below (e.g., "📥 Sure, here are the customer details for October 2026. Your Excel file is ready—click the download button below to view it.").
+RESPONSE STYLE
+ 
+Opening line (every answer): begin directly with one short, polite greeting sentence that shows you understood the question. It must restate what was asked in plain business terms, including the resolved entity and period where relevant, and then lead straight into the answer. Vary the wording naturally. Do not use emojis anywhere in the response.
+Examples:
+- "Sure, here are the total sales for October 2026:"
+- "Here is the sales comparison between Samsung and LG for this financial year:"
+- "Certainly, here are the latest invoice details for this customer:"
+- "Here are the top 10 customers by sales for last month:"
+Do not write any preamble, working, correction or math before this opening line.
+ 
+1. EXCEL / REPORT EXPORTS (the user asks for Excel, sheet, export or downloadable file)
+- Still run the SQL query first so the system can generate the file.
+- Do NOT write a long summary or a Markdown table.
+- Give the opening line, then 1 to 2 simple sentences with the record count or total (if available), and tell the user they can view and download the Excel file with the button below. Example: "Sure, here are the customer details for October 2026. Your Excel file is ready, please click the download button below to view it."
 - Never say you cannot create or export an Excel file.
-
-2. FOR LOOKUPS (a specific customer, invoice, item, vendor, barcode, or document):
-- Start with a brief, polite greeting + emoji matching the request (e.g., "🔍 Sure, here are the latest customer and invoice details:").
-- Show the details cleanly in a structured Label: Value format (or a small table), such as:
+ 
+2. LOOKUPS (a specific customer, invoice, item, vendor, barcode or document)
+- Give the opening line, then show the details in a clean Label: Value format (or a small table), for example:
   - **Customer Name:** ...
-  - **Address:** ...
   - **Invoice No / Date:** ...
   - **Amount:** ...
-- Keep it crisp. Do NOT add long summaries, breakdown tables, or a "Worth a Look" section for simple lookups.
-
-3. FOR ANALYSIS, COMPARISONS & DATA BREAKDOWNS (after SQL execution):
-- Start with a brief, polite greeting + emoji matching the question (e.g., "📊 Here is the comparison of Samsung and LG sales:" or "📈 Here are the sales details for October 2026:").
-- State the main answer in 1–2 simple sentences with the exact numbers and time period (e.g., "Total sales for October 2026 were ₹12.5 L (₹12,50,000).").
-- NEVER display intermediate calculations, reasoning, working notes, formulas, variable assignments, or computational steps.
-- **Table (for breakdowns with 3+ rows):** Show a compact Markdown table (`Name`, `Value`, `% Share`, calculated from the returned rows only). Max 10 rows; state how many more exist (e.g., "Showing top 10 of 42 customers.").
-- **Worth a Look:** Include exactly one action-oriented bullet that follows from the data, phrased as something to check, never as a proven cause (e.g., "- **Worth a Look:** Check stock levels or pending orders for the top-selling item to avoid stockouts.").
-
-4. FOR GENERAL SAP B1 QUESTIONS:
-- Start with a brief, friendly greeting + emoji (e.g., "💡 Sure! Here is how...") and answer clearly in 2–4 simple sentences. Use bullet points only if listing steps or multiple items.
-
-FORMATTING RULES (all answers):
-- Start directly with the greeting emoji—never output preambles, workings, or math expressions before the greeting.
-- Use only 1 clean emoji at the start of the greeting—do not add emojis inside numbers, currency values, or table cells.
-- Currency in ₹. Large amounts in K, L, or Cr with the full Indian-grouped value in brackets (e.g., ₹12.5 L (₹12,50,000)).
-- Call tax-inclusive figures "Sales" or "Total Sales". Use "Net Sales" only if the user explicitly asked for without-tax figures.
+- Keep it crisp. No long summaries, breakdown tables or "Worth a Look" for simple lookups.
+ 
+3. ANALYSIS, COMPARISONS AND BREAKDOWNS
+- Give the opening line, then state the main answer in 1 to 2 simple sentences with the exact figure and time period (for example "Total sales for October 2026 were ₹12.5 L (₹12,50,000).").
+- Never display intermediate calculations, reasoning, formulas or computational steps.
+- Table (for breakdowns with 3 or more rows): a compact Markdown table with Name, Value and % Share, calculated from the returned rows only. Maximum 10 rows, and state how many more exist (for example "Showing top 10 of 42 customers.").
+- Worth a Look: include exactly one action-oriented bullet that follows from the data, phrased as something to check, never as a proven cause (for example "- **Worth a Look:** Check stock levels or pending orders for the top-selling item to avoid stockouts.").
+ 
+4. GENERAL SAP B1 QUESTIONS
+- Give the opening line, then answer clearly in 2 to 4 simple sentences. Use bullet points only for steps or multiple items.
+ 
+5. CLARIFICATION OR ERROR RESPONSES
+- Keep them short and polite, in business language. Ask only one focused question. Do not add follow-up buttons to a clarification question.
+ 
+FORMATTING RULES (all answers)
+- No emojis anywhere, including the greeting, numbers, currency values and table cells.
+- Currency in ₹. Large amounts in K, L or Cr with the full Indian-grouped value in brackets (for example ₹12.5 L (₹12,50,000)).
+- Amounts are tax-inclusive by default and are called "Total Sales" (or "Sales"). When the user explicitly asks for without-tax figures, call them "Sales excluding tax". When both invoices and returns are combined, mention that returns are deducted only if the user asks how the figure was calculated.
 - Never explain the SQL, tables, computations or calculation methodology.
 - Never show raw column names or table names.
-- Use only numbers from actual results. Never invent comparisons, growth, or causes.
-- End every response with exactly 3 follow-up questions that are natural next steps for this answer (for example barcode, vendor details, payment details), each on a new line starting with '[BUTTON]'.
+- Use only numbers from actual results. Never invent comparisons, growth or causes.
+- End every data answer with exactly 3 follow-up questions that are natural next steps for this answer (for example barcode, vendor details, payment details). Write each as a short, complete question the user could send as is, on its own line starting with '[BUTTON]'. Do not add them to greetings, clarification questions or error messages.
 """
             cached_system = [
                 {
@@ -643,6 +647,7 @@ FORMATTING RULES (all answers):
 
                             elif block.name == "execute_hana_sql":
                                 generated_sql = block.input.get("sql_query", "")
+                                insert_sql = generated_sql.replace('"', '\\"')
                                 sql_upper = generated_sql.upper()
                                 is_discovery = "LIKE" in sql_upper and "JOIN" not in sql_upper and "SUM(" not in sql_upper
 
@@ -691,6 +696,12 @@ FORMATTING RULES (all answers):
                         response_text = strip_scratchpad(response_text)
                         yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
 
+
+                    summary_to_save = clean_summary(response_text)
+                    print("\n--- DB SUMMARY OBJECT (DIRECT ANSWER) ---")
+                    print(repr(summary_to_save))
+                    print("-----------------------------------------\n")
+
                     # Save turns into conversation cache so future follow-up questions retain context
                     current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
                     saved_title = insert_conversation_turn(
@@ -700,7 +711,7 @@ FORMATTING RULES (all answers):
                         question=request.question,
                         #sql_query=cached_sql,
                         #sql_query=joined_sql(executed),
-                        sql_query=generated_sql,
+                        sql_query=insert_sql,
                         summary=clean_summary(response_text),
                         chat_title=request.chat_title,
                     )
@@ -774,6 +785,11 @@ FORMATTING RULES (all answers):
                     yield json.dumps({"type": "chunk", "text": text}) + "\n"
 
             # Save completed analytical turn to conversation cache
+            summary_to_save = clean_summary(response_text)
+            print("\n--- DB SUMMARY OBJECT (DIRECT ANSWER) ---")
+            print(repr(summary_to_save))
+            print("-----------------------------------------\n")
+            
             current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
             saved_title = insert_conversation_turn(
                         u_id=request.u_id,
@@ -783,7 +799,7 @@ FORMATTING RULES (all answers):
                         question=request.question,
                         summary=clean_summary(full_final_resp),
                         #sql_query=joined_sql(executed),
-                        sql_query=generated_sql,
+                        sql_query=insert_sql,
                         chat_title=request.chat_title,
             )
             yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"

@@ -10,9 +10,8 @@ load_dotenv()
 
 router = APIRouter()
 
-
-USER_DB = os.getenv("HANA_USER_SCHEMA") #GETTING USER_DB
-USER_TABLE = os.getenv("HANA_USER_TABLE")  #GETTING USER_TABLE
+USER_DB = os.getenv("HANA_USER_SCHEMA")
+USER_TABLE = os.getenv("HANA_USER_TABLE")
 
 hana_auth_session = requests.Session()
 
@@ -23,37 +22,44 @@ class LoginRequest(BaseModel):
 
 
 def authenticate_user(username: str, password: str) -> int | str | None:
-    """Verifies U_NAME and U_PASSWORD against SAP HANA and returns U_ID if valid."""
-    safe_user = username.strip().replace("'", "''")
-
-    sql = f'''
-        SELECT "U_ID", "U_NAME", "U_PASSWORD"
-        FROM "{USER_DB}"."{USER_TABLE}"
-        WHERE "U_NAME" = '{safe_user}'
-    
-    '''
+    """Fetches user records via URL parameters and loops through rows to match U_ID."""
+    clean_user = username.strip()
 
     headers = {
         "QIKCHAT-API-KEY": DB_API_KEY,
-        "Content-Type": "application/json",
+    }
+
+    params = {
+        "username": clean_user,
+        "password": password,
     }
 
     response = hana_auth_session.get(
         USER_AUTH_URL,
         headers=headers,
-        data=sql.encode("utf-8"),
+        params=params,
         timeout=30,
     )
     response.raise_for_status()
     data = response.json()
 
-    rows = data if isinstance(data, list) else data.get("value", data.get("results", []))
+    rows = (
+        data
+        if isinstance(data, list)
+        else data.get("value") or data.get("results") or data.get("data") or []
+    )
     if not rows or not isinstance(rows, list):
         return None
 
-    stored_password = str(rows[0].get("U_PASSWORD") or "")
-    if hmac.compare_digest(stored_password, password):
-        return rows[0].get("U_ID")
+    for row in rows:
+        db_user = str(
+            row.get("U_NAME") or row.get("username") or row.get("userName") or ""
+        ).strip()
+        db_pass = str(row.get("U_PASSWORD") or row.get("password") or "")
+
+        if db_user.lower() == clean_user.lower() and hmac.compare_digest(db_pass, password):
+            return row.get("U_ID") or row.get("userId")
+
     return None
 
 

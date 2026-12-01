@@ -5,7 +5,7 @@ import json
 import re
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
-import holidays
+#import holidays
 
 load_dotenv()
 MIDDLEWARE_BASE_URL = os.getenv("MIDDLEWARE_BASE_URL", "http://localhost:8000")
@@ -169,12 +169,23 @@ if "messages" not in st.session_state:
 
 
 # --- UI Helpers ---
-def render_visual(visual, chart_key: str = "chart_default"):
-    if not visual:
-        return
-    if visual.get("visual_type") == "chart" and visual.get("plotly_fig"):
-        st.plotly_chart(visual["plotly_fig"], width="stretch", key=chart_key)
+#def render_visual(visual, chart_key: str = "chart_default"):
+ #   if not visual:
+  #      return
+ #   if visual.get("visual_type") == "chart" and visual.get("plotly_fig"):
+  #      st.plotly_chart(visual["plotly_fig"], width="stretch", key=chart_key)
 
+def render_visual(visual, chart_key: str = "chart_default"):
+    if not visual or visual.get("visual_type") != "chart":
+        return
+
+    charts = visual.get("charts") or ([visual["chart"]] if visual.get("chart") else [])
+    if charts:
+        for idx, ch in enumerate(charts):
+            if ch.get("plotly_fig"):
+                st.plotly_chart(ch["plotly_fig"], width="stretch", key=f"{chart_key}_{idx}")
+    elif visual.get("plotly_fig"):
+        st.plotly_chart(visual["plotly_fig"], width="stretch", key=chart_key)
 
 def render_assistant_content(m, is_latest=True, msg_idx=0):
     if m.get("is_clarification"):
