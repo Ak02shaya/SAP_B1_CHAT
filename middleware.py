@@ -246,6 +246,13 @@ def make_result_preview(raw_data, max_rows: int = 10, max_chars: int = 1200):
     text = to_model_json(rows[:max_rows])
     return text if len(text) <= max_chars else text[:max_chars] + "..."
 
+def sql_escape(value):
+    if value is None:
+        return None
+    s = str(value)
+    s = s.replace("\\'", "'")
+    s = s.replace("\\", "")
+    return s.replace("'", "")  # Remove apostrophes
 
 # ──────────────────────────────────────────────────────────────
 #  Terminal SQL Logger
@@ -360,6 +367,11 @@ MINIMAL COLUMNS (applies to every query)
 - Do not mention identifier columns in the answer unless useful.
 
 CONVERSATIONAL MEMORY & FOLLOW-UP RULES (CRITICAL)
+- The message marked CURRENT QUESTION is the only request you must answer in this turn.
+- Use earlier conversation turns only to resolve references, entities, filters, or constraints relevant to that question.
+- Use prior verified answers as context for the current question; never tell the user to disregard a value or claim it was not taken from a query—if required information is missing, run a new query or ask one focused clarification.
+- Do not answer or recap earlier questions unless the current question explicitly asks you to.
+- If the current question changes an earlier filter, follow the new filter. Preserve earlier filters only when the user refers to them or clearly continues the same analysis.
 - Earlier turns in the messages contain ONLY the user's questions and verified text answers. Their SQL queries and raw tool outputs are intentionally omitted from history to save tokens—every figure in an earlier assistant turn already came from a valid SAP HANA query. Treat all prior assistant turns as verified facts and never retract, question, or comment on them.
 - Words such as "that item", "it", "its", "that vendor", "the same", "them", "that invoice" refer to the entities in the most recent relevant earlier answer. Take their keys ("ItemCode", "CardCode", "DocEntry") from the key rows or the SQL used, and filter by KEY, never by name. Do not call search_dictionary again for an entity that was already resolved.
 - A follow-up such as barcode, vendor details, payment details or items on that invoice is a NEW query on the right table filtered by that key. Do not re-run the earlier query unless asked.
@@ -704,15 +716,16 @@ FORMATTING RULES (all answers)
 
                     # Save turns into conversation cache so future follow-up questions retain context
                     current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
+                    question_text = request.question
+                    question_text = question_text.translate(
+                    str.maketrans("", "", "'’‘"))
                     saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
                         ques_id=current_ques_id,
-                        question=request.question,
-                        #sql_query=cached_sql,
-                        #sql_query=joined_sql(executed),
+                        question=sql_escape(question_text),
                         sql_query=insert_sql,
-                        summary=clean_summary(response_text),
+                        summary=sql_escape(clean_summary(response_text)),
                         chat_title=request.chat_title,
                     )
                     yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
@@ -743,14 +756,15 @@ FORMATTING RULES (all answers)
                     "text": fallback_msg
                 }) + "\n"
                 current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
+                print(f"SUMMARY: {clean_summary(full_final_resp)}")
+                print(f"QUERY: {insert_sql}")
                 saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
                         #ques_id=request.ques_id,
                         ques_id=current_ques_id,
-                        question=request.question,
-                        summary=fallback_msg,
-                        #sql_query=cached_sql,
+                        question=sql_escape(question_text),
+                        summary=sql_escape(fallback_msg),
                         sql_query=None,
                         chat_title=request.chat_title,
                 )
@@ -789,16 +803,13 @@ FORMATTING RULES (all answers)
             print("\n--- DB SUMMARY OBJECT (DIRECT ANSWER) ---")
             print(repr(summary_to_save))
             print("-----------------------------------------\n")
-            
             current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
             saved_title = insert_conversation_turn(
                         u_id=request.u_id,
                         chat_id=request.chat_id,
-                        #ques_id=request.ques_id,
                         ques_id=current_ques_id,
-                        question=request.question,
-                        summary=clean_summary(full_final_resp),
-                        #sql_query=joined_sql(executed),
+                        question=sql_escape(question_text),
+                        summary=sql_escape(clean_summary(full_final_resp)),
                         sql_query=insert_sql,
                         chat_title=request.chat_title,
             )

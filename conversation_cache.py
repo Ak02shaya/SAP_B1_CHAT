@@ -4,7 +4,8 @@ import requests
 from datetime import datetime
 from dotenv import load_dotenv
 from config import CONV_SELECT_URL, CONV_INSERT_URL, DB_API_KEY
-import json
+import logging
+logger = logging.getLogger(__name__)
 
 
 load_dotenv()
@@ -157,16 +158,10 @@ def build_context_messages(u_id: int, chat_id: int, current_question: str, n: in
         if context.strip():
             messages.append({"role": role, "content": context})
 
-    messages.append({"role": "user", "content": current_question})
+    messages.append({"role": "user", "content": f"CURRENT QUESTION (answer this request):\n{current_question}",})
     print(f"[CONTEXT SENT TO CLAUDE] {len(messages)} messages (prior={len(messages)-1})", flush=True)
     return messages
-
-#def clean_param(text: str, limit: int = 500) -> str:
- #   text = (text or "").replace("₹", "Rs.")
-  #  text = text.encode("ascii", "ignore").decode("ascii")  # removes emojis
-   # text = re.sub(r"\s+", " ", text).strip()              # collapses newlines & extra spaces
-   #return text[:limit] 
-
+    
 
 def insert_conversation_turn(
     u_id: int,
@@ -181,7 +176,6 @@ def insert_conversation_turn(
     Inserts 2 rows (user + assistant) under this U_ID and CHAT_ID.
     Returns the CHAT_TITLE so the session can reuse it for subsequent questions.
     """
-
     title = chat_title if (chat_title and ques_id > 1) else extract_chat_title(question)
     sql_text = (sql_query or "").strip() or "N/A"
     
@@ -189,8 +183,8 @@ def insert_conversation_turn(
         {
             "chatId": chat_id,
             "chatTitle": title,
-            "userId": u_id,
-            "questionID": ques_id,
+            "userId": str(u_id),
+            "questionID":ques_id,
             "role": "user",
             "context": question,
             "query": sql_text
@@ -198,7 +192,7 @@ def insert_conversation_turn(
         {
             "chatId": chat_id,
             "chatTitle": title,
-            "userId": u_id,
+            "userId": str(u_id),
             "questionID": ques_id,
             "role": "assistant",
             "context": summary,
@@ -207,26 +201,34 @@ def insert_conversation_turn(
         },
     ]
 
+
+    # for payload in rows:
+    #     resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=30)
+    #     print("InsertRecord URL:", resp.request.url, flush=True)
+    #     print("InsertRecord Status:", resp.status_code, flush=True)
+    #     print("InsertRecord Response:", resp.text, flush=True)
+
+    #     resp.raise_for_status()
+
+    # return title
     for payload in rows:
-        print("\n" + "=" * 55, flush=True)
-        print(f"  INSERTING ROW ({payload['role'].upper()})", flush=True)
-        print("=" * 55, flush=True)
-        for key, value in payload.items():
-            print(f"  {key:<12}: {value}", flush=True)
-        print("-" * 55, flush=True)
+        role = payload["role"]
+        try:
+            resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)
+        except requests.RequestException as e:
+            print(
+                f"[InsertRecord] role={role} request failed: {type(e).__name__}",
+                flush=True,
+            )
+            raise
 
-        #resp = requests.post(
-           # CONV_INSERT_URL,
-          #  data=json.dumps(payload).encode("utf-8"),
-           # headers=HEADERS,
-          #  timeout=15,
-      #  )
-
-        resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)
-        #resp = requests.post(CONV_INSERT_URL, params=payload, headers=HEADERS, timeout=15)
-        if resp.status_code != 200:
-            print("InsertRecord Error:", resp.status_code, resp.text, flush=True)
-
+        response_text = resp.text.strip()
+        request_url_length = len(resp.request.url) if resp.request and resp.request.url else 0
+        print(
+            f"[InsertRecord] role={role} status={resp.status_code} "
+            f"url_length={request_url_length} response={response_text[:500]!r}",
+            flush=True,
+        )
         resp.raise_for_status()
 
     return title

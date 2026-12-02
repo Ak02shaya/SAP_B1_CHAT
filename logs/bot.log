@@ -459,3 +459,172 @@
 2026-11-30 19:42:18,516 - INFO - UDFs Detected in SQL: U_Brand
 2026-11-30 19:42:33,763 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
 2026-11-30 19:42:34,343 - ERROR - System Error: 404 Client Error: Not Found for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=14&chatTitle=Top+10+Brand&userId=1&questionID=2&role=assistant&context=%F0%9F%93%8A+Here+are+today%27s+top+10+customers+and+top+10+brands+by+sales+%28invoices+minus+returns%29.%0A%0A%2A%2ATop+10+Customers+%28Today%29%2A%2A%0A%0A%7C+Customer+%7C+Sales+%7C+%25+Share+%7C%0A%7C---%7C---%7C---%7C%0A%7C+DEVI+INTERNATIONAL+ELECTRONIC+APPLIANCES+PRIVATE+LIMITED+%7C+%E2%82%B9286.0+L+%28%E2%82%B92%2C86%2C01%2C593%29+%7C+90.9%25+%7C%0A%7C+GARLAPATI+BHASKAR+VENKATA+ASWIN+%7C+%E2%82%B95.7+L+%28%E2%82%B95%2C67%2C000%29+%7C+1.8%25+%7C%0A%7C+EMINENCE+GIFTS+%7C+%E2%82%B95.1+L+%28%E2%82%B95%2C06%2C824%29+%7C+1.6%25+%7C%0A%7C+VELOX+EXIM+%7C+%E2%82%B94.1+L+%28%E2%82%B94%2C05%2C000%29+%7C+1.3%25+%7C%0A%7C+Naveen+Kumar+v+%7C+%E2%82%B92.9+L+%28%E2%82%B92%2C85%2C000%29+%7C+0.9%25+%7C%0A%7C+Kalva+Deepika+%7C+%E2%82%B92.6+L+%28%E2%82%B92%2C55%2C900%29+%7C+0.8%25+%7C%0A%7C+Manjunath+bhandari+%7C+%E2%82%B92.5+L+%28%E2%82%B92%2C50%2C000%29+%7C+0.8%25+%7C%0A%7C+Vallapu+Rajesh+%7C+%E2%82%B92.0+L+%28%E2%82%B92%2C02%2C400%29+%7C+0.6%25+%7C%0A%7C+SHASHIKANTH+%7C+%E2%82%B92.0+L+%28%E2%82%B91%2C97%2C002%29+%7C+0.6%25+%7C%0A%7C+SURAJ+%7C+%E2%82%B91.9+L+%28%E2%82%B91%2C91%2C397%29+%7C+0.6%25+%7C%0A%0A%2A%2ATop+10+Brands+%28Today%29%2A%2A%0A%0A%7C+Brand+%7C+Sales+%7C+%25+Share+%7C%0A%7C---%7C---%7C---%7C%0A%7C+LG+%7C+%E2%82%B9106.3+L+%28%E2%82%B91%2C06%2C26%2C286%29+%7C+20.4%25+%7C%0A%7C+APPLE+%7C+%E2%82%B999.6+L+%28%E2%82%B999%2C56%2C022%29+%7C+19.1%25+%7C%0A%7C+VIVO+%7C+%E2%82%B999.3+L+%28%E2%82%B999%2C32%2C519%29+%7C+19.0%25+%7C%0A%7C+HAIER+%7C+%E2%82%B968.9+L+%28%E2%82%B968%2C87%2C965%29+%7C+13.2%25+%7C%0A%7C+OPPO+%7C+%E2%82%B953.7+L+%28%E2%82%B953%2C67%2C606%29+%7C+10.3%25+%7C%0A%7C+SAMSUNG+%7C+%E2%82%B942.0+L+%28%E2%82%B941%2C96%2C486%29+%7C+8.0%25+%7C%0A%7C+BOSCH+%7C+%E2%82%B936.0+L+%28%E2%82%B936%2C00%2C579%29+%7C+6.9%25+%7C%0A%7C+GODREJ+%7C+%E2%82%B928.0+L+%28%E2%82%B928%2C02%2C933%29+%7C+5.4%25+%7C%0A%7C+SONY+%7C+%E2%82%B927.2+L+%28%E2%82%B927%2C19%2C991%29+%7C+5.2%25+%7C%0A%7C+MOTOROLA+%7C+%E2%82%B921.9+L+%28%E2%82%B921%2C88%2C387%29+%7C+4.2%25+%7C%0A%0ACustomer+shares+are+calculated+against+the+top+10+total%2C+and+brand+shares+likewise.%0A%0A-+%2A%2AWorth+a+Look%3A%2A%2A+DEVI+INTERNATIONAL+accounts+for+about+91%25+of+the+top-10+customer+sales+today%2C+so+check+whether+this+is+a+single+bulk+order+and+whether+stock+is+available+for+the+brands+involved.&query=SELECT+T.%22Brand%22+AS+%22Brand%22%2C+SUM%28T.%22Amount%22%29+AS+%22Sales%22%0AFROM+%28%0ASELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22OINV%22+T0%0AINNER+JOIN+%22INV1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AINNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0AINNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+T3.%22U_Brand%22+AS+%22Brand%22%2C+-T1.%22GTotal%22+AS+%22Amount%22%0AFROM+%22ORIN%22+T0%0AINNER+JOIN+%22RIN1%22+T1+ON+T0.%22DocEntry%22+%3D+T1.%22DocEntry%22%0AINNER+JOIN+%22OITM%22+T2+ON+T1.%22ItemCode%22+%3D+T2.%22ItemCode%22%0AINNER+JOIN+%22OITB%22+T3+ON+T2.%22ItmsGrpCod%22+%3D+T3.%22ItmsGrpCod%22%0AWHERE+T0.%22CANCELED%22+%3D+%27N%27+AND+T0.%22DocType%22+%3D+%27I%27%0AAND+T1.%22WhsCode%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%22CardCode%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%22DocDate%22+%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%22Brand%22%0AORDER+BY+SUM%28T.%22Amount%22%29+DESC%0ALIMIT+10
+2026-12-01 22:49:35,274 - INFO - Starting background RAM dictionary fetch...
+2026-12-01 22:49:35,274 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 22:49:39,152 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 22:52:13,053 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-01 22:52:13,053 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 22:52:14,015 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 22:52:44,595 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 22:52:44,786 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 22:52:44,940 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 22:52:50,403 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 22:52:50,537 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=9&chatTitle=Total+Sales+Today+I+Want+Top&userId=1&questionID=1&role=user&context=What+is+the+total+sales+today%2C+i+want+top+10+brands+and+top+5+branches&query=SELECT+SUM%28T.%5C%22Amount%5C%22%29+AS+%5C%22TotalSales%5C%22%0AFROM+%28%0ASELECT+T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22OINV%5C%22+T0%0AINNER+JOIN+%5C%22INV1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+-T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22ORIN%5C%22+T0%0AINNER+JOIN+%5C%22RIN1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0A%29+T
+2026-12-01 22:59:44,015 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-01 22:59:44,016 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 22:59:44,907 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 23:01:22,138 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:01:22,341 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:01:22,511 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:01:27,728 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:01:27,828 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=9&chatTitle=Total+Sales+Today+I+Want+Top&userId=1&questionID=1&role=user&context=What+is+the+total+sales+today%2C+i+want+top+10+brands+and+top+5+branches&query=SELECT+SUM%28T.%5C%22Amount%5C%22%29+AS+%5C%22Sales%5C%22%0AFROM+%28%0ASELECT+T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22OINV%5C%22+T0%0AINNER+JOIN+%5C%22INV1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+-T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22ORIN%5C%22+T0%0AINNER+JOIN+%5C%22RIN1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0A%29+T
+2026-12-01 23:11:26,531 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:11:26,759 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:11:26,940 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:11:32,190 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:11:32,283 - ERROR - System Error: 400 Client Error: Bad Request for url: http://40.80.94.144:7077/api/GetMethod/InsertRecord?chatId=9&chatTitle=Total+Sales+Today+I+Want+The&userId=1&questionID=1&role=user&context=What+is+the+total+sales+today%2C+i+want+the+top+10+brand+breakdown+and+also+by+top+5+branches&query=SELECT+T.%5C%22Branch%5C%22%2C+SUM%28T.%5C%22Amount%5C%22%29+AS+%5C%22Sales%5C%22%0AFROM+%28%0ASELECT+T8.%5C%22WhsName%5C%22+AS+%5C%22Branch%5C%22%2C+T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22OINV%5C%22+T0%0AINNER+JOIN+%5C%22INV1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AINNER+JOIN+%5C%22OITM%5C%22+T2+ON+T1.%5C%22ItemCode%5C%22+%3D+T2.%5C%22ItemCode%5C%22%0AINNER+JOIN+%5C%22OWHS%5C%22+T8+ON+T8.%5C%22WhsCode%5C%22+%3D+IFNULL%28T1.%5C%22U_DelWC%5C%22%2C+T1.%5C%22WhsCode%5C%22%29%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0AUNION+ALL%0ASELECT+T8.%5C%22WhsName%5C%22+AS+%5C%22Branch%5C%22%2C+-T1.%5C%22GTotal%5C%22+AS+%5C%22Amount%5C%22%0AFROM+%5C%22ORIN%5C%22+T0%0AINNER+JOIN+%5C%22RIN1%5C%22+T1+ON+T0.%5C%22DocEntry%5C%22+%3D+T1.%5C%22DocEntry%5C%22%0AINNER+JOIN+%5C%22OITM%5C%22+T2+ON+T1.%5C%22ItemCode%5C%22+%3D+T2.%5C%22ItemCode%5C%22%0AINNER+JOIN+%5C%22OWHS%5C%22+T8+ON+T8.%5C%22WhsCode%5C%22+%3D+IFNULL%28T1.%5C%22U_DelWC%5C%22%2C+T1.%5C%22WhsCode%5C%22%29%0AWHERE+T0.%5C%22CANCELED%5C%22+%3D+%27N%27+AND+T0.%5C%22DocType%5C%22+%3D+%27I%27%0AAND+T1.%5C%22WhsCode%5C%22+NOT+LIKE+%27DEF%25%27%0AAND+T0.%5C%22CardCode%5C%22+NOT+LIKE+%27%25PAI_ST%25%27%0AAND+T0.%5C%22DocDate%5C%22+%3D+CURRENT_DATE%0A%29+T%0AGROUP+BY+T.%5C%22Branch%5C%22%0AORDER+BY+%5C%22Sales%5C%22+DESC%0ALIMIT+5
+2026-12-01 23:16:22,630 - INFO - Starting background RAM dictionary fetch...
+2026-12-01 23:16:22,631 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 23:16:23,700 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 23:17:36,437 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:17:36,795 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:17:36,982 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:17:42,058 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:19:25,691 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:19:26,155 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:19:26,385 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:19:34,659 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:20:42,950 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:20:43,311 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:20:43,467 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:20:43,818 - INFO - UDFs Detected in SQL: U_NLC, U_Brand
+2026-12-01 23:20:55,036 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:39:31,893 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-01 23:39:31,894 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 23:39:32,875 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 23:39:45,338 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:39:45,832 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:39:46,086 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:39:51,489 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:43:48,195 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:43:48,552 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:43:48,715 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:43:54,484 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:48:11,637 - INFO - Starting background RAM dictionary fetch...
+2026-12-01 23:48:11,639 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-01 23:48:12,635 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-01 23:51:35,599 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:51:36,108 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:51:36,348 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:51:41,476 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:52:16,822 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:52:16,971 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-01 23:52:21,856 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:53:54,227 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-01 23:53:55,836 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-01 23:53:56,120 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-01 23:53:58,659 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:03:56,055 - INFO - Session ended cleanly: default
+2026-12-02 00:14:36,738 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:14:39,110 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:18:39,149 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:18:43,544 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:23:43,981 - INFO - Starting background RAM dictionary fetch...
+2026-12-02 00:23:43,982 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 00:23:45,113 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 00:24:37,669 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:24:42,233 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:30:45,669 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:30:45,867 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 00:30:50,856 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:30:51,023 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 00:30:57,597 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:49:03,617 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:49:05,662 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:52:15,986 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 00:52:19,031 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:00:07,352 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:00:07,629 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 01:00:07,698 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-02 01:00:07,770 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 01:00:11,659 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:00:45,310 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:00:45,901 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 01:00:46,080 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-02 01:00:46,241 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 01:00:52,156 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:07:10,958 - INFO - Session ended cleanly: default
+2026-12-02 01:12:20,284 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:12:24,825 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:29:23,550 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:29:23,552 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 01:29:24,581 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 01:29:34,832 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:29:35,037 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-02 01:29:35,234 - INFO - UDFs Detected in SQL: U_GProp, U_Brand
+2026-12-02 01:29:35,457 - INFO - UDFs Detected in SQL: U_DelWC, U_GProp
+2026-12-02 01:29:39,155 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:32:53,914 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:32:57,442 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:37:32,538 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:37:38,967 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:48:01,987 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:48:02,112 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-02 01:48:06,249 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:52:46,761 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 01:52:49,998 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:00:15,307 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:00:15,590 - INFO - UDFs Detected in SQL: U_DelWC, U_NLC
+2026-12-02 02:00:20,978 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:14:57,779 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:15:03,397 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:22:04,041 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:22:04,220 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-02 02:22:07,703 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:26:01,307 - INFO - Starting background RAM dictionary fetch...
+2026-12-02 02:26:01,309 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:26:02,386 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 02:26:33,401 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:26:37,180 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:29:22,250 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:29:25,350 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:34:07,749 - INFO - Starting background RAM dictionary fetch...
+2026-12-02 02:34:07,749 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:34:08,862 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 02:39:00,400 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-02 02:39:00,401 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:39:01,349 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 02:39:54,849 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:39:59,970 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:40:00,271 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-02 02:40:03,426 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:42:56,006 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:42:56,288 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-02 02:43:01,310 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:43:59,813 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-02 02:43:59,813 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:44:00,803 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 02:45:16,764 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:45:21,162 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:45:21,425 - INFO - UDFs Detected in SQL: U_GProp, U_Brand
+2026-12-02 02:45:25,629 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:46:10,289 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:46:38,284 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:46:41,258 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:47:37,688 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:47:41,772 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:47:46,061 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:47:49,397 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:49:04,939 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:49:10,833 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:49:17,966 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:49:22,506 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-02 02:50:34,643 - INFO - Manual schema cache refresh triggered via UI.
+2026-12-02 02:50:34,643 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:50:35,720 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 02:53:16,195 - INFO - Starting background RAM dictionary fetch...
+2026-12-02 02:53:16,197 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 02:53:17,185 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-02 11:56:47,006 - INFO - Starting background RAM dictionary fetch...
+2026-12-02 11:56:47,006 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-02 11:56:51,400 - INFO - SAP Entity Dictionary updated successfully.
