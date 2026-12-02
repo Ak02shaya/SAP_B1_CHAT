@@ -4,6 +4,7 @@ import requests
 from datetime import datetime
 from dotenv import load_dotenv
 from config import CONV_SELECT_URL, CONV_INSERT_URL, DB_API_KEY
+import json
 
 
 load_dotenv()
@@ -159,7 +160,13 @@ def build_context_messages(u_id: int, chat_id: int, current_question: str, n: in
     messages.append({"role": "user", "content": current_question})
     print(f"[CONTEXT SENT TO CLAUDE] {len(messages)} messages (prior={len(messages)-1})", flush=True)
     return messages
-    
+
+#def clean_param(text: str, limit: int = 500) -> str:
+ #   text = (text or "").replace("₹", "Rs.")
+  #  text = text.encode("ascii", "ignore").decode("ascii")  # removes emojis
+   # text = re.sub(r"\s+", " ", text).strip()              # collapses newlines & extra spaces
+   #return text[:limit] 
+
 
 def insert_conversation_turn(
     u_id: int,
@@ -174,24 +181,25 @@ def insert_conversation_turn(
     Inserts 2 rows (user + assistant) under this U_ID and CHAT_ID.
     Returns the CHAT_TITLE so the session can reuse it for subsequent questions.
     """
+
     title = chat_title if (chat_title and ques_id > 1) else extract_chat_title(question)
     sql_text = (sql_query or "").strip() or "N/A"
     
     rows = [
         {
-            "chatId": str(chat_id),
+            "chatId": chat_id,
             "chatTitle": title,
-            "userId": str(u_id),
-            "questionID": str(ques_id),
+            "userId": u_id,
+            "questionID": ques_id,
             "role": "user",
             "context": question,
             "query": sql_text
         },
         {
-            "chatId": str(chat_id),
+            "chatId": chat_id,
             "chatTitle": title,
-            "userId": str(u_id),
-            "questionID": str(ques_id),
+            "userId": u_id,
+            "questionID": ques_id,
             "role": "assistant",
             "context": summary,
             "query": sql_text
@@ -199,10 +207,23 @@ def insert_conversation_turn(
         },
     ]
 
-
     for payload in rows:
-        #resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)
-        resp = requests.post(CONV_INSERT_URL, params=payload, headers=HEADERS, timeout=15)
+        print("\n" + "=" * 55, flush=True)
+        print(f"  INSERTING ROW ({payload['role'].upper()})", flush=True)
+        print("=" * 55, flush=True)
+        for key, value in payload.items():
+            print(f"  {key:<12}: {value}", flush=True)
+        print("-" * 55, flush=True)
+
+        #resp = requests.post(
+           # CONV_INSERT_URL,
+          #  data=json.dumps(payload).encode("utf-8"),
+           # headers=HEADERS,
+          #  timeout=15,
+      #  )
+
+        resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)
+        #resp = requests.post(CONV_INSERT_URL, params=payload, headers=HEADERS, timeout=15)
         if resp.status_code != 200:
             print("InsertRecord Error:", resp.status_code, resp.text, flush=True)
 
