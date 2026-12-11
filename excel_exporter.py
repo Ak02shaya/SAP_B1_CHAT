@@ -176,7 +176,7 @@ def export_excel(request: ExportExcelRequest):
     """Zero-token endpoint: executes SQL directly against SAP HANA and streams an .xlsx file."""
     try:
         excel_buffer = build_excel_bytes(request.sql, request.question)
-        filename = request.filename or f"SAP_Report_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx"
+        filename = request.filename or f"Chat_Bot_Report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
 
         return StreamingResponse(
             excel_buffer,

@@ -27,9 +27,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const clearSessionBtn = document.getElementById("clear-session-btn");
   const logoutBtn = document.getElementById("logout-btn");
 
+  // [WORKSPACE] Grab Workspace sidebar elements from index.html
+  const workspaceToggleBtn = document.getElementById("workspace-toggle-btn");
+  const workspaceChevron = document.getElementById("workspace-chevron");
+  const workspacePanel = document.getElementById("workspace-panel");
+  const createWsProjectBtn = document.getElementById("create-ws-project-btn");
+  const workspaceProjectsTree = document.getElementById("workspace-projects-tree");
+
   let currentUsername = sessionStorage.getItem("sap_user") || null;
+  let currentUserId = Number(sessionStorage.getItem("sap_u_id")) || null;
+  let currentChatId = Number(sessionStorage.getItem("sap_chat_id")) || null;
+  let currentQuesId = Number(sessionStorage.getItem("sap_ques_id")) || 1;
+  let currentChatTitle = sessionStorage.getItem("sap_chat_title") || null;
   let activeCharts = [];
   let currentSessionId = "sess_" + Date.now();
+
+  // [WORKSPACE] Track active Project ID & Name (null when using normal Recent Chats)
+  let currentWsId = sessionStorage.getItem("sap_ws_id") ? Number(sessionStorage.getItem("sap_ws_id")) : null;
+  let currentWsName = sessionStorage.getItem("sap_ws_name") || null;
+  // [WORKSPACE] Stores [{ ws_id, ws_name, expanded, chats: [...] }] fetched from HANA
+  let workspaceTreeData = [];
 
   // --- Dynamic Per-User Conversation Management ---
   const convCountBadge = document.getElementById("conv-count-badge");
@@ -83,8 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     convs.forEach(conv => {
+      //const item = document.createElement("div");
+      // [WORKSPACE] Only highlight a Recent Chat if user is not currently inside a Workspace project
+      const isActive = !currentWsId && conv.id === currentSessionId;
       const item = document.createElement("div");
-      item.className = `conversation-item ${conv.id === currentSessionId ? "active" : ""}`;
+      item.className = `conversation-item ${isActive ? "active" : ""}`;
+
+      //item.className = `conversation-item ${conv.id === currentSessionId ? "active" : ""}`;
       item.setAttribute("data-id", conv.id);
 
       item.innerHTML = `
@@ -117,10 +139,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function selectConversation(sessionId) {
     stopListening();
+
+    // [WORKSPACE] Exit workspace mode when selecting a normal Recent Chat
+    currentWsId = null;
+    currentWsName = null;
+    sessionStorage.removeItem("sap_ws_id");
+    sessionStorage.removeItem("sap_ws_name");
+    renderWorkspaceTree();
+
     currentSessionId = sessionId;
     const convs = getUserConversations();
     const conv = convs.find(c => c.id === sessionId);
     if (!conv) return;
+
+    if (conv.backendChatId) {
+      currentChatId = Number(conv.backendChatId);
+      currentQuesId = Number(conv.quesId) || 1;
+      currentChatTitle = conv.chatTitle || null;
+      sessionStorage.setItem("sap_chat_id", String(currentChatId));
+      sessionStorage.setItem("sap_ques_id", String(currentQuesId));
+      if (currentChatTitle) {
+        sessionStorage.setItem("sap_chat_title", currentChatTitle);
+      } else {
+        sessionStorage.removeItem("sap_chat_title");
+      }
+    }
 
     renderConversationsList();
 
@@ -163,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
               const excelBox = document.createElement("div");
               const dlBtn = document.createElement("button");
               dlBtn.className = "excel-download-btn";
-              dlBtn.innerHTML = `<span>📥 Download Full Excel Report (.xlsx)</span>`;
+              dlBtn.innerHTML = `<span>📥 Download Excel Report (.xlsx)</span>`;
               dlBtn.onclick = () => downloadExcel(msg.sql);
               excelBox.appendChild(dlBtn);
               bubble.appendChild(excelBox);
@@ -206,11 +249,236 @@ document.addEventListener("DOMContentLoaded", () => {
     saveUserConversations(convs);
 
     if (currentSessionId === sessionId) {
-      createNewConversation();
+      createBackendConversation();
     } else {
       renderConversationsList();
     }
   }
+    // [WORKSPACE] Toggle collapsible Workspace section in sidebar
+  if (workspaceToggleBtn && workspacePanel) {
+    workspaceToggleBtn.addEventListener("click", () => {
+      const isHidden = workspacePanel.classList.toggle("hidden");
+      if (workspaceChevron) workspaceChevron.textContent = isHidden ? "▸" : "▾";
+    });
+  }
+
+  // [WORKSPACE] Load saved Projects & nested Chats from AI_WS_CONVERSATIONS via middleware_3.py
+  async function loadWorkspaceTreeFromBackend() {
+    if (!currentUserId || !workspaceProjectsTree) return;
+    try {
+      const res = await fetch(`/api/v1/ws/tree/${currentUserId}`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const prevExpanded = new Map(workspaceTreeData.map(w => [w.ws_id, w.expanded]));
+      const backendWorkspaces = (data.workspaces || []).map(w => ({
+        ...w,
+        expanded: prevExpanded.has(w.ws_id) ? prevExpanded.get(w.ws_id) : true
+      }));
+
+      // Keep newly created unsaved project visible until its first message is sent
+      if (currentWsId && !backendWorkspaces.some(w => w.ws_id === currentWsId)) {
+        backendWorkspaces.push({
+          ws_id: currentWsId,
+          ws_name: currentWsName || `Project ${currentWsId}`,
+          expanded: true,
+          chats: []
+        });
+      }
+
+      workspaceTreeData = backendWorkspaces;
+      renderWorkspaceTree();
+    } catch (e) {
+      console.warn("Could not load workspace tree:", e);
+    }
+  }
+
+  // [WORKSPACE] Render Project folders, "+ Chat" buttons, and nested chat threads
+  function renderWorkspaceTree() {
+    if (!workspaceProjectsTree) return;
+    workspaceProjectsTree.innerHTML = "";
+
+    if (workspaceTreeData.length === 0) {
+      workspaceProjectsTree.innerHTML = `<div style="font-size:11px; color:#64748B; padding:4px 6px;">No projects yet. Click + Create Project.</div>`;
+      return;
+    }
+
+    workspaceTreeData.forEach(ws => {
+      const isWsActive = currentWsId === ws.ws_id;
+      const projBox = document.createElement("div");
+      projBox.style.marginBottom = "6px";
+
+      const header = document.createElement("div");
+      header.className = `conversation-item ${isWsActive ? "active" : ""}`;
+      header.style.padding = "6px 8px";
+      header.innerHTML = `
+        <div class="conv-item-left" style="flex:1; min-width:0;">
+          <span class="conv-item-icon">${ws.expanded ? "📂" : "📁"}</span>
+          <span class="conv-item-title" title="${escapeHtml(ws.ws_name)}">${escapeHtml(ws.ws_name)}</span>
+        </div>
+        <button type="button" class="ws-add-chat-btn" title="New Chat in ${escapeHtml(ws.ws_name)}"
+          style="background: rgba(62,161,218,0.2); color:#3EA1DA; border:none; border-radius:4px; padding:1px 6px; font-size:11px; font-weight:700; cursor:pointer;">
+          ＋ Chat
+        </button>
+      `;
+
+      // Expand/collapse project folder on click
+      header.addEventListener("click", (e) => {
+        if (e.target.closest(".ws-add-chat-btn")) return;
+        ws.expanded = !ws.expanded;
+        renderWorkspaceTree();
+      });
+
+      // Start a new chat inside this project on "+ Chat" click
+      header.querySelector(".ws-add-chat-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        startNewWorkspaceChat(ws.ws_id, ws.ws_name);
+      });
+
+      projBox.appendChild(header);
+
+      // Render nested chats inside this project
+      if (ws.expanded && ws.chats && ws.chats.length > 0) {
+        const list = document.createElement("div");
+        list.style.paddingLeft = "14px";
+        list.style.borderLeft = "1px solid rgba(255,255,255,0.1)";
+        list.style.marginLeft = "8px";
+
+        ws.chats.forEach(c => {
+          const isChatActive = isWsActive && currentChatId === c.chat_id;
+          const chatRow = document.createElement("div");
+          chatRow.className = `conversation-item ${isChatActive ? "active" : ""}`;
+          chatRow.style.padding = "5px 8px";
+          chatRow.innerHTML = `
+            <div class="conv-item-left">
+              <span class="conv-item-icon">💬</span>
+              <span class="conv-item-title">${escapeHtml(c.chat_title || ("Chat " + c.chat_id))}</span>
+            </div>
+          `;
+          chatRow.addEventListener("click", () => openWorkspaceChat(ws, c));
+          list.appendChild(chatRow);
+        });
+        projBox.appendChild(list);
+      }
+
+      workspaceProjectsTree.appendChild(projBox);
+    });
+  }
+
+  // [WORKSPACE] "+ Create Project" -> fetches next ws_id & initializes Chat 1
+  if (createWsProjectBtn) {
+    createWsProjectBtn.addEventListener("click", async () => {
+      const name = prompt("Enter Project name (e.g., Apple Sales, Samsung Sales):");
+      if (!name || !name.trim() || !currentUserId) return;
+
+      try {
+        const res = await fetch(`/api/v1/ws/next_ws_id/${currentUserId}`);
+        if (!res.ok) throw new Error("Failed to fetch next workspace ID");
+        const data = await res.json();
+        const newWsId = Number(data.ws_id);
+        const cleanName = name.trim();
+
+        workspaceTreeData.push({ ws_id: newWsId, ws_name: cleanName, expanded: true, chats: [] });
+        await startNewWorkspaceChat(newWsId, cleanName);
+      } catch (err) {
+        console.warn("Could not create project:", err);
+      }
+    });
+  }
+
+  // [WORKSPACE] Allocate next chat_id inside (u_id, ws_id) and reset chat window
+  async function startNewWorkspaceChat(wsId, wsName) {
+    stopListening();
+    if (!currentUserId) return;
+
+    currentWsId = Number(wsId);
+    currentWsName = wsName;
+    sessionStorage.setItem("sap_ws_id", String(currentWsId));
+    sessionStorage.setItem("sap_ws_name", currentWsName);
+
+    try {
+      const res = await fetch(`/api/v1/ws/next_chat_id/${currentUserId}/${currentWsId}`);
+      if (!res.ok) throw new Error("Failed to fetch next workspace chat ID");
+      const data = await res.json();
+      currentChatId = Number(data.chat_id);
+    } catch (err) {
+      currentChatId = 1;
+    }
+
+    currentQuesId = 1;
+    currentChatTitle = null;
+    currentSessionId = `ws_${currentWsId}_chat_${currentChatId}`;
+
+    sessionStorage.setItem("sap_chat_id", String(currentChatId));
+    sessionStorage.setItem("sap_ques_id", "1");
+    sessionStorage.removeItem("sap_chat_title");
+
+    messagesList.innerHTML = "";
+    emptyState.classList.remove("hidden");
+    renderConversationsList();
+    renderWorkspaceTree();
+    promptInput.value = "";
+    promptInput.focus();
+  }
+
+  // [WORKSPACE] Reopen a saved workspace chat and render its Q&A messages
+  function openWorkspaceChat(ws, chatObj) {
+    stopListening();
+    currentWsId = Number(ws.ws_id);
+    currentWsName = ws.ws_name;
+    currentChatId = Number(chatObj.chat_id);
+    currentQuesId = Number(chatObj.max_ques_id || 1);
+    currentChatTitle = chatObj.chat_title || null;
+    currentSessionId = `ws_${currentWsId}_chat_${currentChatId}`;
+
+    sessionStorage.setItem("sap_ws_id", String(currentWsId));
+    sessionStorage.setItem("sap_ws_name", currentWsName);
+    sessionStorage.setItem("sap_chat_id", String(currentChatId));
+    sessionStorage.setItem("sap_ques_id", String(currentQuesId));
+    if (currentChatTitle) {
+      sessionStorage.setItem("sap_chat_title", currentChatTitle);
+    } else {
+      sessionStorage.removeItem("sap_chat_title");
+    }
+
+    renderConversationsList();
+    renderWorkspaceTree();
+
+    messagesList.innerHTML = "";
+    emptyState.classList.add("hidden");
+
+    (chatObj.messages || []).forEach(msg => {
+      if (msg.role === "user") {
+        appendUserMessage(msg.text);
+      } else {
+        const row = document.createElement("div");
+        row.className = "chat-row assistant";
+        const bubble = document.createElement("div");
+        bubble.className = "chat-bubble";
+
+        const content = document.createElement("div");
+        content.innerHTML = window.marked ? marked.parse(msg.text || "") : escapeHtml(msg.text || "");
+        bubble.appendChild(content);
+
+        if (msg.sql) {
+          const excelBox = document.createElement("div");
+          const dlBtn = document.createElement("button");
+          dlBtn.className = "excel-download-btn";
+          dlBtn.innerHTML = `<span>📥 Download Excel Report (.xlsx)</span>`;
+          dlBtn.onclick = () => downloadExcel(msg.sql);
+          excelBox.appendChild(dlBtn);
+          bubble.appendChild(excelBox);
+        }
+
+        row.innerHTML = `<div class="chat-avatar">🤖</div>`;
+        row.appendChild(bubble);
+        messagesList.appendChild(row);
+      }
+    });
+
+    scrollToBottom();
+  }
+  
 
   function createNewConversation() {
     stopListening();
@@ -222,7 +490,57 @@ document.addEventListener("DOMContentLoaded", () => {
     promptInput.focus();
   }
 
+  async function createBackendConversation() {
+    stopListening();
+
+    // [WORKSPACE] Exit workspace mode when clicking normal "New Conversation"
+    currentWsId = null;
+    currentWsName = null;
+    sessionStorage.removeItem("sap_ws_id");
+    sessionStorage.removeItem("sap_ws_name");
+    renderWorkspaceTree();
+
+    if (!currentUserId) {
+      showLogin();
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/v1/next_chat_id/${currentUserId}`);
+      if (!res.ok) throw new Error("Could not create a new chat");
+      const data = await res.json();
+
+      currentChatId = Number(data.chat_id);
+      sessionStorage.setItem("sap_chat_id", String(currentChatId));
+    } catch (err) {
+      console.warn("New chat ID could not be obtained:", err);
+    }
+
+    currentQuesId = 1;
+    currentChatTitle = null;
+    sessionStorage.setItem("sap_ques_id", "1");
+    sessionStorage.removeItem("sap_chat_title");
+    createNewConversation();
+  }
+
+  function updateCurrentConversationTitle(title) {
+    if (!title) return;
+
+    const convs = getUserConversations();
+    const conv = convs.find(c => c.id === currentSessionId);
+    if (conv) {
+      conv.title = title;
+      conv.chatTitle = title;
+      conv.backendChatId = currentChatId;
+      saveUserConversations(convs);
+      renderConversationsList();
+    }
+  }
+
   function appendMessageToSession(role, data) {
+    // [WORKSPACE] Skip saving to localStorage Recent Chats when inside a Workspace project
+    if (currentWsId) return;
+
     const convs = getUserConversations();
     let conv = convs.find(c => c.id === currentSessionId);
     if (!conv) {
@@ -234,11 +552,18 @@ document.addEventListener("DOMContentLoaded", () => {
       conv = {
         id: currentSessionId,
         title: title,
+        chatTitle: currentChatTitle,
+        backendChatId: currentChatId,
+        quesId: currentQuesId,
         createdAt: Date.now(),
         timeStr: formatTime(Date.now()),
         messages: []
       };
       convs.unshift(conv);
+    } else {
+      conv.chatTitle = currentChatTitle;
+      conv.backendChatId = currentChatId;
+      conv.quesId = currentQuesId;
     }
 
     if (role === "user") {
@@ -262,7 +587,7 @@ document.addEventListener("DOMContentLoaded", () => {
     togglePasswordBtn.addEventListener("click", () => {
       const isPassword = passwordInput.getAttribute("type") === "password";
       passwordInput.setAttribute("type", isPassword ? "text" : "password");
-      togglePasswordBtn.textContent = isPassword ? "🙈" : "👁";
+      togglePasswordBtn.textContent = isPassword ? "🙈" : "👁️";
     });
   }
 
@@ -278,6 +603,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     try {
       renderConversationsList();
+      // [WORKSPACE] Load saved Workspace projects from HANA on login/refresh
+      loadWorkspaceTreeFromBackend();
+
     } catch (e) {
       console.warn("Error rendering conversations list", e);
     }
@@ -286,7 +614,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showLogin() {
     sessionStorage.removeItem("sap_user");
+    sessionStorage.removeItem("sap_u_id");
+    sessionStorage.removeItem("sap_chat_id");
+    sessionStorage.removeItem("sap_ques_id");
+    sessionStorage.removeItem("sap_chat_title");
+    //Each of those lines clears temporary browser memory when a user logs out so the next person who logs in starts with a clean screen:
+    sessionStorage.removeItem("sap_ws_id");
+    sessionStorage.removeItem("sap_ws_name"); //When the user logs out
+    currentWsId = null;
+    currentWsName = null;
+    workspaceTreeData = [];
+    if (workspaceProjectsTree) workspaceProjectsTree.innerHTML = "";
+
     currentUsername = null;
+    currentUserId = null;
+    currentChatId = null;
+    currentQuesId = 1;
+    currentChatTitle = null;
     appScreen.classList.add("hidden");
     loginScreen.classList.remove("hidden");
     passwordInput.value = "";
@@ -322,7 +666,25 @@ document.addEventListener("DOMContentLoaded", () => {
       if (res.ok) {
         const data = await res.json();
         currentUsername = data.username || u;
+        currentUserId = Number(data.U_ID);
         sessionStorage.setItem("sap_user", currentUsername);
+        sessionStorage.setItem("sap_u_id", String(currentUserId));
+
+        try {
+          const chatRes = await fetch(`/api/v1/next_chat_id/${currentUserId}`);
+          if (!chatRes.ok) throw new Error("Could not obtain backend chat ID");
+          const chatData = await chatRes.json();
+          currentChatId = Number(chatData.chat_id);
+          currentQuesId = 1;
+          currentChatTitle = null;
+          sessionStorage.setItem("sap_chat_id", String(currentChatId));
+          sessionStorage.setItem("sap_ques_id", "1");
+          sessionStorage.removeItem("sap_chat_title");
+        } catch (chatErr) {
+          loginError.textContent = "Signed in, but could not initialize a chat.";
+          loginError.classList.remove("hidden");
+        }
+
         showApp();
       } else if (res.status === 401) {
         loginError.textContent = "Invalid username or password. Please try again.";
@@ -358,18 +720,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   clearSessionBtn.addEventListener("click", async () => {
     try {
-      await fetch("/api/v1/clear_conversation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: "default" })
-      });
+      await fetch("/api/v1/clear_cache", { method: "POST" });
     } catch (e) {}
     localStorage.removeItem(getStorageKey());
-    createNewConversation();
+    createBackendConversation();
   });
 
   newChatBtn.addEventListener("click", () => {
-    createNewConversation();
+    createBackendConversation();
   });
 
   // --- 5. Unified Prompt Submission ---
@@ -631,7 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "🧠 Analyzing business intent & rules...",
       "🔍 Checking SAP HANA table joins & UDFs...",
       "⚡ Querying real-time enterprise database...",
-      "📊 Synthesizing insights & generating charts..."
+      "📊 Synthesizing insights..."
     ];
     let stepIndex = 0;
     const stepEl = document.getElementById(`thinking_step_${msgId}`);
@@ -654,6 +1012,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let capturedVisual = null;
     let hasError = false;
     let hasStartedStreaming = false;
+    let isClarification = false;
 
     // Containers inside the bubble (SQL and Metrics containers are completely omitted for a clean UI!)
     const contentContainer = document.createElement("div");
@@ -662,10 +1021,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const followupsContainer = document.createElement("div");
 
     try {
+      if (!currentUserId || !currentChatId) {
+        throw new Error("Missing login or chat session. Please sign in again.");
+      }
+
       const response = await fetch("/api/v1/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: userPrompt, session_id: "default" })
+        body: JSON.stringify({
+          question: userPrompt,
+          u_id: currentUserId,
+          chat_id: currentChatId,
+          ques_id: currentQuesId,
+          chat_title: currentChatTitle,
+          // [WORKSPACE] Routes turn to AI_WS_CONVERSATIONS in middleware_3.py when set
+          ws_id: currentWsId,
+          ws_name: currentWsName
+        })
       });
 
       if (!response.ok) {
@@ -710,7 +1082,22 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (chunk.type === "visual") {
               capturedVisual = chunk.visual;
               renderVisualChart(chartContainer, capturedVisual);
+            } else if (chunk.type === "chat_title") {
+              currentChatTitle = chunk.title || null;
+              if (currentChatTitle) {
+                sessionStorage.setItem("sap_chat_title", currentChatTitle);
+              } else {
+                sessionStorage.removeItem("sap_chat_title");
+              }
+             // updateCurrentConversationTitle(currentChatTitle);
+             // [WORKSPACE] Refresh sidebar Workspace tree if in a project; otherwise update Recent Chat title
+            if (currentWsId) {
+              loadWorkspaceTreeFromBackend();
+            } else {
+              updateCurrentConversationTitle(currentChatTitle);
+            }
             } else if (chunk.type === "clarification_menu") {
+              isClarification = true;
               if (!hasStartedStreaming) {
                 hasStartedStreaming = true;
                 clearInterval(thinkingInterval);
@@ -749,6 +1136,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
       clearInterval(thinkingInterval);
 
+      if (!hasError && !isClarification) {
+
+        currentQuesId += 1;
+        sessionStorage.setItem("sap_ques_id", String(currentQuesId));
+        if (!currentWsId) {
+          const convs = getUserConversations();
+          const conv = convs.find(c => c.id === currentSessionId);
+          if (conv) {
+            conv.quesId = currentQuesId;
+            conv.backendChatId = currentChatId;
+            conv.chatTitle = currentChatTitle;
+            saveUserConversations(convs);
+          }
+        }
+      }
+
+      //   const convs = getUserConversations();
+      //   const conv = convs.find(c => c.id === currentSessionId);
+      //   if (conv) {
+      //     conv.quesId = currentQuesId;
+      //     conv.backendChatId = currentChatId;
+      //     conv.chatTitle = currentChatTitle;
+      //     saveUserConversations(convs);
+      //   }
+      // }
+
       // Post-process response: Parse follow-up buttons ([BUTTON])
       if (!hasError && fullResponse) {
         const rawLines = fullResponse.split("\n");
@@ -783,7 +1196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (capturedSql && wantsExcel(userPrompt)) {
           const dlBtn = document.createElement("button");
           dlBtn.className = "excel-download-btn";
-          dlBtn.innerHTML = `<span>📥 Download Full Excel Report (.xlsx)</span>`;
+          dlBtn.innerHTML = `<span>📥 Download Excel Report (.xlsx)</span>`;
           dlBtn.onclick = () => downloadExcel(capturedSql);
           excelContainer.appendChild(dlBtn);
         }
@@ -807,39 +1220,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 9. Plotly Visual Rendering (Permanent Dark Palette) ---
   function renderVisualChart(container, visual) {
-    if (!visual || !visual.plotly_fig || !window.Plotly) return;
+    if (!visual || !window.Plotly) return;
 
-    const chartDivId = "chart_" + Math.random().toString(36).substring(2, 9);
-    const chartWrapper = document.createElement("div");
-    chartWrapper.className = "chart-container";
-    chartWrapper.innerHTML = `<div id="${chartDivId}" style="width: 100%; min-height: 380px;"></div>`;
-    container.appendChild(chartWrapper);
+    let charts = Array.isArray(visual.charts) ? visual.charts : [];
+    if (!charts.length && visual.chart) charts = [visual.chart];
+    if (!charts.length && visual.plotly_fig) charts = [{ plotly_fig: visual.plotly_fig }];
 
-    const fig = visual.plotly_fig;
+    charts.forEach(chart => {
+      if (!chart || !chart.plotly_fig) return;
 
-    if (fig.layout) {
-      fig.layout.font = { color: "#F4F4F6", family: "Inter, sans-serif" };
-      fig.layout.paper_bgcolor = "rgba(0,0,0,0)";
-      fig.layout.plot_bgcolor = "rgba(0,0,0,0)";
-      if (!fig.layout.hoverlabel) {
-        fig.layout.hoverlabel = {
-          bgcolor: "#1E222A",
-          font: { color: "#F4F4F6", family: "Inter, sans-serif", size: 13 },
-          bordercolor: "rgba(255, 255, 255, 0.15)"
-        };
+      const chartDivId = "chart_" + Math.random().toString(36).substring(2, 9);
+      const chartWrapper = document.createElement("div");
+      chartWrapper.className = "chart-container";
+      chartWrapper.innerHTML = `<div id="${chartDivId}" style="width: 100%; min-height: 380px;"></div>`;
+      container.appendChild(chartWrapper);
+
+      const fig = chart.plotly_fig;
+      if (fig.layout) {
+        fig.layout.font = { color: "#F4F4F6", family: "Inter, sans-serif" };
+        fig.layout.paper_bgcolor = "rgba(0,0,0,0)";
+        fig.layout.plot_bgcolor = "rgba(0,0,0,0)";
+        if (!fig.layout.hoverlabel) {
+          fig.layout.hoverlabel = {
+            bgcolor: "#1E222A",
+            font: { color: "#F4F4F6", family: "Inter, sans-serif", size: 13 },
+            bordercolor: "rgba(255, 255, 255, 0.15)"
+          };
+        }
+        if (fig.layout.xaxis) {
+          fig.layout.xaxis.gridcolor = "rgba(255,255,255,0.08)";
+          fig.layout.xaxis.color = "#A1A7B5";
+        }
+        if (fig.layout.yaxis) {
+          fig.layout.yaxis.gridcolor = "rgba(255,255,255,0.08)";
+          fig.layout.yaxis.color = "#A1A7B5";
+        }
       }
-      if (fig.layout.xaxis) {
-        fig.layout.xaxis.gridcolor = "rgba(255,255,255,0.08)";
-        fig.layout.xaxis.color = "#A1A7B5";
-      }
-      if (fig.layout.yaxis) {
-        fig.layout.yaxis.gridcolor = "rgba(255,255,255,0.08)";
-        fig.layout.yaxis.color = "#A1A7B5";
-      }
-    }
 
-    Plotly.newPlot(chartDivId, fig.data, fig.layout, { responsive: true, displayModeBar: false });
-    activeCharts.push(chartDivId);
+      Plotly.newPlot(chartDivId, fig.data, fig.layout, { responsive: true, displayModeBar: false });
+      activeCharts.push(chartDivId);
+    });
+
     scrollToBottom();
   }
 
@@ -849,7 +1270,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = await fetch("/api/v1/export_excel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sql })
+        body: JSON.stringify({
+          sql,
+          filename: `Chat_Bot_Report_${new Date().toISOString().slice(0, 10)}.xlsx`
+        })
       });
 
       if (!res.ok) throw new Error("Excel export failed");
@@ -858,7 +1282,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `SAP_Report_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.download = `Chat_Bot_Report_${new Date().toISOString().slice(0, 10)}.xlsx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -883,7 +1307,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- 11. Initial App Boot (Runs after all listeners are registered!) ---
-  if (currentUsername) {
+  if (currentUsername && currentUserId && currentChatId) {
     showApp();
   } else {
     showLogin();

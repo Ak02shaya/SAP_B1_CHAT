@@ -5,6 +5,7 @@ import json
 import re
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
+import streamlit.components.v1 as components
 #import holidays
 
 load_dotenv()
@@ -158,6 +159,102 @@ if st.session_state.username:
 
 st.sidebar.button("Logout", on_click=handle_logout)
 st.sidebar.divider()
+# --- Project Folders & Excel Workspace ---
+
+# ──────────────────────────────────────────────────────────────
+#  Sidebar: Project Folder Explorer (Replaces Project ID +/- Box)
+# ──────────────────────────────────────────────────────────────
+st.sidebar.markdown("### 📁 Project Excel Workspace")
+
+user_id = int(st.session_state.get("user_id", 1))
+
+# 1. Fetch all active files across all projects for this user
+all_user_files: list[dict] = []
+try:
+    list_res = requests.get(f"{MIDDLEWARE_BASE_URL}/api/list/{user_id}", timeout=15)
+    if list_res.status_code == 200:
+        all_user_files = list_res.json().get("files", [])
+except Exception as exc:
+    st.sidebar.warning(f"Could not load project folders: {exc}")
+
+# Group files by PROJECT_ID -> {1: [file1, file2], 2: [file3]}
+projects_map: dict[int, list[dict]] = {}
+for f in all_user_files:
+    pid = int(f.get("PROJECT_ID") or f.get("projectId") or 1)
+    projects_map.setdefault(pid, []).append(f)
+
+# Ensure active_project_id exists in session_state (defaults to latest project or 1)
+if "active_project_id" not in st.session_state:
+    st.session_state.active_project_id = max(projects_map.keys()) if projects_map else 1
+
+# Keep newly created empty project visible until its first file is uploaded
+projects_map.setdefault(int(st.session_state.active_project_id), [])
+
+# 2. "+ New Project" button (auto-increments MAX(PROJECT_ID) + 1)
+if st.sidebar.button("➕ New Project Folder", use_container_width=True):
+    next_pid = max(projects_map.keys(), default=0) + 1
+    try:
+        nxt_res = requests.get(f"{MIDDLEWARE_BASE_URL}/api/next-project-id/{user_id}", timeout=10)
+        if nxt_res.status_code == 200:
+            api_next = int(nxt_res.json().get("nextProjectId", next_pid))
+            next_pid = max(next_pid, api_next)
+    except Exception:
+        pass
+    st.session_state.active_project_id = next_pid
+    st.rerun()
+
+# 3. Render each Project as a clickable folder expander showing its Excel files
+for pid in sorted(projects_map.keys()):
+    files_in_proj = projects_map[pid]
+    is_selected = int(st.session_state.active_project_id) == pid
+    folder_badge = "✅ Active" if is_selected else f"{len(files_in_proj)} file(s)"
+
+    with st.sidebar.expander(f"📁 Project {pid}  ({folder_badge})", expanded=is_selected):
+        if not is_selected:
+            if st.button(f"Select Project {pid}", key=f"select_proj_{pid}", use_container_width=True):
+                st.session_state.active_project_id = pid
+                st.rerun()
+
+        if files_in_proj:
+            for item in files_in_proj:
+                fname = item.get("FILE_NAME") or item.get("fileName") or "Unnamed"
+                fid = item.get("FILE_ID") or item.get("fileId") or ""
+                st.markdown(f"📄 `{fname}` *(ID: {fid})*")
+        else:
+            st.caption("No files uploaded in this folder yet.")
+
+project_id = int(st.session_state.active_project_id)
+st.sidebar.caption(f"Current Workspace: **Project {project_id}**")
+
+# 4. Query Source Selector
+query_source = st.sidebar.radio(
+    "Query Source",
+    ["SAP B1 Live ERP", "Uploaded Project Excel Files"],
+    index=1,
+)
+
+# 5. Upload Excel / CSV into the currently selected Project Folder
+uploaded_file = st.sidebar.file_uploader(
+    f"Upload Excel / CSV to Project {project_id}",
+    type=["xlsx", "xls", "csv"],
+    key=f"uploader_proj_{project_id}",
+)
+
+if uploaded_file is not None:
+    if st.sidebar.button(f"⬆️ Upload to Project {project_id}", use_container_width=True):
+        with st.spinner(f"Ingesting {uploaded_file.name} into Project {project_id}..."):
+            up_res = requests.post(
+                f"{MIDDLEWARE_BASE_URL}/api/upload-excel",
+                data={"userId": user_id, "projectId": project_id},
+                files={"file": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)},
+                timeout=120,
+            )
+        if up_res.status_code == 200:
+            st.sidebar.success(f"Uploaded {uploaded_file.name} to Project {project_id}!")
+            st.rerun()
+        else:
+            st.sidebar.error(f"Upload failed: {up_res.text}")
+
 #show the title on side
 if st.session_state.get("chat_title"):
     st.sidebar.markdown(f"**💬 Current Chat:**\n\n{st.session_state.chat_title}")
@@ -270,6 +367,44 @@ if prompt:
 # --- Process Latest User Message ---
 if st.session_state.messages and st.session_state.messages[-1]["role"] == "user":
     user_input = st.session_state.messages[-1]["content"]
+    if query_source == "Uploaded Project Excel Files":
+        with st.chat_message("assistant"):
+            with st.spinner("Querying your project Excel sheets..."):
+                try:
+                    ex_res = requests.post(
+                        f"{MIDDLEWARE_BASE_URL}/api/ask-excel",
+                        json={
+                            "userId": st.session_state.u_id,
+                            "projectId": int(project_id),
+                            "question": user_input,
+                        },
+                        timeout=120,
+                    )
+                    if ex_res.ok:
+                        payload = ex_res.json()
+                        st.code(payload["sql"], language="sql")
+                        st.dataframe(payload["rows"], use_container_width=True)
+                        st.caption(
+                            f"Rows: {payload['rowCount']} | "
+                            f"Time: {payload['timingSeconds']['total']}s | "
+                            f"Tokens: {payload['tokenUsage']['totalTokens']}"
+                        )
+                        st.session_state.messages.append(
+                            {
+                                "role": "assistant",
+                                "content": f"Found **{payload['rowCount']}** matching row(s) from Project {int(project_id)}.",
+                                "sql": payload["sql"],
+                                "tables": [f"user_{st.session_state.u_id}.duckdb"],
+                                "time_seconds": payload["timingSeconds"]["total"],
+                                "input_tokens": payload["tokenUsage"]["inputTokens"],
+                                "output_tokens": payload["tokenUsage"]["outputTokens"],
+                            }
+                        )
+                    else:
+                        st.error(f"Excel Query Error: {ex_res.text}")
+                except requests.exceptions.RequestException as e:
+                    st.error(f"Backend Connection Error: {e}")
+        st.stop()
 
     # Zero-token fast path: export the previous query directly to Excel without calling Claude
     if is_followup_export(user_input):

@@ -9,5 +9,4 @@ sqlparse
 openpyxl
 plotly-express
 yake
-matplotlib
-seaborn
+duckdb

@@ -18,3 +18,6 @@ LIVE_QUERY_URL  = build_url("GetDatas")                 # Live DB (business quer
 USER_AUTH_URL   = build_url("GetUserData")           # User DB (AI_USERS login)
 CONV_SELECT_URL = build_url("GetLastDetails")  # User DB (AI_CONVERSATIONS select)
 CONV_INSERT_URL = build_url("InsertRecord")  # User DB (AI_CONVERSATIONS insert)
+FILE_INSERT_URL = build_url("FileDetailsInsert")  # User DB (AI_FILES insert)
+FILE_SELECT_URL  = build_url("GetFileDetails") #getfiledetails
+WS_CONV_INSERT_URL = build_url("WSRecordInsert") # User DB (AI_Workspace_CONVERSATIONS insert)

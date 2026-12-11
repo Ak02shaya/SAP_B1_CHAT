@@ -23,10 +23,19 @@ from conversation_cache import (
     get_next_ques_id,
 )
 
+from workspace_manager import (
+    get_next_ws_id,
+    get_next_ws_chat_id,
+    get_next_ws_ques_id,
+    build_ws_context_messages,
+    insert_ws_conversation_turn,
+    get_user_workspaces_tree,
+)
+
 from excel_exporter import router as excel_router
 from auth import router as auth_router
 from config import LIVE_QUERY_URL, DB_API_KEY
-
+#from excel_duckdb_query import router as excel_duckdb_router
 
 #init_db()
 #init_conversation_db()
@@ -51,8 +60,7 @@ def llm_options(effort: str) -> dict:
         return {}
     return {"extra_body": {"thinking": {"type": "between_tools"}, "output_config": {"effort": effort}}}
 
-#COMPANY_API_URL = os.getenv("DB_URL")
-#COMPANY_API_KEY = os.getenv("COMPANY_API_KEY")
+
 HANA_SCHEMA = os.getenv("HANA_SCHEMA_NAME")
 
 import sys
@@ -84,6 +92,8 @@ app = FastAPI()
 app.include_router(auth_router)
 app.include_router(excel_router)
 
+#app.include_router(excel_duckdb_router)
+
 @app.on_event("startup")
 def startup_event():
     logger.info("Starting background RAM dictionary fetch...")
@@ -93,12 +103,15 @@ def startup_event():
 #class AskRequest(BaseModel):
     #question: str
     #session_id: str = "default"
+
 class AskRequest(BaseModel):
     question: str
     u_id: int
     chat_id: int
     ques_id: int = 1
     chat_title: str | None = None
+    ws_id: int | None = None
+    ws_name: str | None = None
 
 def generate_session_id(question: str) -> str:
     """Generates a simple session hash. The frontend can also send one."""
@@ -246,6 +259,13 @@ def make_result_preview(raw_data, max_rows: int = 10, max_chars: int = 1200):
     text = to_model_json(rows[:max_rows])
     return text if len(text) <= max_chars else text[:max_chars] + "..."
 
+def sql_escape(value):
+    if value is None:
+        return None
+    s = str(value)
+    s = s.replace("\\'", "'")
+    s = s.replace("\\", "")
+    return s.replace("'", "")  # Remove apostrophes
 
 # ──────────────────────────────────────────────────────────────
 #  Terminal SQL Logger
@@ -285,6 +305,21 @@ def clear_conversation_history(request: ClearConversationRequest):
     """No-op for HANA persistence: history is preserved per U_ID and CHAT_ID."""
     logger.info(f"Session ended cleanly: {request.session_id}")
     return {"status": "success", "message": "Session closed."}
+
+ # Next Workspace / Chat / Question ID" endpoints for the frontend to get the next available IDs for a user.
+@app.get("/api/v1/ws/next_ws_id/{u_id}")
+def fetch_next_ws_id(u_id: int):
+    return {"ws_id": get_next_ws_id(u_id)}
+
+
+@app.get("/api/v1/ws/next_chat_id/{u_id}/{ws_id}")
+def fetch_next_ws_chat_id(u_id: int, ws_id: int):
+    return {"chat_id": get_next_ws_chat_id(u_id, ws_id)}
+
+
+@app.get("/api/v1/ws/tree/{u_id}")
+def fetch_user_workspaces_tree(u_id: int):
+    return {"workspaces": get_user_workspaces_tree(u_id)}
 
 
 @app.post("/api/v1/ask")
@@ -360,6 +395,11 @@ MINIMAL COLUMNS (applies to every query)
 - Do not mention identifier columns in the answer unless useful.
 
 CONVERSATIONAL MEMORY & FOLLOW-UP RULES (CRITICAL)
+- The message marked CURRENT QUESTION is the only request you must answer in this turn.
+- Use earlier conversation turns only to resolve references, entities, filters, or constraints relevant to that question.
+- Use prior verified answers as context for the current question; never tell the user to disregard a value or claim it was not taken from a query—if required information is missing, run a new query or ask one focused clarification.
+- Do not answer or recap earlier questions unless the current question explicitly asks you to.
+- If the current question changes an earlier filter, follow the new filter. Preserve earlier filters only when the user refers to them or clearly continues the same analysis.
 - Earlier turns in the messages contain ONLY the user's questions and verified text answers. Their SQL queries and raw tool outputs are intentionally omitted from history to save tokens—every figure in an earlier assistant turn already came from a valid SAP HANA query. Treat all prior assistant turns as verified facts and never retract, question, or comment on them.
 - Words such as "that item", "it", "its", "that vendor", "the same", "them", "that invoice" refer to the entities in the most recent relevant earlier answer. Take their keys ("ItemCode", "CardCode", "DocEntry") from the key rows or the SQL used, and filter by KEY, never by name. Do not call search_dictionary again for an entity that was already resolved.
 - A follow-up such as barcode, vendor details, payment details or items on that invoice is a NEW query on the right table filtered by that key. Do not re-run the earlier query unless asked.
@@ -581,7 +621,43 @@ FORMATTING RULES (all answers)
             ]
 
             # Build messages WITH full prior conversation context for continuous conversation flow
-            messages = build_context_messages(request.u_id, request.chat_id, request.question) #remove session id
+            #messages = build_context_messages(request.u_id, request.chat_id, request.question) #remove session id
+            if request.ws_id:  #for workspace context, include ws_id in the messages
+                 messages = build_ws_context_messages(request.u_id, request.ws_id, request.chat_id, request.question)
+            else: #no workspace context, use only chat_id and question
+                 messages = build_context_messages(request.u_id, request.chat_id, request.question)
+
+            # Initialize these two once so they are safe across all 3 save blocks
+            insert_sql = None
+            question_text = request.question.translate(str.maketrans("", "", "'’‘"))
+
+            # ADD persist_turn (inside generate_stream, right before max_loops = 6)
+            def persist_turn(ans_text: str, sql_str: str | None, in_tok: int = 0, out_tok: int = 0) -> str:
+                if request.ws_id:
+                    q_id = get_next_ws_ques_id(request.u_id, request.ws_id, request.chat_id)
+                    return insert_ws_conversation_turn(
+                        u_id=request.u_id,
+                        ws_id=request.ws_id,
+                        ws_name=request.ws_name or f"Project {request.ws_id}",
+                        chat_id=request.chat_id,
+                        ques_id=q_id,
+                        question=sql_escape(question_text),
+                        summary=sql_escape(clean_summary(ans_text)),
+                        sql_query=sql_str,
+                        chat_title=request.chat_title, #this request have been saved in saved_title
+                        input_tokens=in_tok,
+                        output_tokens=out_tok,
+                    )
+                q_id = get_next_ques_id(request.u_id, request.chat_id)
+                return insert_conversation_turn(
+                    u_id=request.u_id,
+                    chat_id=request.chat_id,
+                    ques_id=q_id,
+                    question=sql_escape(question_text),
+                    summary=sql_escape(clean_summary(ans_text)),
+                    sql_query=sql_str,
+                    chat_title=request.chat_title,
+                )
 
             max_loops = 6
             last_result_preview = None
@@ -704,16 +780,23 @@ FORMATTING RULES (all answers)
 
                     # Save turns into conversation cache so future follow-up questions retain context
                     current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
-                    saved_title = insert_conversation_turn(
-                        u_id=request.u_id,
-                        chat_id=request.chat_id,
-                        ques_id=current_ques_id,
-                        question=request.question,
-                        #sql_query=cached_sql,
-                        #sql_query=joined_sql(executed),
-                        sql_query=insert_sql,
-                        summary=clean_summary(response_text),
-                        chat_title=request.chat_title,
+                    question_text = request.question
+                    question_text = question_text.translate(
+                    str.maketrans("", "", "'’‘"))
+                    # saved_title = insert_conversation_turn(
+                    #     u_id=request.u_id,
+                    #     chat_id=request.chat_id,
+                    #     ques_id=current_ques_id,
+                    #     question=sql_escape(question_text),
+                    #     sql_query=insert_sql,
+                    #     summary=sql_escape(clean_summary(response_text)),
+                    #     chat_title=request.chat_title,
+                    # )
+                    saved_title = persist_turn(    #saved_title is updated with the return value of persist_turn  
+                        response_text,
+                        insert_sql,
+                        total_in_tokens,
+                        total_out_tokens,
                     )
                     yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
 
@@ -743,16 +826,23 @@ FORMATTING RULES (all answers)
                     "text": fallback_msg
                 }) + "\n"
                 current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
-                saved_title = insert_conversation_turn(
-                        u_id=request.u_id,
-                        chat_id=request.chat_id,
-                        #ques_id=request.ques_id,
-                        ques_id=current_ques_id,
-                        question=request.question,
-                        summary=fallback_msg,
-                        #sql_query=cached_sql,
-                        sql_query=None,
-                        chat_title=request.chat_title,
+                print(f"SUMMARY: {clean_summary(full_final_resp)}")
+                print(f"QUERY: {insert_sql}")
+                # saved_title = insert_conversation_turn(
+                #         u_id=request.u_id,
+                #         chat_id=request.chat_id,
+                #         #ques_id=request.ques_id,
+                #         ques_id=current_ques_id,
+                #         question=sql_escape(question_text),
+                #         summary=sql_escape(fallback_msg),
+                #         sql_query=None,
+                #         chat_title=request.chat_title,
+                # )
+                saved_title = persist_turn(
+                    fallback_msg,
+                    None,
+                    total_in_tokens,
+                    total_out_tokens,
                 )
                 yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
                 execution_time = round(time.time() - start_time, 2)
@@ -785,22 +875,47 @@ FORMATTING RULES (all answers)
                     yield json.dumps({"type": "chunk", "text": text}) + "\n"
 
             # Save completed analytical turn to conversation cache
-            summary_to_save = clean_summary(response_text)
-            print("\n--- DB SUMMARY OBJECT (DIRECT ANSWER) ---")
-            print(repr(summary_to_save))
-            print("-----------------------------------------\n")
-            
-            current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
-            saved_title = insert_conversation_turn(
-                        u_id=request.u_id,
-                        chat_id=request.chat_id,
-                        #ques_id=request.ques_id,
-                        ques_id=current_ques_id,
-                        question=request.question,
-                        summary=clean_summary(full_final_resp),
-                        #sql_query=joined_sql(executed),
-                        sql_query=insert_sql,
-                        chat_title=request.chat_title,
+            # summary_to_save = clean_summary(response_text)
+            # print("\n--- DB SUMMARY OBJECT (DIRECT ANSWER) ---")
+            # print(repr(summary_to_save))
+            # print("-----------------------------------------\n")
+            # current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
+            # saved_title = insert_conversation_turn(
+            #             u_id=request.u_id,
+            #             chat_id=request.chat_id,
+            #             ques_id=current_ques_id,
+            #             question=sql_escape(question_text),
+            #             summary=sql_escape(clean_summary(full_final_resp)),
+            #             sql_query=insert_sql,
+            #             chat_title=request.chat_title,
+            # )
+            # yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
+
+            # visual = build_visual_from_summary(full_final_resp, user_prompt=request.question)
+            # if visual:
+            #     yield json.dumps({"type": "visual", "visual": visual}) + "\n"
+
+            # summary_generation_time = round(time.time() - summary_start_time, 2)
+            # execution_time = round(time.time() - start_time, 2)
+
+            # yield json.dumps({
+            #     "type": "metrics",
+            #     "time_seconds": execution_time,
+            #     "sql_gen_sec": sql_generation_time,
+            #     "db_exec_sec": db_execution_time,
+            #     "summary_sec": summary_generation_time,
+            #     "input_tokens": total_in_tokens + stream.get_final_message().usage.input_tokens,
+            #     "output_tokens": total_out_tokens + stream.get_final_message().usage.output_tokens
+            # }) + "\n"
+            final_usage = stream.get_final_message().usage
+            in_tok = total_in_tokens + final_usage.input_tokens
+            out_tok = total_out_tokens + final_usage.output_tokens
+
+            saved_title = persist_turn(
+                full_final_resp,
+                insert_sql,
+                in_tok,
+                out_tok,
             )
             yield json.dumps({"type": "chat_title", "title": saved_title}) + "\n"
 
@@ -817,12 +932,17 @@ FORMATTING RULES (all answers)
                 "sql_gen_sec": sql_generation_time,
                 "db_exec_sec": db_execution_time,
                 "summary_sec": summary_generation_time,
-                "input_tokens": total_in_tokens + stream.get_final_message().usage.input_tokens,
-                "output_tokens": total_out_tokens + stream.get_final_message().usage.output_tokens
+                "input_tokens": in_tok,
+                "output_tokens": out_tok
             }) + "\n"
-
+            
         except Exception as e:
             logger.error(f"System Error: {str(e)}")
             yield json.dumps({"type": "error", "text": f"System Error: {str(e)}"}) + "\n"
 
     return StreamingResponse(generate_stream(), media_type="application/x-ndjson")
+
+from fastapi.staticfiles import StaticFiles
+FRONTEND_DIR = Path(__file__).parent / "static"
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
