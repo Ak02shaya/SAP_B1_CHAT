@@ -33,6 +33,7 @@ from workspace_manager import (
 )
 
 from excel_exporter import router as excel_router
+from pdf_exporter import router as pdf_router
 from auth import router as auth_router
 from config import LIVE_QUERY_URL, DB_API_KEY
 from dashboard_manager import (
@@ -69,6 +70,160 @@ def llm_options(effort: str) -> dict:
     return {"extra_body": {"thinking": {"type": "between_tools"}, "output_config": {"effort": effort}}}
 
 
+PDF_REQUEST_RE = re.compile(r"\bpdfs?\b|\bportable document(?: format)?\b", re.IGNORECASE)
+EXCEL_REQUEST_RE = re.compile(r"\b(?:excel|xlsx|sheet|spreadsheet)\b", re.IGNORECASE)
+PDF_FOLLOWUP_RE = re.compile(
+    r"\b(?:same|above|previous|another|different|similar|like|that|those|again)\b|"
+    r"\b(?:what|how) about\b",
+    re.IGNORECASE,
+)
+PDF_OUTPUT_TOOL = {
+    "name": "return_pdf_outputs",
+    "description": "Return separate concise chat text and complete PDF report content.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "chat_reply": {
+                "type": "string",
+                "description": "A polite greeting and at most two short summary sentences for the chat UI. Do not show equations, detailed breakdowns, or [BUTTON] follow-up lines.",
+            },
+            "pdf_content": {
+                "type": "string",
+                "description": "Standalone report-ready Markdown for the PDF. Use verified HANA results, relevant headings and tables. Do not include arithmetic equations or values not present in the HANA results.",
+            },
+        },
+        "required": ["chat_reply", "pdf_content"],
+    },
+}
+
+
+def is_pdf_request(question: str) -> bool:
+    return bool(PDF_REQUEST_RE.search(question or ""))
+
+
+def is_pdf_followup(question: str, messages: list[dict]) -> bool:
+    if is_pdf_request(question):
+        return True
+    if EXCEL_REQUEST_RE.search(question or "") or not PDF_FOLLOWUP_RE.search(question or ""):
+        return False
+
+    prior_user_messages = [
+        message for message in messages[:-1]
+        if message.get("role") == "user" and isinstance(message.get("content"), str)
+    ]
+    for message in reversed(prior_user_messages):
+        prior_question = message["content"]
+        if is_pdf_request(prior_question):
+            return True
+        if EXCEL_REQUEST_RE.search(prior_question) or not PDF_FOLLOWUP_RE.search(prior_question):
+            return False
+    return False
+
+
+def extract_pdf_outputs(response) -> tuple[str, str, int, int]:
+    block = next(
+        (
+            item for item in response.content
+            if getattr(item, "type", None) == "tool_use"
+            and getattr(item, "name", None) == PDF_OUTPUT_TOOL["name"]
+        ),
+        None,
+    )
+    if block is None or not isinstance(block.input, dict):
+        raise RuntimeError("The assistant did not return separate chat and PDF content")
+
+    chat_reply = block.input.get("chat_reply")
+    pdf_content = block.input.get("pdf_content")
+    if not isinstance(chat_reply, str) or not chat_reply.strip():
+        raise RuntimeError("The assistant returned an empty chat summary")
+    if not isinstance(pdf_content, str) or not pdf_content.strip():
+        raise RuntimeError("The assistant returned empty PDF content")
+
+    usage = response.usage
+    return (
+        chat_reply.strip(),
+        pdf_content.strip(),
+        int(usage.input_tokens),
+        int(usage.output_tokens),
+    )
+
+
+def build_pdf_formatter_messages(messages: list[dict]) -> list[dict]:
+    tool_names = {}
+    transcript = []
+
+    def value(block, key, default=None):
+        if isinstance(block, dict):
+            return block.get(key, default)
+        return getattr(block, key, default)
+
+    def text_content(content):
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            return "\n".join(
+                str(value(block, "text", ""))
+                for block in content
+                if value(block, "type") == "text"
+            )
+        return json.dumps(content, ensure_ascii=False, default=str)
+
+    for message in messages:
+        role = message.get("role", "user")
+        content = message.get("content", "")
+        if isinstance(content, str):
+            transcript.append(f"{role.title()}: {content}")
+            continue
+        if not isinstance(content, list):
+            continue
+
+        for block in content:
+            block_type = value(block, "type")
+            if role == "assistant" and block_type == "tool_use":
+                if value(block, "name") == "execute_hana_sql":
+                    tool_names[value(block, "id")] = "execute_hana_sql"
+            elif role == "user" and block_type == "tool_result":
+                tool_use_id = value(block, "tool_use_id")
+                if tool_names.get(tool_use_id) == "execute_hana_sql":
+                    result = text_content(value(block, "content", ""))
+                    transcript.append(f"Executed SQL result:\n{result}")
+            elif block_type == "text":
+                label = "Assistant (unverified context)" if role == "assistant" else role.title()
+                transcript.append(f"{label}: {value(block, 'text', '')}")
+
+    return [{"role": "user", "content": "\n\n".join(transcript)}]
+
+
+def generate_pdf_outputs(messages: list[dict], system: list[dict]) -> tuple[str, str, int, int]:
+    formatter_system = system + [{
+        "type": "text",
+        "text": (
+            "For this PDF request, create two independent outputs. The chat_reply must be a polite "
+            "greeting plus at most two short sentences, with no calculations, equations, detailed "
+            "breakdowns, or follow-up buttons. The pdf_content must be a complete standalone report "
+            "relevant to the user's request. Use prior user questions and assistant answers to resolve "
+            "follow-up references and carry forward the previous report's measures, date range, grouping, "
+            "and structure. The current question determines what changes. Do not reuse previous numeric "
+            "values; all report facts must come from SQL results produced for this current turn. Do not "
+            "calculate totals or percentages unless the exact value is already "
+            "returned by SQL; do not show arithmetic expressions. "
+            "Use concise headings and a Markdown table when useful. Do not put download instructions "
+            "or a conversational greeting inside the PDF report. You must return both fields by calling "
+            "the return_pdf_outputs tool; do not answer with ordinary text."
+        ),
+    }]
+    response = client.messages.create(
+        model=CLAUDE_MODEL,
+        max_tokens=4000,
+        system=formatter_system,
+        messages=build_pdf_formatter_messages(messages),
+        tools=[PDF_OUTPUT_TOOL],
+        tool_choice={"type": "auto"},
+        **llm_options(EFFORT_ANSWER),
+    )
+    return extract_pdf_outputs(response)
+
+
 HANA_SCHEMA = os.getenv("HANA_SCHEMA_NAME")
 
 import sys
@@ -99,6 +254,7 @@ hana_session = requests.Session()
 app = FastAPI()
 app.include_router(auth_router)
 app.include_router(excel_router)
+app.include_router(pdf_router)
 
 #app.include_router(excel_duckdb_router)
 
@@ -600,20 +756,26 @@ Examples:
 - "Here are the top 10 customers by sales for last month:"
 Do not write any preamble, working, correction or math before this opening line.
  
-1. EXCEL / REPORT EXPORTS (the user asks for Excel, sheet, export or downloadable file)
+1. EXCEL EXPORTS (the user asks for Excel, XLSX, sheet or spreadsheet)
 - Still run the SQL query first so the system can generate the file.
 - Do NOT write a long summary or a Markdown table.
 - Give the opening line, then 1 to 2 simple sentences with the record count or total (if available), and tell the user they can view and download the Excel file with the button below. Example: "Sure, here are the customer details for October 2026. Your Excel file is ready, please click the download button below to view it."
 - Never say you cannot create or export an Excel file.
+
+2. PDF REPORTS (the user asks for a PDF or portable document)
+- Return separate chat and PDF content using the PDF response formatter.
+- The chat reply is only a polite greeting and a brief, accurate summary. Do not show equations, detailed breakdowns or follow-up buttons in the chat reply.
+- The PDF is a standalone report with a clear title, relevant sections and a readable table when useful. Use only facts and values returned by the executed SQL query. Do not invent totals or percentages, show arithmetic equations, or include raw SQL.
+- Mention that the PDF is available from the download button in the chat reply.
  
-2. LOOKUPS (a specific customer, invoice, item, vendor, barcode or document)
+3. LOOKUPS (a specific customer, invoice, item, vendor, barcode or document)
 - Give the opening line, then show the details in a clean Label: Value format (or a small table), for example:
   - **Customer Name:** ...
   - **Invoice No / Date:** ...
   - **Amount:** ...
 - Keep it crisp. No long summaries, breakdown tables or "Worth a Look" for simple lookups.
  
-3. ANALYSIS, COMPARISONS AND BREAKDOWNS
+4. ANALYSIS, COMPARISONS AND BREAKDOWNS
 - Give the opening line, then state the main answer in 1 to 2 simple sentences with the exact figure and time period (for example "Total sales for October 2026 were ₹12.5 L (₹12,50,000).").
 - Never display intermediate calculations, reasoning, formulas or computational steps.
 - Table (for breakdowns with 3 or more rows): a compact Markdown table with Name, Value and % Share, calculated from the returned rows only. Maximum 10 rows, and state how many more exist (for example "Showing top 10 of 42 customers.").
@@ -774,6 +936,7 @@ FORMATTING RULES (all answers)
                  messages = build_ws_context_messages(request.u_id, request.ws_id, request.chat_id, request.question)
             else: #no workspace context, use only chat_id and question
                  messages = build_context_messages(request.u_id, request.chat_id, request.question)
+            wants_pdf_request = is_pdf_followup(request.question, messages)
 
             # Initialize these two once so they are safe across all 3 save blocks
             insert_sql = None
@@ -910,12 +1073,39 @@ FORMATTING RULES (all answers)
                     messages.append({"role": "user", "content": tool_results_list})
                     loop_count += 1
                 else:
+                    if wants_pdf_request and not executed:
+                        messages.append({
+                            "role": "user",
+                            "content": (
+                                "The current PDF data report has not produced a successful analytical SQL result. "
+                                "Use prior user questions and verified answers to resolve follow-up references, "
+                                "preserve the report's measures and date range, and change only the requested "
+                                "entity. Call execute_hana_sql now. Do not send a progress-only response."
+                            ),
+                        })
+                        loop_count += 1
+                        continue
+
                     #if final_analytical_sql and len(executed) == 1:
                         #save_cached_sql(normalized_q, final_analytical_sql)
                         #logger.info("Saved new query to SQLite Cache.")
 
                     response_text = ""
-                    if any(b.type == "text" for b in response.content):
+                    if wants_pdf_request:
+                        (
+                            response_text,
+                            pdf_content,
+                            pdf_input_tokens,
+                            pdf_output_tokens,
+                        ) = generate_pdf_outputs(messages, cached_system)
+                        total_in_tokens += pdf_input_tokens
+                        total_out_tokens += pdf_output_tokens
+                        yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
+                        yield json.dumps({
+                            "type": "pdf_content",
+                            "content": pdf_content,
+                        }) + "\n"
+                    elif any(b.type == "text" for b in response.content):
                         response_text = "".join(b.text for b in response.content if b.type == "text")
                         response_text = strip_scratchpad(response_text)
                         yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
@@ -1011,16 +1201,35 @@ FORMATTING RULES (all answers)
 
             summary_start_time = time.time()
             full_final_resp = ""
-            with client.messages.stream(
-                model=CLAUDE_MODEL,
-                max_tokens=4000,
-                system=cached_system,
-                messages=messages,
-                **llm_options(EFFORT_ANSWER)
-            ) as stream:
-                for text in stream.text_stream:
-                    full_final_resp += text
-                    yield json.dumps({"type": "chunk", "text": text}) + "\n"
+            if wants_pdf_request:
+                (
+                    full_final_resp,
+                    pdf_content,
+                    pdf_input_tokens,
+                    pdf_output_tokens,
+                ) = generate_pdf_outputs(messages, cached_system)
+                total_in_tokens += pdf_input_tokens
+                total_out_tokens += pdf_output_tokens
+                yield json.dumps({"type": "chunk", "text": full_final_resp}) + "\n"
+                yield json.dumps({
+                    "type": "pdf_content",
+                    "content": pdf_content,
+                }) + "\n"
+            else:
+                with client.messages.stream(
+                    model=CLAUDE_MODEL,
+                    max_tokens=4000,
+                    system=cached_system,
+                    messages=messages,
+                    **llm_options(EFFORT_ANSWER)
+                ) as stream:
+                    for text in stream.text_stream:
+                        full_final_resp += text
+                        yield json.dumps({"type": "chunk", "text": text}) + "\n"
+
+                final_usage = stream.get_final_message().usage
+                total_in_tokens += final_usage.input_tokens
+                total_out_tokens += final_usage.output_tokens
 
             # Save completed analytical turn to conversation cache
             # summary_to_save = clean_summary(response_text)
@@ -1055,9 +1264,8 @@ FORMATTING RULES (all answers)
             #     "input_tokens": total_in_tokens + stream.get_final_message().usage.input_tokens,
             #     "output_tokens": total_out_tokens + stream.get_final_message().usage.output_tokens
             # }) + "\n"
-            final_usage = stream.get_final_message().usage
-            in_tok = total_in_tokens + final_usage.input_tokens
-            out_tok = total_out_tokens + final_usage.output_tokens
+            in_tok = total_in_tokens
+            out_tok = total_out_tokens
 
             saved_title = persist_turn(
                 full_final_resp,

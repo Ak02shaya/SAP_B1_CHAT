@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         chatName.textContent = selectedTitle;
         appBreadcrumb.append(separatorTwo, chatName);
       }
+
     } else if (workspaceNavigationOpen && !viewTitle) {
       const item = document.createElement("span");
       item.className = "breadcrumb-item";
@@ -254,6 +255,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.warn("Could not render cached chart", chartErr);
               }
             }
+
+            if (msg.pdfContent) appendPdfDownloadButton(bubble, msg.pdfContent);
 
             if (msg.sql) {
               const excelBox = document.createElement("div");
@@ -787,6 +790,8 @@ document.addEventListener("DOMContentLoaded", () => {
         content.innerHTML = window.marked ? marked.parse(msg.text || "") : escapeHtml(msg.text || "");
         bubble.appendChild(content);
 
+        if (msg.pdfContent) appendPdfDownloadButton(bubble, msg.pdfContent);
+
         if (msg.sql) {
           const excelBox = document.createElement("div");
           const dlBtn = document.createElement("button");
@@ -903,6 +908,7 @@ document.addEventListener("DOMContentLoaded", () => {
         text: data.text || "",
         visual: data.visual || null,
         sql: data.sql || null,
+        pdfContent: data.pdfContent || null,
         followups: data.followups || []
       });
     }
@@ -1279,7 +1285,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 8. Core Message Flow & Thinking Animation ---
   function wantsExcel(text) {
-    return /\b(excel|xlsx|sheet|spreadsheet|export|download|report)\b/i.test(text);
+    return /\b(excel|xlsx|sheet|spreadsheet)\b/i.test(text) ||
+      (/\b(export|download|report)\b/i.test(text) && !wantsPdf(text));
+  }
+
+  function wantsPdf(text) {
+    return /\bpdfs?\b|\bportable document(?: format)?\b/i.test(text);
+  }
+
+  function appendPdfDownloadButton(container, content) {
+    if (!content || !content.trim()) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pdf-download-btn";
+    button.textContent = "📑 Download PDF Report (.pdf)";
+    button.addEventListener("click", () => downloadPdf(content));
+    container.appendChild(button);
   }
 
   function appendUserMessage(text) {
@@ -1347,6 +1368,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let fullResponse = "";
     let capturedSql = null;
     let capturedVisual = null;
+    let capturedPdfContent = null;
     let hasError = false;
     let hasStartedStreaming = false;
     let isClarification = false;
@@ -1355,6 +1377,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const contentContainer = document.createElement("div");
     const chartContainer = document.createElement("div");
     const excelContainer = document.createElement("div");
+    const pdfContainer = document.createElement("div");
     const followupsContainer = document.createElement("div");
 
     try {
@@ -1401,6 +1424,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (chunk.type === "metadata") {
               // Captured in memory for Excel download, but NOT displayed in UI
               capturedSql = chunk.sql;
+            } else if (chunk.type === "pdf_content") {
+              capturedPdfContent = chunk.content;
             } else if (chunk.type === "chunk") {
               // First word arrives: clear thinking animation!
               if (!hasStartedStreaming) {
@@ -1410,6 +1435,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 bubbleEl.appendChild(contentContainer);
                 bubbleEl.appendChild(chartContainer);
                 bubbleEl.appendChild(excelContainer);
+                bubbleEl.appendChild(pdfContainer);
                 bubbleEl.appendChild(followupsContainer);
               }
 
@@ -1442,6 +1468,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 bubbleEl.appendChild(contentContainer);
                 bubbleEl.appendChild(chartContainer);
                 bubbleEl.appendChild(excelContainer);
+                bubbleEl.appendChild(pdfContainer);
                 bubbleEl.appendChild(followupsContainer);
               }
               contentContainer.innerHTML = `<div style="color: var(--accent); font-weight: 600; margin-bottom: 8px;">${escapeHtml(chunk.message || 'Please clarify:')}</div>`;
@@ -1529,8 +1556,9 @@ document.addEventListener("DOMContentLoaded", () => {
           followupsContainer.appendChild(wrap);
         }
 
-        // Add Excel download button if SQL exists or user asked for Excel
-        if (capturedSql && wantsExcel(userPrompt)) {
+        // Add Excel download button when the request asks for a spreadsheet.
+        const explicitlyWantsExcel = /\b(excel|xlsx|sheet|spreadsheet)\b/i.test(userPrompt);
+        if (capturedSql && wantsExcel(userPrompt) && (!capturedPdfContent || explicitlyWantsExcel)) {
           const dlBtn = document.createElement("button");
           dlBtn.className = "excel-download-btn";
           dlBtn.innerHTML = `<span>📥 Download Excel Report (.xlsx)</span>`;
@@ -1538,11 +1566,16 @@ document.addEventListener("DOMContentLoaded", () => {
           excelContainer.appendChild(dlBtn);
         }
 
+        if (capturedPdfContent) {
+          appendPdfDownloadButton(pdfContainer, capturedPdfContent);
+        }
+
         // Persist completed assistant response in active conversation
         appendMessageToSession("assistant", {
           text: fullResponse,
           visual: capturedVisual,
           sql: capturedSql,
+          pdfContent: capturedPdfContent,
           followups: followups
         });
       }
@@ -1634,6 +1667,41 @@ document.addEventListener("DOMContentLoaded", () => {
       window.URL.revokeObjectURL(url);
     } catch (e) {
       alert("Failed to export Excel report: " + e.message);
+    }
+  }
+
+  async function downloadPdf(content) {
+    try {
+      const res = await fetch("/api/v1/export_pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content,
+          filename: `Chat_Bot_Report_${new Date().toISOString().slice(0, 10)}.pdf`
+        })
+      });
+
+      if (!res.ok) {
+        const responseText = await res.text();
+        let message = responseText || "PDF export failed";
+        try {
+          const error = JSON.parse(responseText);
+          message = error.detail || message;
+        } catch (_parseError) {}
+        throw new Error(message);
+      }
+
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Chat_Bot_Report_${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      alert("Failed to export PDF report: " + error.message);
     }
   }
 

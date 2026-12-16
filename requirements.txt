@@ -7,6 +7,7 @@ pydantic
 python-dotenv
 sqlparse
 openpyxl
+reportlab
 plotly-express
 yake
 duckdb

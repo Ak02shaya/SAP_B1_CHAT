@@ -949,7 +949,8 @@ input, textarea {
 }
 
 /* EXCEL DOWNLOAD BUTTON */
-.excel-download-btn {
+.excel-download-btn,
+.pdf-download-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -963,7 +964,8 @@ input, textarea {
   margin: 10px 0;
   transition: all 0.2s ease;
 }
-.excel-download-btn:hover {
+.excel-download-btn:hover,
+.pdf-download-btn:hover {
   background: var(--accent-subtle);
   transform: translateY(-1px);
 }
