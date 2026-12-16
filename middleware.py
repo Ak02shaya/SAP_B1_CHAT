@@ -35,6 +35,14 @@ from workspace_manager import (
 from excel_exporter import router as excel_router
 from auth import router as auth_router
 from config import LIVE_QUERY_URL, DB_API_KEY
+from dashboard_manager import (
+    create_dashboard,
+    get_dashboard,
+    list_dashboards,
+    list_dashboard_workspace_ids,
+    open_dashboard,
+    refresh_dashboard,
+)
 #from excel_duckdb_query import router as excel_duckdb_router
 
 #init_db()
@@ -112,6 +120,13 @@ class AskRequest(BaseModel):
     chat_title: str | None = None
     ws_id: int | None = None
     ws_name: str | None = None
+
+
+class CreateDashboardRequest(BaseModel):
+    u_id: int
+    ws_id: int
+    dhb_name: str
+    dhb_prompt: str
 
 def generate_session_id(question: str) -> str:
     """Generates a simple session hash. The frontend can also send one."""
@@ -319,7 +334,140 @@ def fetch_next_ws_chat_id(u_id: int, ws_id: int):
 
 @app.get("/api/v1/ws/tree/{u_id}")
 def fetch_user_workspaces_tree(u_id: int):
-    return {"workspaces": get_user_workspaces_tree(u_id)}
+    try:
+        workspaces = get_user_workspaces_tree(u_id)
+        workspace_by_id = {int(workspace["ws_id"]): workspace for workspace in workspaces}
+
+        for ws_id in list_dashboard_workspace_ids(u_id):
+            workspace = workspace_by_id.get(ws_id)
+            if workspace is None:
+                workspace = {
+                    "ws_id": ws_id,
+                    "ws_name": f"Workspace {ws_id}",
+                    "chats": [],
+                }
+                workspace_by_id[ws_id] = workspace
+                workspaces.append(workspace)
+
+        for workspace in workspaces:
+            ws_id = int(workspace["ws_id"])
+            dashboards = list_dashboards(u_id, ws_id)
+            chats = workspace.get("chats") or []
+            workspace["chats"] = chats
+            workspace["chat_count"] = len(chats)
+            workspace["dashboards"] = dashboards
+            workspace["dashboard_count"] = len(dashboards)
+
+        workspaces.sort(key=lambda workspace: int(workspace["ws_id"]))
+        return {"workspaces": workspaces}
+    except Exception as exc:
+        logger.error("Workspace tree loading failed for user %s: %s", u_id, exc)
+        raise HTTPException(status_code=500, detail="Could not load workspaces")
+
+
+def validate_workspace_owner(u_id: int, ws_id: int) -> None:
+    workspaces = get_user_workspaces_tree(u_id)
+    owned_ids = {int(workspace["ws_id"]) for workspace in workspaces}
+    owned_ids.update(list_dashboard_workspace_ids(u_id))
+    if ws_id not in owned_ids:
+        raise HTTPException(status_code=403, detail="Workspace does not belong to this user")
+
+
+@app.post("/api/v1/dashboards/create")
+def create_workspace_dashboard(request: CreateDashboardRequest):
+    if not request.dhb_name.strip():
+        raise HTTPException(status_code=400, detail="Dashboard name is required")
+    if not request.dhb_prompt.strip():
+        raise HTTPException(status_code=400, detail="Analytical requirement is required")
+
+    validate_workspace_owner(request.u_id, request.ws_id)
+    try:
+        return create_dashboard(
+            u_id=request.u_id,
+            ws_id=request.ws_id,
+            dhb_name=request.dhb_name.strip(),
+            prompt=request.dhb_prompt.strip(),
+            executor=execute_via_company_api,
+        )
+    except (ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        logger.error("Dashboard creation failed: %s", exc)
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard creation failed unexpectedly: %s", exc)
+        raise HTTPException(status_code=500, detail="Dashboard generation failed")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}")
+def fetch_workspace_dashboards(u_id: int, ws_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return {"dashboards": list_dashboards(u_id, ws_id)}
+    except Exception as exc:
+        logger.error("Dashboard listing failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not load dashboards")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}/saved")
+def fetch_saved_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        dashboard = get_dashboard(u_id=u_id, ws_id=ws_id, dhb_id=dhb_id)
+        return {
+            "dhbId": dashboard["dhbId"],
+            "dhbName": dashboard["dhbName"],
+            "dhbPrompt": dashboard["dhbPrompt"],
+            "dhbStatus": dashboard["dhbStatus"],
+            "dashboard": json.loads(dashboard["dashboardJson"]) if dashboard["dashboardJson"] else None,
+            "dashboardJson": dashboard["dashboardJson"],
+            "queries": dashboard["queries"],
+            "queryResults": {},
+            "savedOnly": True,
+        }
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=422, detail="Saved dashboard JSON is invalid")
+    except Exception as exc:
+        logger.error("Saved dashboard load failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not load saved dashboard")
+
+
+@app.post("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}/refresh")
+def refresh_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return refresh_dashboard(
+            u_id=u_id,
+            ws_id=ws_id,
+            dhb_id=dhb_id,
+            executor=execute_via_company_api,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard refresh failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not refresh dashboard")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}")
+def fetch_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return refresh_dashboard(
+            u_id=u_id,
+            ws_id=ws_id,
+            dhb_id=dhb_id,
+            executor=execute_via_company_api,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard open failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not open dashboard")
 
 
 @app.post("/api/v1/ask")

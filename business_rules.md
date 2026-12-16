@@ -8,8 +8,6 @@
 **Header → Line joins** (always T0 = header, T1 = line):
 - `T0."DocEntry" = T1."DocEntry"`
 
-
-
 **Standard joins from line tables:**
 
 | Step | Purpose              | SQL Join                                                        |

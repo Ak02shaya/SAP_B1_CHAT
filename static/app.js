@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- 1. DOM Elements ---
   const loginScreen = document.getElementById("login-screen");
   const appScreen = document.getElementById("app-screen");
+  const appLayout = appScreen;
   const loginForm = document.getElementById("login-form");
   const loginError = document.getElementById("login-error");
   const usernameInput = document.getElementById("username");
@@ -26,13 +27,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const newChatBtn = document.getElementById("new-chat-btn");
   const clearSessionBtn = document.getElementById("clear-session-btn");
   const logoutBtn = document.getElementById("logout-btn");
-
-  // [WORKSPACE] Grab Workspace sidebar elements from index.html
-  const workspaceToggleBtn = document.getElementById("workspace-toggle-btn");
-  const workspaceChevron = document.getElementById("workspace-chevron");
+  const workspacesBtn = document.getElementById("workspaces-btn");
+  const workspaceNavigation = document.getElementById("workspace-navigation");
   const workspacePanel = document.getElementById("workspace-panel");
-  const createWsProjectBtn = document.getElementById("create-ws-project-btn");
   const workspaceProjectsTree = document.getElementById("workspace-projects-tree");
+  const sidebarToggleBtn = document.getElementById("sidebar-toggle-btn");
+  const appBreadcrumb = document.getElementById("app-breadcrumb");
 
   let currentUsername = sessionStorage.getItem("sap_user") || null;
   let currentUserId = Number(sessionStorage.getItem("sap_u_id")) || null;
@@ -47,6 +47,56 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentWsName = sessionStorage.getItem("sap_ws_name") || null;
   // [WORKSPACE] Stores [{ ws_id, ws_name, expanded, chats: [...] }] fetched from HANA
   let workspaceTreeData = [];
+  let workspaceTreeRequestToken = 0;
+  let workspaceNavigationOpen = sessionStorage.getItem("sap_workspace_nav_open") === "1";
+  const dashboardRequestTokens = new Map();
+  let workspaceChatCreationBusy = false;
+
+  function updateBreadcrumb(viewTitle = null) {
+    if (!appBreadcrumb) return;
+    appBreadcrumb.innerHTML = "";
+
+    if (currentWsId) {
+      const workspacePart = document.createElement("button");
+      workspacePart.type = "button";
+      workspacePart.className = "breadcrumb-item breadcrumb-workspace";
+      workspacePart.textContent = "Workspaces";
+      workspacePart.addEventListener("click", openWorkspaceNavigation);
+
+      const separatorOne = document.createElement("span");
+      separatorOne.className = "breadcrumb-separator";
+      separatorOne.textContent = ">";
+
+      const workspaceName = document.createElement("span");
+      workspaceName.className = "breadcrumb-item";
+      workspaceName.textContent = currentWsName || `Workspace ${currentWsId}`;
+
+      appBreadcrumb.append(workspacePart, separatorOne, workspaceName);
+
+      const selectedTitle = viewTitle || currentChatTitle;
+      if (selectedTitle) {
+        const separatorTwo = document.createElement("span");
+        separatorTwo.className = "breadcrumb-separator";
+        separatorTwo.textContent = ">";
+        const chatName = document.createElement("span");
+        chatName.className = "breadcrumb-item breadcrumb-current";
+        chatName.textContent = selectedTitle;
+        appBreadcrumb.append(separatorTwo, chatName);
+      }
+    } else if (workspaceNavigationOpen && !viewTitle) {
+      const item = document.createElement("span");
+      item.className = "breadcrumb-item";
+      item.textContent = "Workspaces";
+      appBreadcrumb.appendChild(item);
+    } else {
+      const item = document.createElement("span");
+      item.className = "breadcrumb-item";
+      item.textContent = viewTitle || "New Conversation";
+      appBreadcrumb.appendChild(item);
+    }
+  }
+
+  window.updateAppBreadcrumb = updateBreadcrumb;
 
   // --- Dynamic Per-User Conversation Management ---
   const convCountBadge = document.getElementById("conv-count-badge");
@@ -139,6 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function selectConversation(sessionId) {
     stopListening();
+    if (window.DashboardManager) window.DashboardManager.close();
 
     // [WORKSPACE] Exit workspace mode when selecting a normal Recent Chat
     currentWsId = null;
@@ -146,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.removeItem("sap_ws_id");
     sessionStorage.removeItem("sap_ws_name");
     renderWorkspaceTree();
+    updateBreadcrumb();
 
     currentSessionId = sessionId;
     const convs = getUserConversations();
@@ -166,6 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     renderConversationsList();
+    updateBreadcrumb();
 
     // Render all saved messages
     messagesList.innerHTML = "";
@@ -254,27 +307,191 @@ document.addEventListener("DOMContentLoaded", () => {
       renderConversationsList();
     }
   }
-    // [WORKSPACE] Toggle collapsible Workspace section in sidebar
-  if (workspaceToggleBtn && workspacePanel) {
-    workspaceToggleBtn.addEventListener("click", () => {
-      const isHidden = workspacePanel.classList.toggle("hidden");
-      if (workspaceChevron) workspaceChevron.textContent = isHidden ? "▸" : "▾";
+    if (workspacesBtn) workspacesBtn.addEventListener("click", toggleWorkspaceNavigation);
+
+    function setSidebarMinimized(minimized) {
+      if (!appLayout) return;
+      appLayout.classList.toggle("sidebar-minimized", minimized);
+      appLayout.classList.remove("workspace-nav-open");
+      if (minimized) {
+        if (workspaceNavigation) workspaceNavigation.classList.add("hidden");
+      } else if (workspaceNavigationOpen) {
+        if (workspaceNavigation) workspaceNavigation.classList.remove("hidden");
+      }
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.textContent = minimized ? "›" : "‹";
+        sidebarToggleBtn.setAttribute("aria-expanded", minimized ? "false" : "true");
+        sidebarToggleBtn.setAttribute("aria-label", minimized ? "Expand sidebar" : "Minimize sidebar");
+        sidebarToggleBtn.title = minimized ? "Expand sidebar (Ctrl+B)" : "Minimize sidebar (Ctrl+B)";
+      }
+      localStorage.setItem("sap_sidebar_minimized", minimized ? "1" : "0");
+    }
+
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener("click", () => {
+        setSidebarMinimized(!appLayout.classList.contains("sidebar-minimized"));
+      });
+    }
+
+    document.addEventListener("keydown", event => {
+      const target = event.target;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b") {
+        event.preventDefault();
+        setSidebarMinimized(!appLayout.classList.contains("sidebar-minimized"));
+      }
     });
+
+    function applyResponsiveSidebar() {
+      if (window.innerWidth < 1100) {
+        setSidebarMinimized(true);
+      } else {
+        setSidebarMinimized(localStorage.getItem("sap_sidebar_minimized") === "1");
+      }
+    }
+    window.addEventListener("resize", applyResponsiveSidebar);
+    applyResponsiveSidebar();
+
+  function openWorkspaceNavigation() {
+    if (appLayout && appLayout.classList.contains("sidebar-minimized")) {
+      setSidebarMinimized(false);
+    }
+    workspaceNavigationOpen = true;
+    sessionStorage.setItem("sap_workspace_nav_open", "1");
+    if (workspaceNavigation) workspaceNavigation.classList.remove("hidden");
+    if (workspacesBtn) {
+      workspacesBtn.classList.add("active");
+      workspacesBtn.setAttribute("aria-expanded", "true");
+    }
+    if (appLayout) appLayout.classList.add("workspace-nav-open");
+    loadWorkspaceTreeFromBackend();
+    updateBreadcrumb();
   }
 
-  // [WORKSPACE] Load saved Projects & nested Chats from AI_WS_CONVERSATIONS via middleware_3.py
+  function closeWorkspaceNavigation() {
+    workspaceNavigationOpen = false;
+    sessionStorage.setItem("sap_workspace_nav_open", "0");
+    if (workspaceNavigation) workspaceNavigation.classList.add("hidden");
+    if (workspacesBtn) {
+      workspacesBtn.classList.remove("active");
+      workspacesBtn.setAttribute("aria-expanded", "false");
+    }
+    if (appLayout) appLayout.classList.remove("workspace-nav-open");
+    updateBreadcrumb();
+  }
+
+  function toggleWorkspaceNavigation() {
+    if (workspaceNavigationOpen) closeWorkspaceNavigation();
+    else openWorkspaceNavigation();
+  }
+
+  async function loadDashboardsIntoWorkspace(ws, force = false) {
+    if (!currentUserId || !window.DashboardApi) return;
+    if (ws.dashboardsLoaded && !force) return;
+    const cacheKey = `${currentUserId}:${ws.ws_id}`;
+    const token = (dashboardRequestTokens.get(cacheKey) || 0) + 1;
+    dashboardRequestTokens.set(cacheKey, token);
+    ws.dashboards = ws.dashboards || [];
+    ws.dashboardsLoading = true;
+    renderWorkspaceTree();
+    try {
+      const data = await window.DashboardApi.list(currentUserId, ws.ws_id);
+      if (dashboardRequestTokens.get(cacheKey) !== token) return;
+      const dashboards = Array.isArray(data)
+        ? data
+        : Array.isArray(data && data.dashboards)
+          ? data.dashboards
+          : null;
+      if (dashboards === null) throw new Error("Unexpected dashboard response");
+      ws.dashboards = dashboards;
+      ws.dashboard_count = dashboards.length;
+      ws.dashboardsLoaded = true;
+      ws.dashboardsError = null;
+    } catch (error) {
+      if (dashboardRequestTokens.get(cacheKey) !== token) return;
+      ws.dashboards = [];
+      ws.dashboardsError = error.message || "Could not load dashboards";
+    } finally {
+      if (dashboardRequestTokens.get(cacheKey) === token) {
+        ws.dashboardsLoading = false;
+        renderWorkspaceTree();
+      }
+    }
+  }
+
+  function refreshWorkspaceDashboards(wsId) {
+    const workspace = workspaceTreeData.find(ws => Number(ws.ws_id) === Number(wsId));
+    if (!workspace) {
+      loadWorkspaceTreeFromBackend();
+      return;
+    }
+    const cacheKey = `${currentUserId}:${workspace.ws_id}`;
+    workspace.dashboardsLoaded = false;
+    workspace.dashboardsError = null;
+    dashboardRequestTokens.set(cacheKey, (dashboardRequestTokens.get(cacheKey) || 0) + 1);
+    loadDashboardsIntoWorkspace(workspace, true);
+  }
+
+  window.refreshWorkspaceDashboards = refreshWorkspaceDashboards;
+
+  function upsertWorkspaceDashboard(wsId, dashboard) {
+    if (!dashboard || dashboard.dhbId == null) return;
+    const workspace = workspaceTreeData.find(ws => Number(ws.ws_id) === Number(wsId));
+    if (!workspace) {
+      loadWorkspaceTreeFromBackend();
+      return;
+    }
+    const normalized = {
+      dhbId: Number(dashboard.dhbId),
+      dhbName: dashboard.dhbName || `Dashboard ${dashboard.dhbId}`,
+      dhbPrompt: dashboard.dhbPrompt || "",
+      dhbStatus: dashboard.dhbStatus || "COMPLETED",
+    };
+    const dashboards = Array.isArray(workspace.dashboards) ? workspace.dashboards.slice() : [];
+    const existingIndex = dashboards.findIndex(item => Number(item.dhbId) === normalized.dhbId);
+    if (existingIndex >= 0) dashboards[existingIndex] = normalized;
+    else dashboards.unshift(normalized);
+    workspace.dashboards = dashboards;
+    workspace.dashboard_count = dashboards.length;
+    workspace.dashboardsLoaded = true;
+    workspace.dashboardsError = null;
+    workspace.dashboardsExpanded = true;
+    renderWorkspaceTree();
+  }
+
+  window.upsertWorkspaceDashboard = upsertWorkspaceDashboard;
+
   async function loadWorkspaceTreeFromBackend() {
     if (!currentUserId || !workspaceProjectsTree) return;
+    const requestToken = ++workspaceTreeRequestToken;
     try {
-      const res = await fetch(`/api/v1/ws/tree/${currentUserId}`);
-      if (!res.ok) return;
+      const res = await fetch(`/api/v1/ws/tree/${currentUserId}`, { cache: "no-store" });
+      if (requestToken !== workspaceTreeRequestToken) return;
+      if (!res.ok) {
+        workspaceProjectsTree.innerHTML = '<div class="workspace-section-empty">Could not load workspaces</div>';
+        return;
+      }
       const data = await res.json();
+      if (requestToken !== workspaceTreeRequestToken) return;
+      if (!data || !Array.isArray(data.workspaces)) {
+        throw new Error("Unexpected workspace response");
+      }
 
-      const prevExpanded = new Map(workspaceTreeData.map(w => [w.ws_id, w.expanded]));
-      const backendWorkspaces = (data.workspaces || []).map(w => ({
-        ...w,
-        expanded: prevExpanded.has(w.ws_id) ? prevExpanded.get(w.ws_id) : true
-      }));
+      const previousById = new Map(workspaceTreeData.map(w => [Number(w.ws_id), w]));
+      const backendWorkspaces = data.workspaces.map(w => {
+        const previous = previousById.get(Number(w.ws_id));
+        const backendDashboards = Array.isArray(w.dashboards) ? w.dashboards : null;
+        return {
+          ...w,
+          expanded: previous ? previous.expanded : (Number(w.ws_id) === currentWsId),
+          dashboardsExpanded: previous ? previous.dashboardsExpanded === true : false,
+          chatsExpanded: previous ? previous.chatsExpanded !== false : true,
+          dashboardsLoaded: backendDashboards ? true : (previous ? previous.dashboardsLoaded === true : false),
+          dashboardsLoading: previous ? previous.dashboardsLoading === true : false,
+          dashboardsError: previous ? previous.dashboardsError || null : null,
+          dashboards: backendDashboards || (previous && Array.isArray(previous.dashboards) ? previous.dashboards : [])
+        };
+      });
 
       // Keep newly created unsaved project visible until its first message is sent
       if (currentWsId && !backendWorkspaces.some(w => w.ws_id === currentWsId)) {
@@ -282,114 +499,204 @@ document.addEventListener("DOMContentLoaded", () => {
           ws_id: currentWsId,
           ws_name: currentWsName || `Project ${currentWsId}`,
           expanded: true,
-          chats: []
+          chats: [],
+          dashboardsExpanded: false,
+          chatsExpanded: true,
+          dashboardsLoaded: false,
+          dashboards: []
         });
       }
 
       workspaceTreeData = backendWorkspaces;
       renderWorkspaceTree();
+      workspaceTreeData.forEach(ws => {
+        loadDashboardsIntoWorkspace(ws);
+      });
     } catch (e) {
+      if (requestToken !== workspaceTreeRequestToken) return;
       console.warn("Could not load workspace tree:", e);
+      workspaceProjectsTree.innerHTML = '<div class="workspace-section-empty">Could not load workspaces</div>';
     }
   }
 
-  // [WORKSPACE] Render Project folders, "+ Chat" buttons, and nested chat threads
+  // [WORKSPACE] Render workspace folders and independent Chats/Dashboards sections
   function renderWorkspaceTree() {
     if (!workspaceProjectsTree) return;
     workspaceProjectsTree.innerHTML = "";
 
     if (workspaceTreeData.length === 0) {
-      workspaceProjectsTree.innerHTML = `<div style="font-size:11px; color:#64748B; padding:4px 6px;">No projects yet. Click + Create Project.</div>`;
+      workspaceProjectsTree.innerHTML = '<div class="workspace-section-empty">No workspaces available</div>';
       return;
     }
 
     workspaceTreeData.forEach(ws => {
       const isWsActive = currentWsId === ws.ws_id;
+      ws.chatsExpanded = ws.chatsExpanded !== false;
+      ws.dashboardsExpanded = ws.dashboardsExpanded === true;
       const projBox = document.createElement("div");
-      projBox.style.marginBottom = "6px";
+      projBox.className = "workspace-dropdown-item";
 
-      const header = document.createElement("div");
-      header.className = `conversation-item ${isWsActive ? "active" : ""}`;
-      header.style.padding = "6px 8px";
+      const header = document.createElement("button");
+      header.type = "button";
+      header.className = `workspace-dropdown-header ${isWsActive ? "active" : ""}`;
+      header.setAttribute("aria-expanded", ws.expanded ? "true" : "false");
       header.innerHTML = `
-        <div class="conv-item-left" style="flex:1; min-width:0;">
-          <span class="conv-item-icon">${ws.expanded ? "📂" : "📁"}</span>
-          <span class="conv-item-title" title="${escapeHtml(ws.ws_name)}">${escapeHtml(ws.ws_name)}</span>
-        </div>
-        <button type="button" class="ws-add-chat-btn" title="New Chat in ${escapeHtml(ws.ws_name)}"
-          style="background: rgba(62,161,218,0.2); color:#3EA1DA; border:none; border-radius:4px; padding:1px 6px; font-size:11px; font-weight:700; cursor:pointer;">
-          ＋ Chat
-        </button>
+        <span class="workspace-folder-icon" aria-hidden="true">${ws.expanded ? "📂" : "📁"}</span>
+        <span class="conv-item-title" title="${escapeHtml(ws.ws_name)}">${escapeHtml(ws.ws_name)}</span>
+        <span class="workspace-dropdown-chevron">${ws.expanded ? "▾" : "▸"}</span>
       `;
 
-      // Expand/collapse project folder on click
       header.addEventListener("click", (e) => {
-        if (e.target.closest(".ws-add-chat-btn")) return;
-        ws.expanded = !ws.expanded;
-        renderWorkspaceTree();
-      });
-
-      // Start a new chat inside this project on "+ Chat" click
-      header.querySelector(".ws-add-chat-btn").addEventListener("click", (e) => {
         e.stopPropagation();
-        startNewWorkspaceChat(ws.ws_id, ws.ws_name);
+        ws.expanded = !ws.expanded;
+        currentWsId = Number(ws.ws_id);
+        currentWsName = ws.ws_name;
+        sessionStorage.setItem("sap_ws_id", String(currentWsId));
+        sessionStorage.setItem("sap_ws_name", currentWsName);
+        if (ws.expanded) loadDashboardsIntoWorkspace(ws);
+        renderWorkspaceTree();
+        updateBreadcrumb();
       });
 
       projBox.appendChild(header);
 
-      // Render nested chats inside this project
-      if (ws.expanded && ws.chats && ws.chats.length > 0) {
-        const list = document.createElement("div");
-        list.style.paddingLeft = "14px";
-        list.style.borderLeft = "1px solid rgba(255,255,255,0.1)";
-        list.style.marginLeft = "8px";
+      if (ws.expanded) {
+        const sections = document.createElement("div");
+        sections.className = "workspace-selected-sections";
 
-        ws.chats.forEach(c => {
-          const isChatActive = isWsActive && currentChatId === c.chat_id;
-          const chatRow = document.createElement("div");
-          chatRow.className = `conversation-item ${isChatActive ? "active" : ""}`;
-          chatRow.style.padding = "5px 8px";
-          chatRow.innerHTML = `
-            <div class="conv-item-left">
-              <span class="conv-item-icon">💬</span>
-              <span class="conv-item-title">${escapeHtml(c.chat_title || ("Chat " + c.chat_id))}</span>
-            </div>
-          `;
-          chatRow.addEventListener("click", () => openWorkspaceChat(ws, c));
-          list.appendChild(chatRow);
+        const chatsSection = document.createElement("div");
+        chatsSection.className = "workspace-sidebar-section";
+        const chatsHeaderRow = document.createElement("div");
+        chatsHeaderRow.className = "workspace-section-header-row";
+        const chatsHeader = document.createElement("button");
+        chatsHeader.type = "button";
+        chatsHeader.className = "workspace-section-header";
+        chatsHeader.setAttribute("aria-expanded", ws.chatsExpanded ? "true" : "false");
+        const chatCount = Number.isInteger(Number(ws.chat_count))
+          ? Number(ws.chat_count)
+          : (Array.isArray(ws.chats) ? ws.chats.length : 0);
+        chatsHeader.innerHTML = `<span>CHATS (${chatCount})</span><span class="workspace-section-chevron">${ws.chatsExpanded ? "▾" : "▸"}</span>`;
+        chatsHeader.addEventListener("click", () => {
+          ws.chatsExpanded = !ws.chatsExpanded;
+          renderWorkspaceTree();
         });
-        projBox.appendChild(list);
+        const createChatBtn = document.createElement("button");
+        createChatBtn.type = "button";
+        createChatBtn.className = "workspace-section-add";
+        createChatBtn.textContent = "+";
+        createChatBtn.title = "Create chat";
+        createChatBtn.setAttribute("aria-label", `Create chat in ${ws.ws_name}`);
+        createChatBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          startNewWorkspaceChat(ws.ws_id, ws.ws_name);
+        });
+        chatsHeaderRow.append(chatsHeader, createChatBtn);
+        chatsSection.appendChild(chatsHeaderRow);
+
+        const chatList = document.createElement("div");
+        chatList.className = "workspace-section-list workspace-chat-list";
+        if (ws.chatsExpanded) {
+          if (!ws.chats || ws.chats.length === 0) {
+            chatList.innerHTML = '<div class="workspace-section-empty">No chats yet</div>';
+          } else {
+            ws.chats.forEach(c => {
+              const chatRow = document.createElement("button");
+              chatRow.type = "button";
+              chatRow.className = `workspace-section-item ${isWsActive && currentChatId === c.chat_id ? "active" : ""}`;
+              chatRow.innerHTML = '<span aria-hidden="true">💬</span><span class="workspace-item-title"></span>';
+              chatRow.querySelector(".workspace-item-title").textContent = c.chat_title || `Chat ${c.chat_id}`;
+              chatRow.addEventListener("click", () => openWorkspaceChat(ws, c));
+              chatList.appendChild(chatRow);
+            });
+          }
+        }
+        chatsSection.appendChild(chatList);
+        sections.appendChild(chatsSection);
+
+        const dashboardsSection = document.createElement("div");
+        dashboardsSection.className = "workspace-sidebar-section";
+        const dashboardsHeaderRow = document.createElement("div");
+        dashboardsHeaderRow.className = "workspace-section-header-row";
+        const dashboardsHeader = document.createElement("button");
+        dashboardsHeader.type = "button";
+        dashboardsHeader.className = "workspace-section-header";
+        dashboardsHeader.setAttribute("aria-expanded", ws.dashboardsExpanded ? "true" : "false");
+        let dashboardCountText = "...";
+        if (ws.dashboardsError) dashboardCountText = "—";
+        else if (Number.isInteger(Number(ws.dashboard_count))) dashboardCountText = String(Number(ws.dashboard_count));
+        else if (ws.dashboardsLoaded) dashboardCountText = String(Array.isArray(ws.dashboards) ? ws.dashboards.length : 0);
+        dashboardsHeader.innerHTML = `<span>DASHBOARDS (${dashboardCountText})</span><span class="workspace-section-chevron">${ws.dashboardsExpanded ? "▾" : "▸"}</span>`;
+        dashboardsHeader.addEventListener("click", () => {
+          ws.dashboardsExpanded = !ws.dashboardsExpanded;
+          if (ws.dashboardsExpanded) loadDashboardsIntoWorkspace(ws, true);
+          renderWorkspaceTree();
+        });
+        const createDashboardBtn = document.createElement("button");
+        createDashboardBtn.type = "button";
+        createDashboardBtn.className = "workspace-section-add";
+        createDashboardBtn.textContent = "+";
+        createDashboardBtn.title = "Create dashboard";
+        createDashboardBtn.setAttribute("aria-label", `Create dashboard in ${ws.ws_name}`);
+        createDashboardBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (window.DashboardManager) {
+            window.DashboardManager.open(currentUserId, ws.ws_id, ws.ws_name);
+            window.DashboardManager.requestCreate();
+          }
+        });
+        dashboardsHeaderRow.append(dashboardsHeader, createDashboardBtn);
+        dashboardsSection.appendChild(dashboardsHeaderRow);
+
+        const dashboardList = document.createElement("div");
+        dashboardList.className = "workspace-section-list workspace-dashboard-list";
+        if (ws.dashboardsExpanded) {
+          if (ws.dashboardsLoading) {
+            dashboardList.innerHTML = '<div class="workspace-section-empty">Loading...</div>';
+          } else if (ws.dashboardsError) {
+            dashboardList.innerHTML = `<div class="workspace-section-empty">${escapeHtml(ws.dashboardsError)}</div>`;
+          } else if (!ws.dashboards || ws.dashboards.length === 0) {
+            dashboardList.innerHTML = '<div class="workspace-section-empty">No dashboards yet</div>';
+          } else {
+            ws.dashboards.forEach(dashboard => {
+              const dashboardRow = document.createElement("button");
+              dashboardRow.type = "button";
+              dashboardRow.className = `workspace-section-item ${window.activeDashboardId === dashboard.dhbId ? "active" : ""}`;
+              dashboardRow.innerHTML = '<span aria-hidden="true">📊</span><span class="workspace-item-title"></span>';
+              dashboardRow.querySelector(".workspace-item-title").textContent = dashboard.dhbName || `Dashboard ${dashboard.dhbId}`;
+              dashboardRow.addEventListener("click", () => {
+                currentWsId = Number(ws.ws_id);
+                currentWsName = ws.ws_name;
+                currentChatId = null;
+                currentChatTitle = null;
+                sessionStorage.setItem("sap_ws_id", String(currentWsId));
+                sessionStorage.setItem("sap_ws_name", currentWsName);
+                sessionStorage.removeItem("sap_chat_title");
+                if (window.DashboardManager) {
+                  window.DashboardManager.open(currentUserId, currentWsId, currentWsName);
+                  window.DashboardManager.openDashboard(dashboard.dhbId);
+                }
+                updateBreadcrumb(dashboard.dhbName || `Dashboard ${dashboard.dhbId}`);
+                renderWorkspaceTree();
+              });
+              dashboardList.appendChild(dashboardRow);
+            });
+          }
+        }
+        dashboardsSection.appendChild(dashboardList);
+        sections.appendChild(dashboardsSection);
+        projBox.appendChild(sections);
       }
 
       workspaceProjectsTree.appendChild(projBox);
     });
   }
 
-  // [WORKSPACE] "+ Create Project" -> fetches next ws_id & initializes Chat 1
-  if (createWsProjectBtn) {
-    createWsProjectBtn.addEventListener("click", async () => {
-      const name = prompt("Enter Project name (e.g., Apple Sales, Samsung Sales):");
-      if (!name || !name.trim() || !currentUserId) return;
-
-      try {
-        const res = await fetch(`/api/v1/ws/next_ws_id/${currentUserId}`);
-        if (!res.ok) throw new Error("Failed to fetch next workspace ID");
-        const data = await res.json();
-        const newWsId = Number(data.ws_id);
-        const cleanName = name.trim();
-
-        workspaceTreeData.push({ ws_id: newWsId, ws_name: cleanName, expanded: true, chats: [] });
-        await startNewWorkspaceChat(newWsId, cleanName);
-      } catch (err) {
-        console.warn("Could not create project:", err);
-      }
-    });
-  }
-
   // [WORKSPACE] Allocate next chat_id inside (u_id, ws_id) and reset chat window
   async function startNewWorkspaceChat(wsId, wsName) {
     stopListening();
-    if (!currentUserId) return;
+    if (window.DashboardManager) window.DashboardManager.close();
+    if (!currentUserId || workspaceChatCreationBusy) return;
+    workspaceChatCreationBusy = true;
 
     currentWsId = Number(wsId);
     currentWsName = wsName;
@@ -402,12 +709,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await res.json();
       currentChatId = Number(data.chat_id);
     } catch (err) {
-      currentChatId = 1;
+      workspaceChatCreationBusy = false;
+      alert("Could not create the chat. Please try again.");
+      return;
     }
 
     currentQuesId = 1;
     currentChatTitle = null;
     currentSessionId = `ws_${currentWsId}_chat_${currentChatId}`;
+    updateBreadcrumb();
 
     sessionStorage.setItem("sap_chat_id", String(currentChatId));
     sessionStorage.setItem("sap_ques_id", "1");
@@ -415,15 +725,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     messagesList.innerHTML = "";
     emptyState.classList.remove("hidden");
+    const workspace = workspaceTreeData.find(ws => Number(ws.ws_id) === currentWsId);
+    if (workspace) {
+      workspace.expanded = true;
+      workspace.chatsExpanded = true;
+      workspace.chats = Array.isArray(workspace.chats) ? workspace.chats : [];
+      if (!workspace.chats.some(chat => Number(chat.chat_id) === currentChatId)) {
+        workspace.chats.push({
+          chat_id: currentChatId,
+          chat_title: "New Chat",
+          max_ques_id: 1,
+          messages: []
+        });
+      }
+    }
     renderConversationsList();
     renderWorkspaceTree();
     promptInput.value = "";
     promptInput.focus();
+    workspaceChatCreationBusy = false;
   }
 
   // [WORKSPACE] Reopen a saved workspace chat and render its Q&A messages
   function openWorkspaceChat(ws, chatObj) {
     stopListening();
+    if (window.DashboardManager) window.DashboardManager.close();
     currentWsId = Number(ws.ws_id);
     currentWsName = ws.ws_name;
     currentChatId = Number(chatObj.chat_id);
@@ -440,6 +766,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       sessionStorage.removeItem("sap_chat_title");
     }
+    updateBreadcrumb();
 
     renderConversationsList();
     renderWorkspaceTree();
@@ -482,6 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function createNewConversation() {
     stopListening();
+    if (window.DashboardManager) window.DashboardManager.close();
     currentSessionId = "sess_" + Date.now();
     messagesList.innerHTML = "";
     emptyState.classList.remove("hidden");
@@ -492,6 +820,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function createBackendConversation() {
     stopListening();
+    if (window.DashboardManager) window.DashboardManager.close();
 
     // [WORKSPACE] Exit workspace mode when clicking normal "New Conversation"
     currentWsId = null;
@@ -603,8 +932,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     try {
       renderConversationsList();
-      // [WORKSPACE] Load saved Workspace projects from HANA on login/refresh
-      loadWorkspaceTreeFromBackend();
+      if (workspaceNavigationOpen) openWorkspaceNavigation();
+      else {
+        closeWorkspaceNavigation();
+        loadWorkspaceTreeFromBackend();
+      }
+      updateBreadcrumb();
 
     } catch (e) {
       console.warn("Error rendering conversations list", e);
@@ -624,6 +957,10 @@ document.addEventListener("DOMContentLoaded", () => {
     currentWsId = null;
     currentWsName = null;
     workspaceTreeData = [];
+    workspaceTreeRequestToken += 1;
+    dashboardRequestTokens.clear();
+    sessionStorage.setItem("sap_workspace_nav_open", "0");
+    workspaceNavigationOpen = false;
     if (workspaceProjectsTree) workspaceProjectsTree.innerHTML = "";
 
     currentUsername = null;
@@ -1221,6 +1558,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- 9. Plotly Visual Rendering (Permanent Dark Palette) ---
   function renderVisualChart(container, visual) {
     if (!visual || !window.Plotly) return;
+    const themeStyles = getComputedStyle(document.documentElement);
+    const theme = {
+      primary: themeStyles.getPropertyValue("--primary").trim(),
+      primaryTint: themeStyles.getPropertyValue("--primary-tint").trim(),
+      surface: themeStyles.getPropertyValue("--surface").trim(),
+      secondaryText: themeStyles.getPropertyValue("--secondary-text").trim(),
+      border: themeStyles.getPropertyValue("--border").trim()
+    };
 
     let charts = Array.isArray(visual.charts) ? visual.charts : [];
     if (!charts.length && visual.chart) charts = [visual.chart];
@@ -1237,23 +1582,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const fig = chart.plotly_fig;
       if (fig.layout) {
-        fig.layout.font = { color: "#F4F4F6", family: "Inter, sans-serif" };
-        fig.layout.paper_bgcolor = "rgba(0,0,0,0)";
-        fig.layout.plot_bgcolor = "rgba(0,0,0,0)";
+        fig.layout.font = { color: theme.primary, family: "Manrope, Inter, sans-serif" };
+        fig.layout.paper_bgcolor = "var(--primary)";
+        fig.layout.plot_bgcolor = "var(--primary)";
         if (!fig.layout.hoverlabel) {
           fig.layout.hoverlabel = {
-            bgcolor: "#1E222A",
-            font: { color: "#F4F4F6", family: "Inter, sans-serif", size: 13 },
-            bordercolor: "rgba(255, 255, 255, 0.15)"
+            bgcolor: theme.primary,
+            font: { color: theme.surface, family: "Manrope, Inter, sans-serif", size: 13 },
+            bordercolor: theme.border
           };
         }
         if (fig.layout.xaxis) {
-          fig.layout.xaxis.gridcolor = "rgba(255,255,255,0.08)";
-          fig.layout.xaxis.color = "#A1A7B5";
+          fig.layout.xaxis.gridcolor = theme.primaryTint;
+          fig.layout.xaxis.color = theme.secondaryText;
         }
         if (fig.layout.yaxis) {
-          fig.layout.yaxis.gridcolor = "rgba(255,255,255,0.08)";
-          fig.layout.yaxis.color = "#A1A7B5";
+          fig.layout.yaxis.gridcolor = theme.primaryTint;
+          fig.layout.yaxis.color = theme.secondaryText;
         }
       }
 

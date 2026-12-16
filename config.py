@@ -21,3 +21,4 @@ CONV_INSERT_URL = build_url("InsertRecord")  # User DB (AI_CONVERSATIONS insert)
 FILE_INSERT_URL = build_url("FileDetailsInsert")  # User DB (AI_FILES insert)
 FILE_SELECT_URL  = build_url("GetFileDetails") #getfiledetails
 WS_CONV_INSERT_URL = build_url("WSRecordInsert") # User DB (AI_Workspace_CONVERSATIONS insert)
+WS_DHB_INSERT_URL = build_url("InsertDashboardQuery") 

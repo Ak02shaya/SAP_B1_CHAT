@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>SAP CHAT BOT • SAP Business One Intelligence</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Plotly JS CDN for interactive charts -->
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- Apache ECharts for workspace dashboards -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <!-- Marked CDN for markdown rendering -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   
-  <link rel="stylesheet" href="style.css?v=3.1" />
+  <link rel="stylesheet" href="style.css?v=3.6" />
 </head>
 <body>
 
@@ -40,9 +45,9 @@
         <div class="card-brand-header">
           <div class="brand-halo">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 17L12 22L22 17" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <span class="brand-pill">SAP CHAT BOT • SAP BUSINESS ONE</span>
@@ -94,53 +99,38 @@
     
     <!-- Left Sidebar -->
     <aside class="sidebar">
+      <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Minimize sidebar" aria-expanded="true" title="Minimize sidebar (Ctrl+B)">‹</button>
       
       <div class="sidebar-header">
         <div class="sidebar-brand">
           <div class="sidebar-brand-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 17L12 22L22 17" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <div>
+          <div class="sidebar-brand-copy">
             <div class="sidebar-title">SAP CHAT BOT</div>
             <div class="sidebar-caption">SAP B1 Intelligence</div>
           </div>
         </div>
       </div>
 
-      <button id="new-chat-btn" class="new-chat-btn">
-        <span style="font-size: 16px;">＋</span>
-        <span>New Conversation</span>
+      <button id="new-chat-btn" class="new-chat-btn" aria-label="New Conversation" title="New Conversation">
+        <span class="sidebar-action-icon" aria-hidden="true">＋</span>
+        <span class="sidebar-action-label">New Conversation</span>
       </button>
-<!-- Divider separating normal New Conversation from Workspace -->
+      <button id="workspaces-btn" class="new-chat-btn workspaces-btn" aria-label="Workspaces" title="Workspaces">
+        <span class="sidebar-action-icon" aria-hidden="true">▦</span>
+        <span class="sidebar-action-label">Workspaces</span>
+      </button>
       <div class="sidebar-divider"></div>
-      <!-- Workspace section: collapsible panel holding Projects and nested Chats -->
-<div class="sidebar-workspace-wrapper" style="padding: 2px 12px;">
-        <button type="button" id="workspace-toggle-btn" class="new-chat-btn"
-          style="display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 8px 12px; background: rgba(62, 161, 218, 0.14); border: 1px solid rgba(62, 161, 218, 0.35);">
-          <span>🏢 Workspace</span>
-          <span id="workspace-chevron" style="font-size: 12px;">▾</span>
-        </button>
-
-        <div id="workspace-panel" style="margin-top: 6px; padding-left: 4px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 11px; font-weight: 600; color: #94A3B8; text-transform: uppercase;">Projects</span>
-            <button type="button" id="create-ws-project-btn"
-              style="background: rgba(62, 161, 218, 0.18); color: #3EA1DA; border: 1px solid rgba(62, 161, 218, 0.35); border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">
-              ＋ Create Project
-            </button>
-          </div>
-          <div id="workspace-projects-tree" class="conversations-list" style="max-height: 120px; overflow-y: auto;"></div>
+      <div id="workspace-navigation" class="sidebar-workspace-wrapper hidden">
+        <div id="workspace-panel" class="workspace-panel">
+          <div id="workspace-projects-tree" class="conversations-list workspace-projects-tree"></div>
         </div>
       </div>
-
-      <!-- Divider separating Workspace from normal Recent Chats -->
-      <div class="sidebar-divider"></div>
-
-    
       <!-- Scrollable Recent Conversations (Dynamic Per User) -->
       <div class="sidebar-conversations-section" style="min-height: 0; overflow-y: auto;">
         <div class="conversations-header">
@@ -185,12 +175,12 @@
       
       <!-- Top Bar -->
       <header class="app-topbar">
-        <div class="topbar-left">
+        <nav id="app-breadcrumb" class="app-breadcrumb" aria-label="Breadcrumb">
+          <span>New Conversation</span>
+        </nav>
+        <div class="gateway-status" role="status" aria-label="SAP HANA Live gateway status">
           <span class="status-dot"></span>
-          <span class="topbar-status-text">SAP HANA Live Gateway</span>
-        </div>
-        <div class="topbar-right">
-          <span class="status-pill">Enterprise Connected</span>
+          <span class="gateway-status-text">SAP HANA Live</span>
         </div>
       </header>
 
@@ -236,6 +226,31 @@
 
       </div>
 
+      <!-- Separate Workspace Dashboard Screen -->
+      <div id="dashboard-screen" class="dashboard-screen hidden">
+        <div class="dashboard-toolbar">
+          <div>
+            <h2 id="dashboard-title" class="dashboard-title">Dashboards</h2>
+            <p id="dashboard-description" class="dashboard-description"></p>
+          </div>
+          <div class="dashboard-toolbar-actions">
+            <button id="dashboard-back-btn" type="button" class="dashboard-secondary-btn hidden">Back to Dashboards</button>
+            <button id="dashboard-refresh-btn" type="button" class="dashboard-secondary-btn hidden">Refresh</button>
+            <button id="dashboard-create-btn" type="button" class="dashboard-primary-btn">＋ Create Dashboard</button>
+          </div>
+        </div>
+        <div id="dashboard-progress" class="dashboard-progress hidden" aria-live="polite">
+          <div class="dashboard-progress-track"><span id="dashboard-progress-bar"></span></div>
+          <span id="dashboard-refresh-status" class="dashboard-refresh-status">Refreshing queries</span>
+        </div>
+
+        <div id="dashboard-loading" class="dashboard-loading hidden">Loading dashboards...</div>
+        <div id="dashboard-error" class="dashboard-error hidden"></div>
+
+        <div id="dashboard-list" class="dashboard-list"></div>
+        <div id="dashboard-detail" class="dashboard-detail hidden"></div>
+      </div>
+
       <!-- Bottom Floating Chat Input Area -->
       <div class="chat-input-wrapper">
         <form id="chat-form" class="chat-form">
@@ -268,7 +283,11 @@
 
   </div>
 
- <!---- <script src="app.js?v=3.0"></script> -->
-  <script src="app.js?v=3.2"></script> 
+  <script src="dashboard_api.js?v=1.4"></script>
+  <script src="dashboard_charts.js?v=1.5"></script>
+  <script src="dashboard.js?v=1.5"></script>
+  <script src="dashboard_manager.js?v=1.4"></script>
+  <!-- Existing chatbot script remains responsible for chat behavior -->
+  <script src="app.js?v=3.7"></script>
 </body>
 </html>

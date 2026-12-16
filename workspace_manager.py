@@ -180,48 +180,53 @@ def get_user_workspaces_tree(u_id: int) -> list[dict]:
         f'WHERE "U_ID" = {int(u_id)} '
         f'ORDER BY "WS_ID" ASC, "CHAT_ID" ASC, "QUES_ID" ASC'
     )
-    try:
-        resp = requests.get(CONV_SELECT_URL, headers=HEADERS, params={"query": sql}, timeout=30)
-        resp.raise_for_status()
-        rows = _extract_rows(resp.json())
+    resp = requests.get(CONV_SELECT_URL, headers=HEADERS, params={"query": sql}, timeout=30)
+    resp.raise_for_status()
+    rows = _extract_rows(resp.json())
 
-        ws_map: dict[int, dict] = {}
-        for r in rows:
-            ws_id = int(r.get("WS_ID") or 0)
-            if not ws_id:
-                continue
-            ws_name = r.get("WS_NAME") or f"Project {ws_id}"
-            chat_id = int(r.get("CHAT_ID") or 1)
-            chat_title = r.get("CHAT_TITLE") or f"Chat {chat_id}"
+    def row_value(row: dict, key: str):
+        return next((value for name, value in row.items() if str(name).lower() == key.lower()), None)
 
-            if ws_id not in ws_map:
-                ws_map[ws_id] = {"ws_id": ws_id, "ws_name": ws_name, "chats": {}}
+    ws_map: dict[int, dict] = {}
+    for row in rows:
+        ws_id = int(row_value(row, "WS_ID") or 0)
+        if not ws_id:
+            continue
+        ws_name_value = row_value(row, "WS_NAME")
+        ws_name = ws_name_value or f"Project {ws_id}"
+        chat_id = int(row_value(row, "CHAT_ID") or 1)
+        row_chat_title = row_value(row, "CHAT_TITLE")
 
-            chats_dict = ws_map[ws_id]["chats"]
-            if chat_id not in chats_dict:
-                chats_dict[chat_id] = {
-                    "chat_id": chat_id,
-                    "chat_title": chat_title,
-                    "max_ques_id": 1,
-                    "messages": [],
-                }
+        if ws_id not in ws_map:
+            ws_map[ws_id] = {"ws_id": ws_id, "ws_name": ws_name, "chats": {}}
+        elif ws_name_value:
+            ws_map[ws_id]["ws_name"] = str(ws_name_value).strip()
 
-            q_id = int(r.get("QUES_ID") or 1)
-            chats_dict[chat_id]["max_ques_id"] = max(chats_dict[chat_id]["max_ques_id"], q_id + 1)
-            chats_dict[chat_id]["messages"].append({
-                "role": str(r.get("ROLE") or "user").lower(),
-                "text": r.get("CONTEXT") or "",
-                "sql": r.get("QUERY") if r.get("QUERY") and r.get("QUERY") != "N/A" else None,
-            })
+        chats_dict = ws_map[ws_id]["chats"]
+        if chat_id not in chats_dict:
+            chats_dict[chat_id] = {
+                "chat_id": chat_id,
+                "chat_title": row_chat_title or f"Chat {chat_id}",
+                "max_ques_id": 1,
+                "messages": [],
+            }
+        elif row_chat_title:
+            chats_dict[chat_id]["chat_title"] = str(row_chat_title).strip()
 
-        result = []
-        for ws in ws_map.values():
-            result.append({
-                "ws_id": ws["ws_id"],
-                "ws_name": ws["ws_name"],
-                "chats": list(ws["chats"].values()),
-            })
-        return result
-    except Exception as e:
-        print(f"get_user_workspaces_tree error: {e}", flush=True)
-        return []
+        q_id = int(row_value(row, "QUES_ID") or 1)
+        chats_dict[chat_id]["max_ques_id"] = max(chats_dict[chat_id]["max_ques_id"], q_id + 1)
+        query = row_value(row, "QUERY")
+        chats_dict[chat_id]["messages"].append({
+            "role": str(row_value(row, "ROLE") or "user").lower(),
+            "text": row_value(row, "CONTEXT") or "",
+            "sql": query if query and query != "N/A" else None,
+        })
+
+    return [
+        {
+            "ws_id": ws["ws_id"],
+            "ws_name": ws["ws_name"],
+            "chats": list(ws["chats"].values()),
+        }
+        for ws in ws_map.values()
+    ]

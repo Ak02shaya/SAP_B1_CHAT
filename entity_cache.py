@@ -5,7 +5,7 @@ import threading
 import difflib
 import logging
 import re  # Required for dynamic text normalization
-from config import LIVE_QUERY_URL
+from config import LIVE_QUERY_URL, DB_API_KEY
 logger = logging.getLogger(__name__)
 
 # Cache configuration
@@ -31,7 +31,7 @@ def fetch_data_from_hana(query: str):
 
 
     headers = {
-        "QIKCHAT-API-KEY": "COMPANY_API_KEY",
+        "QIKCHAT-API-KEY": DB_API_KEY,
         "Content-Type": "text/plain"
     }
     try:
