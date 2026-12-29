@@ -232,3 +232,121 @@ def insert_conversation_turn(
         resp.raise_for_status()
 
     return title
+
+# =====================================================================
+# EMAIL DRAFT HELPERS (Isolated from normal conversation_cache logic)
+# If email draft storage needs changes later, edit ONLY this section.
+# =====================================================================
+
+def insert_email_draft_turn(
+    u_id: int,
+    chat_id: int,
+    ques_id: int,
+    question: str,
+    to_email: str,
+    subject: str,
+    body: str,
+    sql_query: str | None = None,
+    chat_title: str | None = None,
+) -> str:
+    """
+    Saves an email draft under role='assistant' using the [EMAIL_DRAFT] marker
+    so Claude can recognize active Mail Mode on follow-up turns.
+    Kept separate from insert_conversation_turn() so normal chat is unaffected.
+    """
+    title = chat_title if (chat_title and ques_id > 1) else extract_chat_title(question)
+    sql_text = (sql_query or "").strip() or "N/A"
+
+    # Format with clear [EMAIL_DRAFT] marker for Claude + UI history parsing
+    safe_body = (body or "").replace("\\n", "\n").replace("'", "")
+    draft_context = (
+        f"[EMAIL_DRAFT]\n"
+        f"To: {to_email or '(not specified)'}\n"
+        f"Subject: {subject or 'SAP Business One Report'}\n"
+        f"Body:\n{safe_body}"
+    )
+
+    # Strip single quotes to match existing HANA insert safety
+    safe_question = (question or "Email draft").replace("'", "")
+    safe_context = draft_context.replace("'", "")
+
+    rows = [
+        {
+            "chatId": chat_id,
+            "chatTitle": title,
+            "userId": str(u_id),
+            "questionID": ques_id,
+            "role": "user",
+            "context": safe_question,
+            "query": sql_text,
+        },
+        {
+            "chatId": chat_id,
+            "chatTitle": title,
+            "userId": str(u_id),
+            "questionID": ques_id,
+            "role": "assistant",
+            "context": safe_context,
+            "query": sql_text,
+        },
+    ]
+
+    for payload in rows:
+        role = payload["role"]
+        try:
+            resp = requests.post(CONV_INSERT_URL, json=payload, headers=HEADERS, timeout=15)
+        except requests.RequestException as e:
+            print(
+                f"[InsertEmailDraft] role={role} request failed: {type(e).__name__}",
+                flush=True,
+            )
+            raise
+
+        response_text = resp.text.strip()
+        print(
+            f"[InsertEmailDraft] role={role} status={resp.status_code} "
+            f"response={response_text[:500]!r}",
+            flush=True,
+        )
+        resp.raise_for_status()
+
+    return title
+
+
+def get_recent_email_sqls(u_id: int, chat_id: int, limit: int = 3) -> list[str]:
+    """
+    Fetches the last N non-empty SQL queries saved under role='assistant'
+    for this chat (ordered oldest -> newest). Used to build multi-tab Excel
+    attachments for Scenario 3 without changing get_conversation_history().
+    """
+    sql = (
+        f'SELECT "QUES_ID", "QUERY" '
+        f'FROM "{HANA_USER_SCHEMA}"."{CONV_TABLE}" '
+        f'WHERE "U_ID" = {int(u_id)} AND "CHAT_ID" = {int(chat_id)} '
+        f'AND LOWER("ROLE") = \'assistant\' '
+        f'ORDER BY "QUES_ID" DESC '
+        f'LIMIT {int(limit)}'
+    )
+    try:
+        resp = requests.get(
+            CONV_SELECT_URL,
+            headers=HEADERS,
+            params={"query": sql},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        rows = (
+            data
+            if isinstance(data, list)
+            else data.get("data") or data.get("results") or data.get("value") or []
+        )
+        rows.reverse()  # oldest -> newest so Sheet 1 = Turn 1, Sheet 2 = Turn 2, etc.
+        return [
+            r.get("QUERY")
+            for r in rows
+            if r.get("QUERY") and str(r.get("QUERY")).strip() not in ("", "N/A")
+        ]
+    except Exception as e:
+        print(f"get_recent_email_sqls error: {e}", flush=True)
+        return []

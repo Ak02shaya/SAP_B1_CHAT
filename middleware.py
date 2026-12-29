@@ -19,6 +19,7 @@ from entity_cache import smart_spell_check, refresh_ram_dictionary
 from conversation_cache import (
     build_context_messages,
     insert_conversation_turn,
+    insert_email_draft_turn, # mail_compose.py uses this to save the email draft turn in the conversation cache
     get_next_chat_id,
     get_next_ques_id,
 )
@@ -30,11 +31,29 @@ from workspace_manager import (
     build_ws_context_messages,
     insert_ws_conversation_turn,
     get_user_workspaces_tree,
+    get_user_recent_chats,
+)
+from workspace_meta import (
+    init_workspace_meta_db,
+    upsert_workspace_meta,
+    get_user_workspace_meta_map,
+    list_user_meta_workspace_ids,
+    list_user_categories,
 )
 
 from excel_exporter import router as excel_router
+from pdf_exporter import router as pdf_router
 from auth import router as auth_router
 from config import LIVE_QUERY_URL, DB_API_KEY
+from dashboard_manager import (
+    create_dashboard,
+    get_dashboard,
+    list_dashboards,
+    list_dashboard_workspace_ids,
+    open_dashboard,
+    refresh_dashboard,
+)
+import mail_compose
 #from excel_duckdb_query import router as excel_duckdb_router
 
 #init_db()
@@ -59,6 +78,167 @@ def llm_options(effort: str) -> dict:
     if "sonnet-5-5" not in CLAUDE_MODEL:
         return {}
     return {"extra_body": {"thinking": {"type": "between_tools"}, "output_config": {"effort": effort}}}
+
+
+PDF_REQUEST_RE = re.compile(r"\bpdfs?\b|\bportable document(?: format)?\b", re.IGNORECASE)
+EXCEL_REQUEST_RE = re.compile(r"\b(?:excel|xlsx|sheet|spreadsheet)\b", re.IGNORECASE)
+PDF_FOLLOWUP_RE = re.compile(
+    r"\b(?:same|above|previous|another|different|similar|like|that|those|again)\b|"
+    r"\b(?:what|how) about\b",
+    re.IGNORECASE,
+)
+PDF_OUTPUT_TOOL = {
+    "name": "return_pdf_outputs",
+    "description": "Return separate concise chat text and complete PDF report content.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "chat_reply": {
+                "type": "string",
+                "description": "A polite greeting and at most two short summary sentences for the chat UI. Do not show equations, detailed breakdowns, or [BUTTON] follow-up lines.",
+            },
+            "pdf_content": {
+                "type": "string",
+                "description": "Standalone report-ready Markdown for the PDF. Use verified HANA results, relevant headings and tables. Do not include arithmetic equations or values not present in the HANA results.",
+            },
+        },
+        "required": ["chat_reply", "pdf_content"],
+    },
+}
+
+
+def is_pdf_request(question: str) -> bool:
+    return bool(PDF_REQUEST_RE.search(question or ""))
+
+EMAIL_REQUEST_RE = re.compile(  # matches email addresses or words like "send", "mail", "email", "draft", "forward", "share"
+    r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\b(send|mail|email|draft|forward|share)\b",
+    re.IGNORECASE,
+)    
+
+EMAIL_UPDATE_RE = re.compile(r"\b(add|update|include|also|append|change|edit|modify)\b", re.IGNORECASE)
+
+
+def is_pdf_followup(question: str, messages: list[dict]) -> bool:
+    if is_pdf_request(question):
+        return True
+    if EXCEL_REQUEST_RE.search(question or "") or not PDF_FOLLOWUP_RE.search(question or ""):
+        return False
+
+    prior_user_messages = [
+        message for message in messages[:-1]
+        if message.get("role") == "user" and isinstance(message.get("content"), str)
+    ]
+    for message in reversed(prior_user_messages):
+        prior_question = message["content"]
+        if is_pdf_request(prior_question):
+            return True
+        if EXCEL_REQUEST_RE.search(prior_question) or not PDF_FOLLOWUP_RE.search(prior_question):
+            return False
+    return False
+
+
+def extract_pdf_outputs(response) -> tuple[str, str, int, int]:
+    block = next(
+        (
+            item for item in response.content
+            if getattr(item, "type", None) == "tool_use"
+            and getattr(item, "name", None) == PDF_OUTPUT_TOOL["name"]
+        ),
+        None,
+    )
+    if block is None or not isinstance(block.input, dict):
+        raise RuntimeError("The assistant did not return separate chat and PDF content")
+
+    chat_reply = block.input.get("chat_reply")
+    pdf_content = block.input.get("pdf_content")
+    if not isinstance(chat_reply, str) or not chat_reply.strip():
+        raise RuntimeError("The assistant returned an empty chat summary")
+    if not isinstance(pdf_content, str) or not pdf_content.strip():
+        raise RuntimeError("The assistant returned empty PDF content")
+
+    usage = response.usage
+    return (
+        chat_reply.strip(),
+        pdf_content.strip(),
+        int(usage.input_tokens),
+        int(usage.output_tokens),
+    )
+
+
+def build_pdf_formatter_messages(messages: list[dict]) -> list[dict]:
+    tool_names = {}
+    transcript = []
+
+    def value(block, key, default=None):
+        if isinstance(block, dict):
+            return block.get(key, default)
+        return getattr(block, key, default)
+
+    def text_content(content):
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            return "\n".join(
+                str(value(block, "text", ""))
+                for block in content
+                if value(block, "type") == "text"
+            )
+        return json.dumps(content, ensure_ascii=False, default=str)
+
+    for message in messages:
+        role = message.get("role", "user")
+        content = message.get("content", "")
+        if isinstance(content, str):
+            transcript.append(f"{role.title()}: {content}")
+            continue
+        if not isinstance(content, list):
+            continue
+
+        for block in content:
+            block_type = value(block, "type")
+            if role == "assistant" and block_type == "tool_use":
+                if value(block, "name") == "execute_hana_sql":
+                    tool_names[value(block, "id")] = "execute_hana_sql"
+            elif role == "user" and block_type == "tool_result":
+                tool_use_id = value(block, "tool_use_id")
+                if tool_names.get(tool_use_id) == "execute_hana_sql":
+                    result = text_content(value(block, "content", ""))
+                    transcript.append(f"Executed SQL result:\n{result}")
+            elif block_type == "text":
+                label = "Assistant (unverified context)" if role == "assistant" else role.title()
+                transcript.append(f"{label}: {value(block, 'text', '')}")
+
+    return [{"role": "user", "content": "\n\n".join(transcript)}]
+
+
+def generate_pdf_outputs(messages: list[dict], system: list[dict]) -> tuple[str, str, int, int]:
+    formatter_system = system + [{
+        "type": "text",
+        "text": (
+            "For this PDF request, create two independent outputs. The chat_reply must be a polite "
+            "greeting plus at most two short sentences, with no calculations, equations, detailed "
+            "breakdowns, or follow-up buttons. The pdf_content must be a complete standalone report "
+            "relevant to the user's request. Use prior user questions and assistant answers to resolve "
+            "follow-up references and carry forward the previous report's measures, date range, grouping, "
+            "and structure. The current question determines what changes. Do not reuse previous numeric "
+            "values; all report facts must come from SQL results produced for this current turn. Do not "
+            "calculate totals or percentages unless the exact value is already "
+            "returned by SQL; do not show arithmetic expressions. "
+            "Use concise headings and a Markdown table when useful. Do not put download instructions "
+            "or a conversational greeting inside the PDF report. You must return both fields by calling "
+            "the return_pdf_outputs tool; do not answer with ordinary text."
+        ),
+    }]
+    response = client.messages.create(
+        model=CLAUDE_MODEL,
+        max_tokens=4000,
+        system=formatter_system,
+        messages=build_pdf_formatter_messages(messages),
+        tools=[PDF_OUTPUT_TOOL],
+        tool_choice={"type": "auto"},
+        **llm_options(EFFORT_ANSWER),
+    )
+    return extract_pdf_outputs(response)
 
 
 HANA_SCHEMA = os.getenv("HANA_SCHEMA_NAME")
@@ -89,13 +269,36 @@ hana_session = requests.Session()
 #refresh_ram_dictionary()
 
 app = FastAPI()
+app.include_router(mail_compose.router)
+app.include_router(mail_compose.outlook_alias_router) # includes /api/v1/email/* endpoints for Outlook OAuth alias to avoid confusion with /api/v1/mail/* endpoints
+
+@app.middleware("http")
+async def disable_static_cache(request, call_next):
+    path = request.url.path
+    is_static_asset = path == "/" or path.endswith((".html", ".css", ".js"))
+    if is_static_asset:
+        request.scope["headers"] = [
+            (k, v)
+            for k, v in request.scope.get("headers", [])
+            if k.lower() not in (b"if-none-match", b"if-modified-since")
+        ]
+    response = await call_next(request)
+    if is_static_asset:
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
+
 app.include_router(auth_router)
 app.include_router(excel_router)
+app.include_router(pdf_router)
 
 #app.include_router(excel_duckdb_router)
 
 @app.on_event("startup")
 def startup_event():
+    init_workspace_meta_db()
     logger.info("Starting background RAM dictionary fetch...")
     thread = threading.Thread(target=refresh_ram_dictionary, daemon=True)
     thread.start()
@@ -112,6 +315,38 @@ class AskRequest(BaseModel):
     chat_title: str | None = None
     ws_id: int | None = None
     ws_name: str | None = None
+
+
+class CreateDashboardRequest(BaseModel):
+    u_id: int
+    ws_id: int
+    dhb_name: str
+    dhb_prompt: str
+
+
+class CreateWorkspaceRequest(BaseModel):
+    u_id: int
+    ws_name: str
+    category: str | None = "General"
+    description: str | None = ""
+
+
+class UpdateWorkspaceMetaRequest(BaseModel):
+    u_id: int
+    ws_id: int
+    ws_name: str
+    category: str | None = "General"
+    description: str | None = ""
+
+
+class VisualRebuildItem(BaseModel):
+    key: str
+    summary: str
+    prompt: str = ""
+
+
+class VisualRebuildRequest(BaseModel):
+    items: list[VisualRebuildItem]
 
 def generate_session_id(question: str) -> str:
     """Generates a simple session hash. The frontend can also send one."""
@@ -300,11 +535,33 @@ class ClearConversationRequest(BaseModel):
 def fetch_next_chat_id(u_id: int):
     return {"chat_id": get_next_chat_id(u_id)}
 
+
+@app.get("/api/v1/chats/{u_id}")
+def fetch_user_recent_chats(u_id: int):
+    try:
+        return {"chats": get_user_recent_chats(u_id)}
+    except Exception as exc:
+        logger.warning("Recent chats fetch failed for user %s: %s", u_id, exc)
+        return {"chats": []}
+
 @app.post("/api/v1/clear_conversation")
 def clear_conversation_history(request: ClearConversationRequest):
     """No-op for HANA persistence: history is preserved per U_ID and CHAT_ID."""
     logger.info(f"Session ended cleanly: {request.session_id}")
     return {"status": "success", "message": "Session closed."}
+
+
+@app.post("/api/v1/visuals/rebuild")
+def rebuild_history_visuals(request: VisualRebuildRequest):
+    """Rebuilds Plotly/chart payloads for saved historical messages containing Markdown tables."""
+    visuals: dict[str, dict | None] = {}
+    for item in request.items[:25]:
+        try:
+            visuals[item.key] = build_visual_from_summary(item.summary, user_prompt=item.prompt or "")
+        except Exception as exc:
+            logger.warning("Visual rebuild warning for key %s: %s", item.key, exc)
+            visuals[item.key] = None
+    return {"visuals": visuals}
 
  # Next Workspace / Chat / Question ID" endpoints for the frontend to get the next available IDs for a user.
 @app.get("/api/v1/ws/next_ws_id/{u_id}")
@@ -317,9 +574,252 @@ def fetch_next_ws_chat_id(u_id: int, ws_id: int):
     return {"chat_id": get_next_ws_chat_id(u_id, ws_id)}
 
 
+@app.post("/api/v1/ws/create")
+def create_workspace(request: CreateWorkspaceRequest):
+    if not request.ws_name.strip():
+        raise HTTPException(status_code=400, detail="Workspace name is required")
+    try:
+        u_id = int(request.u_id)
+        candidate_ids = [1]
+        try:
+            candidate_ids.append(get_next_ws_id(u_id))
+        except Exception as exc:
+            logger.warning("get_next_ws_id failed for user %s: %s", u_id, exc)
+        meta_ids = list_user_meta_workspace_ids(u_id)
+        try:
+            dhb_ids = list_dashboard_workspace_ids(u_id)
+        except Exception as exc:
+            logger.warning("list_dashboard_workspace_ids failed for user %s: %s", u_id, exc)
+            dhb_ids = []
+        if meta_ids:
+            candidate_ids.append(max(meta_ids) + 1)
+        if dhb_ids:
+            candidate_ids.append(max(dhb_ids) + 1)
+        next_ws_id = max(candidate_ids)
+
+        meta = upsert_workspace_meta(
+            u_id=u_id,
+            ws_id=next_ws_id,
+            ws_name=request.ws_name,
+            category=request.category,
+            description=request.description,
+        )
+        return {
+            "workspace": {
+                **meta,
+                "chats": [],
+                "chat_count": 0,
+                "dashboards": [],
+                "dashboard_count": 0,
+            }
+        }
+    except Exception as exc:
+        logger.error("Workspace creation failed for user %s: %s", request.u_id, exc)
+        raise HTTPException(status_code=500, detail="Could not create workspace")
+
+
+@app.patch("/api/v1/ws/meta")
+def update_workspace_meta(request: UpdateWorkspaceMetaRequest):
+    if not request.ws_name.strip():
+        raise HTTPException(status_code=400, detail="Workspace name is required")
+    try:
+        meta = upsert_workspace_meta(
+            u_id=int(request.u_id),
+            ws_id=int(request.ws_id),
+            ws_name=request.ws_name,
+            category=request.category,
+            description=request.description,
+        )
+        return {"workspace": meta}
+    except Exception as exc:
+        logger.error("Workspace update failed for user %s ws %s: %s", request.u_id, request.ws_id, exc)
+        raise HTTPException(status_code=500, detail="Could not update workspace")
+
+
 @app.get("/api/v1/ws/tree/{u_id}")
 def fetch_user_workspaces_tree(u_id: int):
-    return {"workspaces": get_user_workspaces_tree(u_id)}
+    try:
+        try:
+            workspaces = get_user_workspaces_tree(u_id)
+        except Exception as exc:
+            logger.warning("get_user_workspaces_tree failed for user %s: %s", u_id, exc)
+            workspaces = []
+
+        workspace_by_id = {int(workspace["ws_id"]): workspace for workspace in workspaces}
+        meta_map = get_user_workspace_meta_map(u_id)
+
+        for ws_id, meta in meta_map.items():
+            if ws_id not in workspace_by_id:
+                ws_obj = {
+                    "ws_id": ws_id,
+                    "ws_name": meta["ws_name"],
+                    "chats": [],
+                }
+                workspace_by_id[ws_id] = ws_obj
+                workspaces.append(ws_obj)
+
+        try:
+            dashboard_ws_ids = list_dashboard_workspace_ids(u_id)
+        except Exception as exc:
+            logger.warning("list_dashboard_workspace_ids failed for user %s: %s", u_id, exc)
+            dashboard_ws_ids = []
+
+        for ws_id in dashboard_ws_ids:
+            workspace = workspace_by_id.get(ws_id)
+            if workspace is None:
+                workspace = {
+                    "ws_id": ws_id,
+                    "ws_name": f"Workspace {ws_id}",
+                    "chats": [],
+                }
+                workspace_by_id[ws_id] = workspace
+                workspaces.append(workspace)
+
+        for workspace in workspaces:
+            ws_id = int(workspace["ws_id"])
+            meta = meta_map.get(ws_id)
+            if meta:
+                workspace["ws_name"] = meta["ws_name"]
+                workspace["category"] = meta["category"]
+                workspace["description"] = meta["description"]
+                workspace["updated_at"] = meta["updated_at"]
+            else:
+                workspace["category"] = workspace.get("category") or "General"
+                workspace["description"] = workspace.get("description") or ""
+                workspace["updated_at"] = workspace.get("updated_at") or ""
+
+            try:
+                dashboards = list_dashboards(u_id, ws_id)
+            except Exception as exc:
+                logger.warning("list_dashboards failed for user %s ws %s: %s", u_id, ws_id, exc)
+                dashboards = []
+
+            chats = workspace.get("chats") or []
+            workspace["chats"] = chats
+            workspace["chat_count"] = len(chats)
+            workspace["dashboards"] = dashboards
+            workspace["dashboard_count"] = len(dashboards)
+
+        workspaces.sort(key=lambda workspace: int(workspace["ws_id"]))
+        return {
+            "workspaces": workspaces,
+            "categories": list_user_categories(u_id),
+        }
+    except Exception as exc:
+        logger.error("Workspace tree loading failed for user %s: %s", u_id, exc)
+        raise HTTPException(status_code=500, detail="Could not load workspaces")
+
+
+def validate_workspace_owner(u_id: int, ws_id: int) -> None:
+    owned_ids = set(list_user_meta_workspace_ids(u_id))
+    try:
+        workspaces = get_user_workspaces_tree(u_id)
+        owned_ids.update(int(workspace["ws_id"]) for workspace in workspaces)
+    except Exception as exc:
+        logger.warning("validate_workspace_owner tree lookup warning for user %s: %s", u_id, exc)
+    try:
+        owned_ids.update(list_dashboard_workspace_ids(u_id))
+    except Exception as exc:
+        logger.warning("validate_workspace_owner dashboard lookup warning for user %s: %s", u_id, exc)
+    if ws_id not in owned_ids:
+        raise HTTPException(status_code=403, detail="Workspace does not belong to this user")
+
+
+@app.post("/api/v1/dashboards/create")
+def create_workspace_dashboard(request: CreateDashboardRequest):
+    if not request.dhb_name.strip():
+        raise HTTPException(status_code=400, detail="Dashboard name is required")
+    if not request.dhb_prompt.strip():
+        raise HTTPException(status_code=400, detail="Analytical requirement is required")
+
+    validate_workspace_owner(request.u_id, request.ws_id)
+    try:
+        return create_dashboard(
+            u_id=request.u_id,
+            ws_id=request.ws_id,
+            dhb_name=request.dhb_name.strip(),
+            prompt=request.dhb_prompt.strip(),
+            executor=execute_via_company_api,
+        )
+    except (ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        logger.error("Dashboard creation failed: %s", exc)
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard creation failed unexpectedly: %s", exc)
+        raise HTTPException(status_code=500, detail="Dashboard generation failed")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}")
+def fetch_workspace_dashboards(u_id: int, ws_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return {"dashboards": list_dashboards(u_id, ws_id)}
+    except Exception as exc:
+        logger.error("Dashboard listing failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not load dashboards")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}/saved")
+def fetch_saved_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        dashboard = get_dashboard(u_id=u_id, ws_id=ws_id, dhb_id=dhb_id)
+        return {
+            "dhbId": dashboard["dhbId"],
+            "dhbName": dashboard["dhbName"],
+            "dhbPrompt": dashboard["dhbPrompt"],
+            "dhbStatus": dashboard["dhbStatus"],
+            "dashboard": json.loads(dashboard["dashboardJson"]) if dashboard["dashboardJson"] else None,
+            "dashboardJson": dashboard["dashboardJson"],
+            "queries": dashboard["queries"],
+            "queryResults": {},
+            "savedOnly": True,
+        }
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=422, detail="Saved dashboard JSON is invalid")
+    except Exception as exc:
+        logger.error("Saved dashboard load failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not load saved dashboard")
+
+
+@app.post("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}/refresh")
+def refresh_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return refresh_dashboard(
+            u_id=u_id,
+            ws_id=ws_id,
+            dhb_id=dhb_id,
+            executor=execute_via_company_api,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard refresh failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not refresh dashboard")
+
+
+@app.get("/api/v1/dashboards/{u_id}/{ws_id}/{dhb_id}")
+def fetch_workspace_dashboard(u_id: int, ws_id: int, dhb_id: int):
+    validate_workspace_owner(u_id, ws_id)
+    try:
+        return refresh_dashboard(
+            u_id=u_id,
+            ws_id=ws_id,
+            dhb_id=dhb_id,
+            executor=execute_via_company_api,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Dashboard open failed: %s", exc)
+        raise HTTPException(status_code=500, detail="Could not open dashboard")
 
 
 @app.post("/api/v1/ask")
@@ -452,20 +952,26 @@ Examples:
 - "Here are the top 10 customers by sales for last month:"
 Do not write any preamble, working, correction or math before this opening line.
  
-1. EXCEL / REPORT EXPORTS (the user asks for Excel, sheet, export or downloadable file)
+1. EXCEL EXPORTS (the user asks for Excel, XLSX, sheet or spreadsheet)
 - Still run the SQL query first so the system can generate the file.
 - Do NOT write a long summary or a Markdown table.
 - Give the opening line, then 1 to 2 simple sentences with the record count or total (if available), and tell the user they can view and download the Excel file with the button below. Example: "Sure, here are the customer details for October 2026. Your Excel file is ready, please click the download button below to view it."
 - Never say you cannot create or export an Excel file.
+
+2. PDF REPORTS (the user asks for a PDF or portable document)
+- Return separate chat and PDF content using the PDF response formatter.
+- The chat reply is only a polite greeting and a brief, accurate summary. Do not show equations, detailed breakdowns or follow-up buttons in the chat reply.
+- The PDF is a standalone report with a clear title, relevant sections and a readable table when useful. Use only facts and values returned by the executed SQL query. Do not invent totals or percentages, show arithmetic equations, or include raw SQL.
+- Mention that the PDF is available from the download button in the chat reply.
  
-2. LOOKUPS (a specific customer, invoice, item, vendor, barcode or document)
+3. LOOKUPS (a specific customer, invoice, item, vendor, barcode or document)
 - Give the opening line, then show the details in a clean Label: Value format (or a small table), for example:
   - **Customer Name:** ...
   - **Invoice No / Date:** ...
   - **Amount:** ...
 - Keep it crisp. No long summaries, breakdown tables or "Worth a Look" for simple lookups.
  
-3. ANALYSIS, COMPARISONS AND BREAKDOWNS
+4. ANALYSIS, COMPARISONS AND BREAKDOWNS
 - Give the opening line, then state the main answer in 1 to 2 simple sentences with the exact figure and time period (for example "Total sales for October 2026 were ₹12.5 L (₹12,50,000).").
 - Never display intermediate calculations, reasoning, formulas or computational steps.
 - Table (for breakdowns with 3 or more rows): a compact Markdown table with Name, Value and % Share, calculated from the returned rows only. Maximum 10 rows, and state how many more exist (for example "Showing top 10 of 42 customers.").
@@ -476,7 +982,11 @@ Do not write any preamble, working, correction or math before this opening line.
  
 5. CLARIFICATION OR ERROR RESPONSES
 - Keep them short and polite, in business language. Ask only one focused question. Do not add follow-up buttons to a clarification question.
- 
+
+6. EMAIL REQUESTS & INCREMENTAL FOLLOW-UPS:
+- Do NOT mention email addresses, recipients, or "ready to go with the summary for..." from earlier turns unless the CURRENT QUESTION explicitly mentions email.
+- On incremental follow-up turns like "Also include X" or "Add Y too", answer ONLY the newly requested metric/details (e.g., just the invoice count). Do NOT repeat earlier turns' tables, totals, or top products unless the user explicitly asks for the full combined report.
+
 FORMATTING RULES (all answers)
 - No emojis anywhere, including the greeting, numbers, currency values and table cells.
 - Currency in ₹. Large amounts in K, L or Cr with the full Indian-grouped value in brackets (for example ₹12.5 L (₹12,50,000)).
@@ -626,12 +1136,38 @@ FORMATTING RULES (all answers)
                  messages = build_ws_context_messages(request.u_id, request.ws_id, request.chat_id, request.question)
             else: #no workspace context, use only chat_id and question
                  messages = build_context_messages(request.u_id, request.chat_id, request.question)
+            wants_pdf_request = is_pdf_followup(request.question, messages)
+
+            #is_mail_mode = bool(EMAIL_REQUEST_RE.search(request.question or "")) 
+            has_active_draft = any(
+                m.get("role") == "assistant" and "[EMAIL_DRAFT]" in str(m.get("content", ""))
+                for m in messages[-4:]
+            )
+            is_mail_mode = bool(
+                EMAIL_REQUEST_RE.search(request.question or "")
+                or (has_active_draft and EMAIL_UPDATE_RE.search(request.question or ""))
+            ) # detect if user wants to email the report
+            if is_mail_mode:
+                cached_system = cached_system + [{
+                     "type": "text",
+                     "text": (
+                         "EMAIL MODE (ACTIVE FOR THIS TURN):\n"
+                        "- The user wants a ready-to-send email, NOT a chat summary.\n"
+                        "- First run any needed SAP HANA SQL queries with execute_hana_sql.\n"
+                        "- Your very first character MUST be '[' from [EMAIL_DRAFT]. Do NOT write any sentence before it.\n"
+                        '- Reply with ONLY raw JSON in this exact format (no markdown fences, no extra text):\n'
+                        '  [EMAIL_DRAFT]{"to":"","subject":"","body":""}\n'
+                        "- Never say 'I can't send emails' or 'please send it yourself'.\n"
+                        "- Omit 'Worth a Look', follow-up [BUTTON] lines, raw SQL, and internal notes.\n"
+                        "- Keep every verified figure exact. Write plain text in body (no markdown bold or pipe tables)."
+                  ),
+                  }]
 
             # Initialize these two once so they are safe across all 3 save blocks
             insert_sql = None
             question_text = request.question.translate(str.maketrans("", "", "'’‘"))
 
-            # ADD persist_turn (inside generate_stream, right before max_loops = 6)
+            # ADD persist_turn (inside generate_stream, so it has access to request and question_text)
             def persist_turn(ans_text: str, sql_str: str | None, in_tok: int = 0, out_tok: int = 0) -> str:
                 if request.ws_id:
                     q_id = get_next_ws_ques_id(request.u_id, request.ws_id, request.chat_id)
@@ -644,11 +1180,34 @@ FORMATTING RULES (all answers)
                         question=sql_escape(question_text),
                         summary=sql_escape(clean_summary(ans_text)),
                         sql_query=sql_str,
-                        chat_title=request.chat_title, #this request have been saved in saved_title
+                        chat_title=request.chat_title,
                         input_tokens=in_tok,
                         output_tokens=out_tok,
                     )
+
                 q_id = get_next_ques_id(request.u_id, request.chat_id)
+                clean_ans = (ans_text or "").strip()
+
+                # Route [EMAIL_DRAFT] turns to the isolated email draft helper
+                if "[EMAIL_DRAFT]" in clean_ans:  # get json and summaried for the user in a proper way without adding extra content 
+                    raw_json = clean_ans.split("[EMAIL_DRAFT]", 1)[1].strip()
+                    try:
+                        parsed = json.loads(raw_json)
+                        return insert_email_draft_turn(
+                            u_id=request.u_id,
+                            chat_id=request.chat_id,
+                            ques_id=q_id,
+                            question=sql_escape(question_text),
+                            to_email=(parsed.get("to") or "").strip(),
+                            subject=(parsed.get("subject") or "SAP Business One Report").strip(),
+                            body=(parsed.get("body") or "").strip(),
+                            sql_query=sql_str,
+                            chat_title=request.chat_title,
+                        )
+                    except json.JSONDecodeError:
+                        # Fallback to saving raw text if JSON was malformed
+                        pass
+
                 return insert_conversation_turn(
                     u_id=request.u_id,
                     chat_id=request.chat_id,
@@ -762,12 +1321,39 @@ FORMATTING RULES (all answers)
                     messages.append({"role": "user", "content": tool_results_list})
                     loop_count += 1
                 else:
+                    if wants_pdf_request and not executed:
+                        messages.append({
+                            "role": "user",
+                            "content": (
+                                "The current PDF data report has not produced a successful analytical SQL result. "
+                                "Use prior user questions and verified answers to resolve follow-up references, "
+                                "preserve the report's measures and date range, and change only the requested "
+                                "entity. Call execute_hana_sql now. Do not send a progress-only response."
+                            ),
+                        })
+                        loop_count += 1
+                        continue
+
                     #if final_analytical_sql and len(executed) == 1:
                         #save_cached_sql(normalized_q, final_analytical_sql)
                         #logger.info("Saved new query to SQLite Cache.")
 
                     response_text = ""
-                    if any(b.type == "text" for b in response.content):
+                    if wants_pdf_request:
+                        (
+                            response_text,
+                            pdf_content,
+                            pdf_input_tokens,
+                            pdf_output_tokens,
+                        ) = generate_pdf_outputs(messages, cached_system)
+                        total_in_tokens += pdf_input_tokens
+                        total_out_tokens += pdf_output_tokens
+                        yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
+                        yield json.dumps({
+                            "type": "pdf_content",
+                            "content": pdf_content,
+                        }) + "\n"
+                    elif any(b.type == "text" for b in response.content):
                         response_text = "".join(b.text for b in response.content if b.type == "text")
                         response_text = strip_scratchpad(response_text)
                         yield json.dumps({"type": "chunk", "text": response_text}) + "\n"
@@ -779,7 +1365,6 @@ FORMATTING RULES (all answers)
                     print("-----------------------------------------\n")
 
                     # Save turns into conversation cache so future follow-up questions retain context
-                    current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
                     question_text = request.question
                     question_text = question_text.translate(
                     str.maketrans("", "", "'’‘"))
@@ -825,8 +1410,7 @@ FORMATTING RULES (all answers)
                     "type": "chunk",
                     "text": fallback_msg
                 }) + "\n"
-                current_ques_id = get_next_ques_id(request.u_id, request.chat_id)
-                print(f"SUMMARY: {clean_summary(full_final_resp)}")
+                print(f"SUMMARY: {clean_summary(fallback_msg)}")
                 print(f"QUERY: {insert_sql}")
                 # saved_title = insert_conversation_turn(
                 #         u_id=request.u_id,
@@ -863,16 +1447,35 @@ FORMATTING RULES (all answers)
 
             summary_start_time = time.time()
             full_final_resp = ""
-            with client.messages.stream(
-                model=CLAUDE_MODEL,
-                max_tokens=4000,
-                system=cached_system,
-                messages=messages,
-                **llm_options(EFFORT_ANSWER)
-            ) as stream:
-                for text in stream.text_stream:
-                    full_final_resp += text
-                    yield json.dumps({"type": "chunk", "text": text}) + "\n"
+            if wants_pdf_request:
+                (
+                    full_final_resp,
+                    pdf_content,
+                    pdf_input_tokens,
+                    pdf_output_tokens,
+                ) = generate_pdf_outputs(messages, cached_system)
+                total_in_tokens += pdf_input_tokens
+                total_out_tokens += pdf_output_tokens
+                yield json.dumps({"type": "chunk", "text": full_final_resp}) + "\n"
+                yield json.dumps({
+                    "type": "pdf_content",
+                    "content": pdf_content,
+                }) + "\n"
+            else:
+                with client.messages.stream(
+                    model=CLAUDE_MODEL,
+                    max_tokens=4000,
+                    system=cached_system,
+                    messages=messages,
+                    **llm_options(EFFORT_ANSWER)
+                ) as stream:
+                    for text in stream.text_stream:
+                        full_final_resp += text
+                        yield json.dumps({"type": "chunk", "text": text}) + "\n"
+
+                final_usage = stream.get_final_message().usage
+                total_in_tokens += final_usage.input_tokens
+                total_out_tokens += final_usage.output_tokens
 
             # Save completed analytical turn to conversation cache
             # summary_to_save = clean_summary(response_text)
@@ -907,9 +1510,8 @@ FORMATTING RULES (all answers)
             #     "input_tokens": total_in_tokens + stream.get_final_message().usage.input_tokens,
             #     "output_tokens": total_out_tokens + stream.get_final_message().usage.output_tokens
             # }) + "\n"
-            final_usage = stream.get_final_message().usage
-            in_tok = total_in_tokens + final_usage.input_tokens
-            out_tok = total_out_tokens + final_usage.output_tokens
+            in_tok = total_in_tokens
+            out_tok = total_out_tokens
 
             saved_title = persist_turn(
                 full_final_resp,
