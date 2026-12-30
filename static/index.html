@@ -1,89 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAP CHAT BOT • SAP Business One Intelligence</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>SAP CHAT BOT • Retail &amp; Enterprise Intelligence</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
+  <link rel="stylesheet" href="style.css?v=6.5" />
+
   <!-- Plotly JS CDN for interactive charts -->
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- Apache ECharts for workspace dashboards -->
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <!-- Marked CDN for markdown rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  
-  <link rel="stylesheet" href="style.css?v=3.1" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
 
-  <!-- ==================== 1. LOGIN SCREEN (PERMANENT SLEEK DARK) ==================== -->
+  <!-- ==================== 1. E-COMMERCE LANDING & LOGIN SCREEN ==================== -->
   <div id="login-screen" class="login-viewport">
-    
-    <!-- Top System Header Bar -->
+    <div class="bg-3d-grid" aria-hidden="true"></div>
+    <div class="bg-3d-cubes" aria-hidden="true">
+      <div class="css-cube c1"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="css-cube c2"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="css-cube c3"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="css-cube c4"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="css-cube c5"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <canvas id="login-3d-canvas" class="login-3d-canvas" aria-hidden="true"></canvas>
+    <div class="login-ambient-orbs" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
     <header class="login-topbar">
-      <div class="system-status">
-        <span class="status-dot"></span>
-        <span>SAP HANA Gateway • Online</span>
+      <div class="login-brand-lockup">
+        <div class="login-brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="login-brand-name">SAP CHAT BOT</span>
       </div>
-      <div class="system-badge">
-        <span>ENTERPRISE AI</span>
+      <div class="topbar-meta-group">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>SAP HANA Gateway • Live</span>
+        </div>
+        <div class="system-badge">
+          <span class="badge-pulse"></span>
+          <span>RETAIL AI SUITE</span>
+        </div>
       </div>
     </header>
 
-    <!-- Centered Glassmorphic Card (Zero Vertical Scroll) -->
-    <main class="login-card-wrapper">
-      <div class="login-card">
-        
-        <div class="card-brand-header">
-          <div class="brand-halo">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 17L12 22L22 17" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+    <!-- Split E-Commerce Landing Hero + Compact 3D Sign-In Card -->
+    <main class="login-landing-grid">
+      <!-- Left Showcase Column -->
+      <section class="landing-showcase" aria-label="Platform highlights">
+        <span class="landing-eyebrow">
+          <span class="eyebrow-dot"></span>
+          Live SAP Business One Copilot
+        </span>
+        <h1 class="landing-headline">
+          Turn store &amp; warehouse data into
+          <span class="headline-highlight">instant decisions.</span>
+        </h1>
+        <p class="landing-subcopy">
+          Query live sales, brand margins, stock across branches, and vendor ledgers in plain English — with automated charts, Excel &amp; PDF exports, and category-wise dashboards.
+        </p>
+
+        <!-- Floating Animated E-Commerce / ERP Motion Cards -->
+        <div class="landing-motion-deck" aria-hidden="true">
+          <div class="motion-metric-card card-sales">
+            <div class="mmc-top">
+              <span class="mmc-badge emerald">Live Revenue</span>
+              <span class="mmc-trend">▲ +18.4%</span>
+            </div>
+            <div class="mmc-value">₹42.8 L</div>
+            <div class="mmc-spark">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
           </div>
-          <span class="brand-pill">SAP CHAT BOT • SAP BUSINESS ONE</span>
-          <h1 class="card-title">Welcome to SAP CHAT BOT</h1>
-          <p class="card-subtitle">Real-time enterprise intelligence, inventory audit, and revenue analytics</p>
+
+          <div class="motion-metric-card card-stock">
+            <div class="mmc-top">
+              <span class="mmc-badge amber">Inventory Sync</span>
+              <span class="mmc-live-tag">● Real-time</span>
+            </div>
+            <div class="mmc-value">14 Branches</div>
+            <div class="mmc-sub">Zero stockout alerts active</div>
+          </div>
+
+          <div class="motion-metric-card card-ai">
+            <div class="mmc-ai-dot">✦</div>
+            <div>
+              <div class="mmc-ai-title">AI Insight Ready</div>
+              <div class="mmc-sub">Excel &amp; PDF reports in seconds</div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <form id="login-form">
-          <div id="login-error" class="login-error-alert hidden"></div>
+      <!-- Right Compact 3D Sign-In Card -->
+      <div class="login-card-wrapper">
+        <div class="login-card-3d-stage" id="login-3d-stage">
+          <div class="login-card" id="login-card">
+            <div class="card-hologram-border" aria-hidden="true"></div>
+            <div class="card-spotlight" aria-hidden="true"></div>
 
-          <div class="form-group">
-            <label for="username">Username</label>
-            <div class="input-container">
-              <span class="input-icon">👤</span>
-              <input type="text" id="username" placeholder="e.g. manager" required autocomplete="username" />
+            <div class="card-brand-header">
+              <div class="brand-halo ai-core-3d">
+                <div class="ai-core-ring ring-1"></div>
+                <div class="ai-core-ring ring-2"></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="brand-pill">WORKSPACE SIGN IN</span>
+              <h2 class="card-title">Welcome back</h2>
+              <p class="card-subtitle">Sign in to access your SAP B1 chats &amp; dashboards</p>
             </div>
+
+            <form id="login-form">
+              <div id="login-error" class="login-error-alert hidden"></div>
+
+              <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-container">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="username" placeholder="e.g. manager" required autocomplete="username" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                  <span class="input-icon">🔒</span>
+                  <input type="password" id="password" placeholder="••••••••••••" required autocomplete="current-password" />
+                  <button type="button" id="toggle-password" class="eye-toggle-btn" title="Show/Hide password">👁️</button>
+                </div>
+              </div>
+
+              <button type="submit" id="login-btn" class="primary-btn">
+                <span>Sign In to Workspace</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </form>
+
+            <footer class="card-security-footer">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Secured by SAP HANA Enterprise Gateway</span>
+            </footer>
+
           </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <div class="input-container">
-              <span class="input-icon">🔒</span>
-              <input type="password" id="password" placeholder="••••••••••••" required autocomplete="current-password" />
-              <button type="button" id="toggle-password" class="eye-toggle-btn" title="Show/Hide password">👁️</button>
-            </div>
-          </div>
-
-          <button type="submit" id="login-btn" class="primary-btn">
-            <span>Sign In to Workspace</span>
-            <span class="btn-arrow">→</span>
-          </button>
-        </form>
-
-        <footer class="card-security-footer">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Secured by SAP HANA Enterprise Gateway</span>
-        </footer>
-
+        </div>
       </div>
     </main>
 
@@ -91,68 +178,82 @@
 
   <!-- ==================== 2. CHAT APP SCREEN ==================== -->
   <div id="app-screen" class="app-layout hidden">
-    
+    <div class="bg-3d-grid app-bg-grid" aria-hidden="true"></div>
+    <canvas id="app-ambient-canvas" class="app-ambient-canvas" aria-hidden="true"></canvas>
+
     <!-- Left Sidebar -->
     <aside class="sidebar">
-      
       <div class="sidebar-header">
         <div class="sidebar-brand">
           <div class="sidebar-brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 17L12 22L22 17" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="#3EA1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <div>
+          <div class="sidebar-brand-copy">
             <div class="sidebar-title">SAP CHAT BOT</div>
-            <div class="sidebar-caption">SAP B1 Intelligence</div>
+            <div class="sidebar-caption">Retail AI Copilot</div>
           </div>
         </div>
+        <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Minimize sidebar" aria-expanded="true" title="Minimize sidebar (Ctrl+B)">‹</button>
       </div>
 
-      <button id="new-chat-btn" class="new-chat-btn">
-        <span style="font-size: 16px;">＋</span>
-        <span>New Conversation</span>
-      </button>
-<!-- Divider separating normal New Conversation from Workspace -->
-      <div class="sidebar-divider"></div>
-      <!-- Workspace section: collapsible panel holding Projects and nested Chats -->
-<div class="sidebar-workspace-wrapper" style="padding: 2px 12px;">
-        <button type="button" id="workspace-toggle-btn" class="new-chat-btn"
-          style="display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 8px 12px; background: rgba(62, 161, 218, 0.14); border: 1px solid rgba(62, 161, 218, 0.35);">
-          <span>🏢 Workspace</span>
-          <span id="workspace-chevron" style="font-size: 12px;">▾</span>
+      <div class="sidebar-primary-nav">
+        <button id="new-chat-btn" class="new-chat-btn" aria-label="New Conversation" title="New Conversation">
+          <span class="sidebar-action-icon" aria-hidden="true">＋</span>
+          <span class="sidebar-action-label">New Chat</span>
         </button>
+        <button id="workspaces-btn" class="new-chat-btn workspaces-btn" aria-label="Workspaces" title="Workspaces">
+          <span class="sidebar-action-icon" aria-hidden="true">▦</span>
+          <span class="sidebar-action-label">Workspaces</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
 
-        <div id="workspace-panel" style="margin-top: 6px; padding-left: 4px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 11px; font-weight: 600; color: #94A3B8; text-transform: uppercase;">Projects</span>
-            <button type="button" id="create-ws-project-btn"
-              style="background: rgba(62, 161, 218, 0.18); color: #3EA1DA; border: 1px solid rgba(62, 161, 218, 0.35); border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">
-              ＋ Create Project
-            </button>
-          </div>
-          <div id="workspace-projects-tree" class="conversations-list" style="max-height: 120px; overflow-y: auto;"></div>
+      <!-- Workspace Sidebar Navigation with Visible Create & Category Scoped Search -->
+      <div id="workspace-navigation" class="sidebar-workspace-wrapper hidden">
+        <div class="workspace-nav-actions">
+          <button type="button" id="sidebar-create-ws-btn" class="ws-action-pill primary" title="Create Workspace">
+            <span>＋</span>
+            <span>New Workspace</span>
+          </button>
+          <button type="button" id="open-ws-hub-btn" class="ws-action-pill" title="Open Category Workspace Hub">
+            <span>⊞</span>
+            <span>Hub</span>
+          </button>
+        </div>
+
+        <div id="sidebar-ws-categories" class="sidebar-ws-categories" aria-label="Workspace categories"></div>
+
+        <div class="sidebar-ws-search-box">
+          <span class="sidebar-ws-search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="sidebar-ws-search"
+            class="sidebar-ws-search"
+            placeholder="Search in category..."
+            autocomplete="off"
+          />
+          <span id="sidebar-ws-scope-hint" class="sidebar-ws-scope-hint">All</span>
+        </div>
+
+        <div id="workspace-panel" class="workspace-panel">
+          <div id="workspace-projects-tree" class="conversations-list workspace-projects-tree"></div>
         </div>
       </div>
 
-      <!-- Divider separating Workspace from normal Recent Chats -->
-      <div class="sidebar-divider"></div>
-
-    
-      <!-- Scrollable Recent Conversations (Dynamic Per User) -->
+      <!-- Scrollable Recent Conversations -->
       <div class="sidebar-conversations-section" style="min-height: 0; overflow-y: auto;">
         <div class="conversations-header">
           <span class="conversations-title">Recent Chats</span>
           <span class="conv-count-badge" id="conv-count-badge">0</span>
         </div>
-        <div id="conversations-list" class="conversations-list">
-          <!-- Dynamically populated per user -->
-        </div>
+        <div id="conversations-list" class="conversations-list"></div>
       </div>
 
-      <!-- Compact Active User Profile Card (Emerald Avatar + Online Pulse) -->
+      <!-- Compact Active User Profile Card -->
       <div class="sidebar-user-section">
         <div class="user-profile-card">
           <div class="user-avatar-circle" id="user-avatar-initial">A</div>
@@ -160,12 +261,11 @@
             <div class="user-profile-name" id="sidebar-user-name">Admin</div>
             <div class="user-profile-status">
               <span class="status-pulse-dot"></span>
-              <span>Online</span>
+              <span>AI Engine Online</span>
             </div>
           </div>
         </div>
 
-        <!-- Split Action Pill Row (50% / 50% Clear Cache & Logout) -->
         <div class="sidebar-split-actions">
           <button id="clear-session-btn" class="sidebar-split-btn" title="Clear Chat Cache">
             <span>🗑️</span>
@@ -183,23 +283,32 @@
     <!-- Main Content Area -->
     <main class="main-content">
       
-      <!-- Top Bar -->
       <header class="app-topbar">
-        <div class="topbar-left">
-          <span class="status-dot"></span>
-          <span class="topbar-status-text">SAP HANA Live Gateway</span>
-        </div>
+        <nav id="app-breadcrumb" class="app-breadcrumb" aria-label="Breadcrumb">
+          <span>New Conversation</span>
+        </nav>
         <div class="topbar-right">
-          <span class="status-pill">Enterprise Connected</span>
+          <button type="button" id="workspace-hub-btn" class="topbar-hub-btn" title="Browse & Manage Workspaces by Category">
+            <span>⊞</span>
+            <span>Workspace Hub</span>
+          </button>
+          <div class="gateway-status" role="status" aria-label="SAP HANA Live gateway status">
+            <span class="status-dot"></span>
+            <span class="gateway-status-text">SAP HANA Live</span>
+          </div>
         </div>
       </header>
 
       <!-- Chat Messages Container -->
       <div id="chat-messages-container" class="chat-messages-container">
         
-        <!-- Empty State Hero & Starter Cards -->
         <div id="empty-state" class="empty-state">
           <div class="empty-hero">
+            <div class="hero-ai-orb" aria-hidden="true">
+              <div class="hero-orb-ring r1"></div>
+              <div class="hero-orb-ring r2"></div>
+              <div class="hero-orb-core">✦</div>
+            </div>
             <h2 class="empty-title">What business insight are you looking for today?</h2>
             <p class="empty-subtitle">Ask any question about sales, inventory, gross profit, customers, or branches.</p>
           </div>
@@ -231,14 +340,111 @@
           </div>
         </div>
 
-        <!-- Chat history items will be dynamically appended here -->
         <div id="messages-list" class="messages-list"></div>
 
+      </div>
+
+      <!-- Category-Wise Workspaces Hub Screen -->
+      <section id="workspaces-screen" class="workspaces-screen hidden" aria-label="Category-wise Workspaces">
+        <div class="workspaces-toolbar">
+          <div>
+            <div class="workspaces-eyebrow">Category-Wise Enterprise Workspaces</div>
+            <h1>Workspaces Hub</h1>
+          </div>
+          <div class="workspaces-toolbar-actions">
+            <button type="button" id="hub-back-chat-btn" class="dashboard-secondary-btn">← Back to Chat</button>
+            <button type="button" id="hub-create-ws-btn" class="dashboard-primary-btn">＋ Create Workspace</button>
+          </div>
+        </div>
+
+        <div id="ws-category-tabs" class="ws-category-tabs" role="tablist" aria-label="Workspace Categories"></div>
+
+        <div class="workspaces-search-row">
+          <div class="workspaces-search-wrap">
+            <span class="workspaces-search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="workspaces-search"
+              class="workspaces-search"
+              placeholder="Search workspaces, chats, or dashboards in this category..."
+              autocomplete="off"
+            />
+            <span id="ws-search-scope-badge" class="ws-search-scope-badge">Searching in: All</span>
+          </div>
+          <button type="button" id="ws-clear-active-scope-btn" class="dashboard-secondary-btn hidden">All Workspaces in Category</button>
+        </div>
+
+        <div id="workspaces-grid" class="workspaces-grid"></div>
+      </section>
+
+      <!-- Separate Workspace Dashboard Screen -->
+      <div id="dashboard-screen" class="dashboard-screen hidden">
+        <div class="dashboard-toolbar">
+          <div>
+            <h2 id="dashboard-title" class="dashboard-title">Dashboards</h2>
+            <p id="dashboard-description" class="dashboard-description"></p>
+          </div>
+          <div class="dashboard-toolbar-actions">
+            <button id="dashboard-back-btn" type="button" class="dashboard-secondary-btn hidden">Back to Dashboards</button>
+            <button id="dashboard-refresh-btn" type="button" class="dashboard-secondary-btn hidden">↻ Refresh Live Data</button>
+            <button id="dashboard-create-btn" type="button" class="dashboard-primary-btn">＋ Create Dashboard</button>
+          </div>
+        </div>
+        <div id="dashboard-progress" class="dashboard-progress hidden" aria-live="polite">
+          <div class="dashboard-progress-track"><span id="dashboard-progress-bar"></span></div>
+          <span id="dashboard-refresh-status" class="dashboard-refresh-status">Refreshing queries</span>
+        </div>
+
+        <!-- Inline Dashboard Creation Panel (No Popup / No Alert Box) -->
+        <section id="dashboard-create-panel" class="dashboard-create-panel hidden" aria-label="Create AI Dashboard">
+          <div class="dashboard-create-panel-head">
+            <div>
+              <h3>Create AI Dashboard</h3>
+              <p>Pick a quick preset or describe what you want to analyze — dashboard title auto-generates if left blank.</p>
+            </div>
+            <button type="button" id="dhb-panel-close" class="ai-modal-close" aria-label="Close">✕</button>
+          </div>
+          <form id="dashboard-modal-form">
+            <div class="modal-preset-chips" id="dhb-preset-chips">
+              <button type="button" class="modal-preset-chip" data-name="Sales Executive Pulse" data-prompt="Analyze YTD sales, gross profit, top 5 brands, and monthly sales trend">⚡ Sales Pulse</button>
+              <button type="button" class="modal-preset-chip" data-name="Inventory &amp; Stock Audit" data-prompt="Show current stock quantity, stock value by warehouse, and top 10 stocked items">📦 Stock Audit</button>
+              <button type="button" class="modal-preset-chip" data-name="Customer Revenue Mix" data-prompt="Analyze top 10 customers by net sales, category split, and monthly revenue trend">👥 Customer Mix</button>
+            </div>
+            <div class="dashboard-create-grid">
+              <div class="form-group">
+                <label for="dhb-modal-name">Dashboard Name <span style="font-weight:500;color:var(--text-muted);">(optional)</span></label>
+                <div class="input-container">
+                  <input type="text" id="dhb-modal-name" placeholder="Auto-generated if blank" maxlength="80" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dhb-modal-prompt">Analytical Requirement</label>
+                <div class="input-container">
+                  <input type="text" id="dhb-modal-prompt" placeholder="e.g. Analyze YTD revenue, gross profit, top 5 brands, and monthly trend" required />
+                </div>
+              </div>
+            </div>
+            <div id="dhb-modal-error" class="login-error-alert hidden"></div>
+            <div class="ai-modal-actions">
+              <button type="button" id="dhb-modal-cancel" class="dashboard-secondary-btn">Cancel</button>
+              <button type="submit" id="dhb-modal-submit" class="dashboard-primary-btn">✦ Generate Dashboard</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="dashboard-loading" class="dashboard-loading hidden">Loading dashboards...</div>
+        <div id="dashboard-error" class="dashboard-error hidden"></div>
+
+        <div id="dashboard-list" class="dashboard-list"></div>
+        <div id="dashboard-detail" class="dashboard-detail hidden"></div>
       </div>
 
       <!-- Bottom Floating Chat Input Area -->
       <div class="chat-input-wrapper">
         <form id="chat-form" class="chat-form">
+          <div class="voice-wave hidden" id="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
           <textarea
             id="prompt-input"
             class="chat-input"
@@ -246,14 +452,12 @@
             rows="1"
           ></textarea>
           
-          <!-- Voice-to-Text Microphone Button -->
           <button type="button" id="mic-btn" class="mic-btn" title="Voice to Text (Click to speak)">
             🎤
           </button>
 
-          <!-- Send Button -->
           <button type="submit" id="send-btn" class="send-btn" title="Send message">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </svg>
@@ -268,7 +472,60 @@
 
   </div>
 
- <!---- <script src="app.js?v=3.0"></script> -->
-  <script src="app.js?v=3.2"></script> 
+  <!-- ==================== 3. CREATE / EDIT WORKSPACE MODAL ==================== -->
+  <div id="workspace-modal" class="ai-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title">
+    <div class="ai-modal-card">
+      <div class="ai-modal-header">
+        <h3 id="ws-modal-title">Create Workspace</h3>
+        <button type="button" id="ws-modal-close" class="ai-modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="workspace-modal-form">
+        <div class="form-group">
+          <label for="ws-modal-name">Workspace Name</label>
+          <div class="input-container">
+            <input type="text" id="ws-modal-name" placeholder="e.g. Q4 Retail Sales Analysis" required maxlength="80" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ws-modal-category">Category</label>
+          <div class="input-container">
+            <select id="ws-modal-category" class="modal-select">
+              <option value="General">General</option>
+              <option value="Sales">Sales</option>
+              <option value="Inventory">Inventory</option>
+              <option value="Finance">Finance</option>
+              <option value="Purchasing">Purchasing</option>
+              <option value="Customers">Customers</option>
+              <option value="__custom__">+ Custom Category...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group hidden" id="ws-modal-custom-cat-group">
+          <label for="ws-modal-custom-category">Custom Category Name</label>
+          <div class="input-container">
+            <input type="text" id="ws-modal-custom-category" placeholder="e.g. Logistics, HR, Audit" maxlength="48" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ws-modal-desc">Description (Optional)</label>
+          <div class="input-container">
+            <textarea id="ws-modal-desc" rows="2" class="modal-textarea" placeholder="What reports or insights belong in this workspace?" maxlength="240"></textarea>
+          </div>
+        </div>
+        <div id="ws-modal-error" class="login-error-alert hidden"></div>
+        <div class="ai-modal-actions">
+          <button type="button" id="ws-modal-cancel" class="dashboard-secondary-btn">Cancel</button>
+          <button type="submit" id="ws-modal-submit" class="dashboard-primary-btn">Save Workspace</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="dashboard_api.js?v=6.5"></script>
+  <script defer src="dashboard_charts.js?v=6.5"></script>
+  <script defer src="dashboard.js?v=6.5"></script>
+  <script defer src="dashboard_manager.js?v=6.5"></script>
+  <script defer src="mail_compose.js?v=6.5"></script> <!--- Mail Compose Functionality -->
+  <script defer src="app.js?v=6.5"></script>
 </body>
 </html>

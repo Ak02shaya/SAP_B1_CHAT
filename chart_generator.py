@@ -4,6 +4,7 @@ Public functions and payload keys are kept compatible with previous versions.
 """
 
 import json
+import math
 import re
 
 import pandas as pd
@@ -405,7 +406,31 @@ def build_plotly_figure(
         },
         margin={"l": 25, "r": 25, "t": 70, "b": 45},
     )
-    return json.loads(fig.to_json())
+    return _to_plain_plotly(fig.to_plotly_json())
+
+
+def _to_plain_plotly(obj):
+    """Recursively converts Plotly/NumPy/Pandas objects to plain JSON lists without bdata."""
+    if obj is None or isinstance(obj, (bool, str, int)):
+        return obj
+    if isinstance(obj, float):
+        return None if (math.isnan(obj) or math.isinf(obj)) else obj
+    if isinstance(obj, dict):
+        return {str(k): _to_plain_plotly(v) for k, v in obj.items() if k != "template"}
+    if isinstance(obj, (list, tuple)):
+        return [_to_plain_plotly(item) for item in obj]
+    if hasattr(obj, "tolist"):
+        return _to_plain_plotly(obj.tolist())
+    if hasattr(obj, "item"):
+        try:
+            return _to_plain_plotly(obj.item())
+        except Exception:
+            return str(obj)
+
+
+# ---------------------------------------------------------------------------
+# 5. Markdown table extraction and public entry points
+    return str(obj)
 
 
 # ---------------------------------------------------------------------------

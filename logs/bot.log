@@ -208,3 +208,1046 @@
 2026-12-11 20:15:21,630 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
 2026-12-11 20:15:29,262 - INFO - Session ended cleanly: default
 2026-12-11 20:19:13,861 - INFO - Session ended cleanly: default
+2026-12-12 18:15:43,867 - INFO - Starting background RAM dictionary fetch...
+2026-12-12 18:15:43,868 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-12 18:15:51,348 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-12 18:18:44,969 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:18:50,765 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:19:40,581 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:19:40,820 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-12 18:19:47,067 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:21:15,453 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:21:20,747 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:21:21,068 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-12 18:21:27,786 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:24:50,763 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:24:51,169 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-12 18:24:56,147 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:25:44,574 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:25:48,979 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:25:49,269 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-12 18:25:51,505 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-12 18:26:21,302 - INFO - Session ended cleanly: default
+2026-12-12 18:27:05,359 - INFO - Session ended cleanly: default
+2026-12-16 09:19:01,415 - INFO - Starting background RAM dictionary fetch...
+2026-12-16 09:19:01,416 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-16 09:19:06,273 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-16 09:26:08,873 - INFO - Session ended cleanly: default
+2026-12-16 20:21:02,430 - INFO - Starting background RAM dictionary fetch...
+2026-12-16 20:21:02,435 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-16 20:21:13,760 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-16 20:22:27,953 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:22:30,835 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:24:09,053 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:24:14,130 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:25:46,838 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:25:50,212 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:26:04,747 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:26:11,505 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:27:23,492 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:27:23,811 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-16 20:27:29,128 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-16 20:31:36,546 - INFO - Session ended cleanly: default
+2026-12-18 12:16:07,142 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 12:16:07,144 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 12:16:12,206 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 12:16:14,559 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 12:16:14,942 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 12:16:15,318 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 12:16:15,710 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 12:16:15,940 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 12:48:39,397 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 12:48:39,400 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 12:48:39,545 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:39,700 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:39,871 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,032 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,158 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,331 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,475 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,630 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,752 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,888 - ERROR - Cache Fetch Error: 500 Server Error: Internal Server Error for url: http://40.80.94.144:7077/api/GetMethod/GetDatas
+2026-12-18 12:48:40,889 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 15:41:10,404 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 15:41:10,407 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 15:41:14,620 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 15:41:20,154 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 15:41:20,441 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 15:41:20,745 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 15:41:21,277 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 15:41:21,532 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 15:41:47,525 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 15:41:47,763 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 15:41:48,037 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 15:41:48,485 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 15:41:48,719 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 15:51:20,567 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 15:51:20,569 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 15:51:25,322 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 15:51:50,729 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 15:51:50,963 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 15:51:51,209 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 15:51:51,677 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 15:51:52,013 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 15:57:11,542 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 15:57:11,543 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 15:57:17,673 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 15:58:14,728 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 15:58:14,942 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 15:58:15,147 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 15:58:15,608 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 15:58:15,979 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 15:58:25,464 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 15:58:25,669 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 15:58:25,903 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 15:58:26,293 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 15:58:26,836 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 15:58:49,813 - INFO - Session ended cleanly: default
+2026-12-18 16:05:36,757 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 16:05:36,758 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 16:05:41,677 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 16:05:49,256 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:05:49,513 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:05:49,743 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:05:50,184 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:05:50,574 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 16:05:54,017 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:05:54,226 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:05:54,448 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:05:54,897 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:05:55,247 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 16:05:55,914 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:06:14,987 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-18 16:06:15,980 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:16,245 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:16,476 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:16,692 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:16,894 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:17,124 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-18 16:06:49,003 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:07:18,318 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:07:18,600 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:07:18,859 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:07:19,316 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:07:19,747 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 16:07:33,609 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:07:33,813 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:07:34,068 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:07:34,495 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:07:34,814 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 16:09:26,137 - INFO - Session ended cleanly: default
+2026-12-18 16:20:55,769 - INFO - Starting background RAM dictionary fetch...
+2026-12-18 16:20:55,771 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-18 16:21:00,381 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-18 16:21:03,157 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:21:03,405 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:21:03,631 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:21:04,150 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:21:04,684 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-18 16:21:21,770 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-18 16:21:21,996 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-18 16:21:22,250 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-18 16:21:22,699 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-18 16:21:23,117 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-20 19:24:48,295 - INFO - Starting background RAM dictionary fetch...
+2026-12-20 19:24:48,297 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-20 19:24:59,407 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-20 19:25:07,795 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:25:08,288 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-20 19:25:08,706 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-20 19:25:09,332 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-20 19:25:09,806 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-20 19:25:10,082 - INFO - list_dashboards(u_id=1, ws_id=6) -> 2 dashboard(s)
+2026-12-20 19:25:10,848 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:25:11,257 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-20 19:25:11,482 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-20 19:25:12,086 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-20 19:25:12,593 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-20 19:25:12,902 - INFO - list_dashboards(u_id=1, ws_id=6) -> 2 dashboard(s)
+2026-12-20 19:25:14,640 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:25:15,003 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-20 19:25:15,286 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-20 19:25:15,873 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-20 19:25:16,381 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-20 19:25:16,690 - INFO - list_dashboards(u_id=1, ws_id=6) -> 2 dashboard(s)
+2026-12-20 19:25:18,034 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:25:43,303 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-20 19:25:44,021 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:44,435 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:44,739 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:45,047 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:45,351 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:45,600 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:45,804 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:46,019 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:46,271 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:46,504 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:46,786 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:25:47,066 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-20 19:27:57,534 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:28:06,785 - INFO - list_dashboards(u_id=1, ws_id=1) -> 5 dashboard(s)
+2026-12-20 19:28:07,186 - INFO - list_dashboards(u_id=1, ws_id=2) -> 5 dashboard(s)
+2026-12-20 19:28:07,435 - INFO - list_dashboards(u_id=1, ws_id=3) -> 5 dashboard(s)
+2026-12-20 19:28:08,109 - INFO - list_dashboards(u_id=1, ws_id=5) -> 0 dashboard(s)
+2026-12-20 19:28:08,620 - INFO - list_dashboards(u_id=1, ws_id=4) -> 1 dashboard(s)
+2026-12-20 19:28:09,126 - INFO - list_dashboards(u_id=1, ws_id=6) -> 2 dashboard(s)
+2026-12-20 19:28:15,510 - INFO - Session ended cleanly: default
+2026-12-21 11:56:40,635 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 11:56:40,636 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 11:56:48,566 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 19:58:32,525 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 19:58:32,529 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 19:58:38,685 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 20:01:06,359 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-21 20:01:07,013 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-21 20:01:07,564 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-21 20:01:12,555 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-21 20:02:51,699 - INFO - Session ended cleanly: default
+2026-12-21 20:07:56,434 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 20:07:56,435 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 20:08:00,691 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 20:10:13,534 - INFO - Session ended cleanly: default
+2026-12-21 20:16:25,251 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 20:16:25,252 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 20:16:28,466 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 20:18:43,700 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 20:18:43,701 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 20:18:46,991 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 20:19:22,485 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 404 Not Found"
+2026-12-21 20:19:51,285 - INFO - Session ended cleanly: default
+2026-12-21 20:24:07,185 - INFO - Starting background RAM dictionary fetch...
+2026-12-21 20:24:07,186 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-21 20:24:11,752 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-21 20:24:44,919 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-21 20:26:06,533 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-21 20:29:04,990 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-21 20:31:49,844 - INFO - Session ended cleanly: default
+2026-12-22 11:37:36,002 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 11:37:36,003 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 11:37:43,135 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 11:38:14,766 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:39:15,297 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:39:16,672 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-22 11:39:25,146 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:40:09,920 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:40:11,099 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-22 11:40:15,591 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:41:52,866 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:44:43,070 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:45:13,610 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 11:45:26,977 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:45:27,696 - INFO - UDFs Detected in SQL: U_Brand, U_DelWC
+2026-12-22 11:45:32,632 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:45:34,824 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 11:45:46,573 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:52:20,591 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 11:52:20,593 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 11:52:40,673 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 11:52:40,673 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 11:52:45,138 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 11:53:01,263 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 11:53:26,988 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 11:57:25,607 - INFO - Session ended cleanly: default
+2026-12-22 11:59:37,004 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 11:59:37,006 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 11:59:41,111 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 12:00:01,188 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 12:00:14,672 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 12:05:29,988 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 12:32:30,832 - INFO - Session ended cleanly: default
+2026-12-22 18:24:01,054 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 18:24:01,056 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 18:24:07,348 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 18:27:11,208 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 18:27:11,209 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 18:27:15,390 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 18:27:30,711 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 18:27:40,990 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:29:12,797 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:30:26,295 - INFO - Session ended cleanly: default
+2026-12-22 18:33:53,543 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 18:33:53,544 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 18:33:56,993 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 18:34:25,447 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 18:34:42,687 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:35:31,032 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:35:31,494 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-22 18:35:35,726 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:35:57,524 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:35:57,885 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-22 18:36:00,546 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 18:36:23,802 - INFO - Session ended cleanly: default
+2026-12-22 19:03:09,015 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 19:03:09,018 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 19:03:13,893 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 19:03:28,876 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 19:04:55,469 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:04:56,676 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-22 19:05:00,953 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:05:23,089 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:05:23,419 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-22 19:05:26,681 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:06:09,756 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:08:06,726 - INFO - Session ended cleanly: default
+2026-12-22 19:27:16,550 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 19:27:16,561 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 19:27:20,039 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-22 19:27:32,748 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-22 19:28:02,646 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:28:07,373 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:28:28,443 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-22 19:29:39,242 - INFO - Session ended cleanly: default
+2026-12-22 20:45:10,473 - INFO - Starting background RAM dictionary fetch...
+2026-12-22 20:45:10,478 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-22 20:45:20,134 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 10:34:24,387 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 10:34:24,389 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 10:34:59,920 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 10:34:59,921 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 10:35:04,363 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 10:35:28,053 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 10:35:41,165 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 10:35:58,936 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 10:35:59,353 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-23 10:36:04,849 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 10:36:30,645 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 10:48:02,919 - INFO - Session ended cleanly: default
+2026-12-23 10:57:46,806 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 10:57:46,809 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 10:57:50,666 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:00:58,093 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 11:01:22,805 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:02:40,159 - INFO - Session ended cleanly: default
+2026-12-23 11:04:20,637 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:04:20,642 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:04:24,487 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:05:11,175 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:05:11,176 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:05:25,409 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:05:25,410 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:05:29,484 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:05:49,675 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:05:49,677 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:06:10,318 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:06:10,318 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:06:23,031 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:06:23,032 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:06:26,550 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:07:42,986 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:07:42,987 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:07:46,698 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:08:03,173 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 11:08:13,356 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:08:20,304 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:08:44,909 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:09:49,259 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:10:31,595 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:20:55,252 - INFO - Session ended cleanly: default
+2026-12-23 11:34:05,915 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:34:05,916 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:34:12,204 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:34:28,267 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 11:34:48,442 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:35:55,339 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 11:35:55,340 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 11:36:06,445 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 11:36:14,569 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 11:36:35,451 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 11:37:50,097 - INFO - Session ended cleanly: default
+2026-12-23 12:08:28,614 - INFO - Starting background RAM dictionary fetch...
+2026-12-23 12:08:28,616 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-23 12:08:35,200 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-23 12:08:48,493 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-23 12:09:04,273 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 12:11:24,625 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 12:11:28,431 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 12:11:40,705 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-23 12:41:19,901 - INFO - Session ended cleanly: default
+2026-12-24 11:20:25,319 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 11:20:25,321 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 11:20:29,932 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 11:20:47,961 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 11:21:23,924 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:24:09,529 - INFO - Session ended cleanly: default
+2026-12-24 11:26:07,934 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 11:26:07,934 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 11:26:12,041 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 11:26:28,260 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 11:26:47,583 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:24,822 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:27,072 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:32,212 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:39,670 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:44,323 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:27:45,173 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-24 11:27:49,974 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:28:06,339 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:41:40,793 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 11:41:40,794 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 11:41:47,592 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 11:41:59,907 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 11:42:21,133 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:42:21,911 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-24 11:42:26,162 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:42:42,082 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 11:46:01,129 - INFO - Session ended cleanly: default
+2026-12-24 11:59:02,228 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 11:59:02,229 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 11:59:06,205 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 11:59:24,640 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 11:59:44,447 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:00:25,563 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:00:25,918 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-24 12:00:30,334 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:00:54,181 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:02:11,397 - INFO - Session ended cleanly: default
+2026-12-24 12:05:04,929 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 12:05:04,930 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 12:05:08,905 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 12:05:28,521 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 12:06:23,831 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:06:24,670 - INFO - UDFs Detected in SQL: U_DelWC, U_GProp
+2026-12-24 12:06:28,066 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:06:42,065 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:06:46,762 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:06:47,006 - INFO - UDFs Detected in SQL: U_DelWC, U_GProp
+2026-12-24 12:06:49,022 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:07:24,532 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:07:45,370 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 12:21:46,353 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:22:37,399 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:22:54,561 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:23:00,353 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:23:00,631 - INFO - UDFs Detected in SQL: U_DelWC, U_GProp
+2026-12-24 12:23:02,752 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:23:12,740 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:23:12,860 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 12:39:58,979 - INFO - Session ended cleanly: default
+2026-12-24 12:40:46,854 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 12:40:46,857 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 12:40:54,581 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 12:41:09,349 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 12:42:11,230 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:42:13,965 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:43:44,513 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:44:08,709 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 12:51:12,275 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:51:13,282 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-24 12:51:15,534 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:51:58,589 - INFO - Session ended cleanly: default
+2026-12-24 12:52:18,754 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 12:53:19,533 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:53:20,078 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-24 12:53:21,989 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:53:42,090 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:53:42,411 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 12:59:46,109 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 12:59:46,558 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-24 12:59:48,495 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:01:59,172 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:01:59,341 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 13:22:03,957 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 13:22:03,958 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 13:22:09,002 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 13:22:38,827 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 13:23:10,131 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:23:10,941 - INFO - UDFs Detected in SQL: U_Brand, U_GProp
+2026-12-24 13:23:12,900 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:23:40,450 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:24:51,025 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:25:37,062 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 13:26:45,066 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:26:45,495 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-24 13:26:47,972 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:27:05,742 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:27:05,780 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 13:30:53,101 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 13:31:25,773 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:31:26,182 - INFO - UDFs Detected in SQL: U_Brand, U_GProp
+2026-12-24 13:31:28,425 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:31:39,172 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 13:31:39,223 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-24 19:00:27,324 - INFO - Starting background RAM dictionary fetch...
+2026-12-24 19:00:27,326 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-24 19:00:34,096 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-24 19:03:45,232 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-24 19:04:19,601 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:04:20,335 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-24 19:04:23,489 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:04:40,742 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:06:51,692 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:06:54,496 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:07:25,171 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:07:27,378 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-24 19:07:48,478 - INFO - Session ended cleanly: default
+2026-12-25 10:32:37,460 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 10:32:37,461 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 10:32:44,729 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-25 10:33:08,554 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-25 10:33:46,354 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:33:47,387 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-25 10:33:51,856 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:34:14,839 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:34:15,210 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-25 10:34:17,494 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:35:04,065 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:35:04,390 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-25 10:35:08,753 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:35:47,775 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:35:48,239 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-25 10:35:50,177 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:36:09,890 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 10:44:38,015 - INFO - Session ended cleanly: default
+2026-12-25 11:07:32,623 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 11:07:32,635 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 11:07:36,812 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-25 11:08:14,995 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-25 11:08:33,218 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 12:19:47,577 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 12:19:47,578 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 12:23:17,681 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 12:23:17,684 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 13:24:53,538 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 13:24:53,539 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 13:24:58,890 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-25 13:26:47,425 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 13:26:47,467 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 13:26:51,198 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-25 13:27:17,342 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-25 13:27:30,636 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:29:25,660 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:29:26,033 - INFO - UDFs Detected in SQL: U_Brand, U_DelWC
+2026-12-25 13:29:28,985 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:29:39,568 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:34:18,823 - INFO - Session ended cleanly: default
+2026-12-25 13:43:06,692 - INFO - Starting background RAM dictionary fetch...
+2026-12-25 13:43:06,693 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-25 13:43:10,631 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-25 13:44:14,358 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-25 13:44:27,854 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:44:30,338 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:44:39,308 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:45:00,979 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:45:03,294 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-25 13:45:10,860 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:03:14,454 - INFO - Starting background RAM dictionary fetch...
+2026-12-26 12:03:14,456 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-26 12:03:21,265 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-26 12:04:16,702 - INFO - Starting background RAM dictionary fetch...
+2026-12-26 12:04:16,703 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-26 12:04:20,338 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-26 12:04:37,898 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:05:04,205 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:05:07,507 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:05:26,153 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:05:26,391 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-26 12:05:30,452 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:05:57,740 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:06:18,407 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:06:19,316 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:06:31,949 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:06:34,227 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:06:36,541 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:06:37,032 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:06:40,544 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:06:43,047 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:06:45,063 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:06:45,473 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:07:01,619 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:07:17,820 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-26 12:08:15,045 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:09:21,383 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:09:31,486 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:09:33,908 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:09:35,604 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:09:40,258 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:09:45,293 - INFO - list_dashboards(u_id=10, ws_id=2) -> 0 dashboard(s)
+2026-12-26 12:09:47,386 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:09:54,922 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-26 12:09:55,264 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-26 12:09:59,350 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-26 12:09:59,377 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-26 12:10:14,647 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 12:10:14,934 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-26 12:10:15,139 - INFO - [InsertDashboardQuery] status=200 response={"value":{"status":200,"message":"Dashboard query inserted successfully."},"formatters":[],"contentTypes":[],"declaredType":null,"statusCode":200}
+2026-12-26 12:10:30,964 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-26 12:10:34,072 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 12:10:34,291 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-26 20:29:20,976 - INFO - Starting background RAM dictionary fetch...
+2026-12-26 20:29:20,978 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-26 20:29:27,529 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-26 20:29:44,828 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-26 20:29:45,058 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-26 20:30:01,147 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 20:31:25,704 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 20:31:28,565 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 20:31:42,010 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-26 20:32:28,053 - INFO - Session ended cleanly: default
+2026-12-27 14:04:57,796 - INFO - Starting background RAM dictionary fetch...
+2026-12-27 14:04:57,799 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-27 14:12:39,404 - INFO - Starting background RAM dictionary fetch...
+2026-12-27 14:12:39,406 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-27 14:12:44,702 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-27 14:13:09,421 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-27 14:13:09,956 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-27 14:13:32,957 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:13:37,399 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:13:39,866 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:13:42,215 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:16:38,423 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-27 14:17:50,279 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:17:50,992 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-27 14:17:54,165 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:18:44,764 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:18:48,439 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:22:58,538 - INFO - Session ended cleanly: default
+2026-12-27 14:45:40,419 - INFO - Starting background RAM dictionary fetch...
+2026-12-27 14:45:40,420 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-27 14:45:47,095 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-27 14:46:06,343 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-27 14:46:06,647 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-27 14:46:20,756 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:46:23,251 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:48:38,269 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:48:42,341 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:48:46,187 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:48:49,158 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:51:17,926 - INFO - Session ended cleanly: default
+2026-12-27 14:56:36,240 - INFO - Starting background RAM dictionary fetch...
+2026-12-27 14:56:36,245 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-27 14:56:44,061 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-27 14:57:05,094 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-27 14:57:05,342 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-27 14:57:19,481 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:57:24,199 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:57:26,909 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:57:30,172 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:57:57,070 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:57:57,823 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-27 14:58:01,298 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:58:25,568 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:58:28,025 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:58:50,042 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 14:58:52,090 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:03:32,102 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-27 15:06:24,372 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:06:26,343 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:06:26,387 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-27 15:08:31,099 - INFO - Session ended cleanly: default
+2026-12-27 15:53:38,472 - INFO - Starting background RAM dictionary fetch...
+2026-12-27 15:53:38,474 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-27 15:53:45,560 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-27 15:54:02,390 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-27 15:54:02,655 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-27 15:54:17,208 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:54:23,798 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:54:26,390 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:54:28,910 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:54:58,433 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:54:59,264 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-27 15:55:03,008 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:55:57,412 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:56:02,366 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:57:57,726 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 15:58:00,989 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-27 16:18:36,921 - INFO - Session ended cleanly: default
+2026-12-28 10:28:29,755 - INFO - Starting background RAM dictionary fetch...
+2026-12-28 10:28:29,756 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-28 10:28:37,168 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-28 10:28:52,026 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-28 10:28:52,239 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-28 10:30:16,472 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:30:20,391 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:30:46,095 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:30:46,520 - INFO - UDFs Detected in SQL: U_DelWC
+2026-12-28 10:30:49,537 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:31:40,722 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:31:46,137 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:31:46,501 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-28 10:31:50,785 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:31:54,993 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:32:36,552 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:32:36,893 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-28 10:32:39,632 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:34:20,002 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:34:26,187 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:34:31,435 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:34:31,912 - INFO - UDFs Detected in SQL: U_GProp, U_Brand, U_DelWC
+2026-12-28 10:34:35,017 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:35:05,921 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:35:10,698 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 10:35:35,065 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-28 10:56:04,501 - INFO - Session ended cleanly: default
+2026-12-28 17:29:16,080 - INFO - Starting background RAM dictionary fetch...
+2026-12-28 17:29:16,082 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-28 17:29:20,812 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-28 17:32:45,932 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-28 17:32:46,216 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-28 17:36:45,328 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:36:54,704 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:36:55,053 - INFO - UDFs Detected in SQL: U_DelWC, U_Brand
+2026-12-28 17:36:59,820 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:37:14,882 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:51:20,851 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:51:26,666 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:51:27,111 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-28 17:51:31,582 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:51:36,753 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:53:10,171 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-28 17:57:10,297 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:57:15,385 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:57:15,837 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-28 17:57:19,685 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:57:28,833 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-28 17:57:28,993 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-28 18:02:06,464 - INFO - Session ended cleanly: default
+2026-12-29 10:57:15,592 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 10:57:15,598 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 10:57:20,208 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 10:57:45,664 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 10:57:45,921 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 10:58:07,023 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 10:58:13,507 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 10:58:13,964 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 10:58:21,358 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 10:58:26,399 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 11:02:50,900 - INFO - Session ended cleanly: default
+2026-12-29 12:20:37,657 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 12:20:37,659 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 12:20:42,266 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 12:21:24,612 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 12:21:24,890 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 12:21:43,816 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:21:50,214 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:21:50,648 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 12:21:54,609 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:24:58,182 - INFO - Session ended cleanly: default
+2026-12-29 12:32:01,862 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 12:32:01,863 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 12:32:06,254 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 12:32:27,448 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 12:32:27,751 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 12:33:13,654 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:33:19,446 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:33:19,879 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 12:33:23,592 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:35:38,972 - INFO - Session ended cleanly: default
+2026-12-29 12:42:24,219 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 12:42:24,220 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 12:42:29,037 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 12:42:44,331 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 12:42:44,534 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 12:43:16,913 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:44:03,841 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 12:44:04,070 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 12:44:29,487 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:45:03,734 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:45:09,101 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:45:09,520 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 12:45:13,880 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:46:52,164 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:46:52,867 - INFO - UDFs Detected in SQL: U_GProp, U_DelWC
+2026-12-29 12:46:59,953 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 12:51:52,368 - INFO - Session ended cleanly: default
+2026-12-29 13:01:03,492 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 13:01:03,495 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 13:01:09,136 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 13:01:32,408 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 13:01:32,633 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 13:03:37,898 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-12-29 13:03:39,431 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-12-29 13:03:50,769 - INFO - Session ended cleanly: default
+2026-12-29 13:04:49,365 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 13:04:49,554 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 13:06:00,719 - INFO - Session ended cleanly: default
+2026-12-29 14:06:56,671 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 14:06:56,672 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 14:07:02,288 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 14:07:17,341 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 14:07:17,541 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 14:07:35,565 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:07:41,495 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:07:41,928 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 14:07:45,543 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:10:22,254 - INFO - Session ended cleanly: default
+2026-12-29 14:22:08,680 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 14:22:08,684 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 14:22:13,671 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 14:23:09,131 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 14:23:09,387 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 14:23:21,966 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:23:28,411 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:23:29,377 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 14:23:32,985 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:23:54,510 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:24:00,256 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:24:00,516 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 14:24:04,258 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:25:33,601 - INFO - Session ended cleanly: default
+2026-12-29 14:34:48,833 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 14:34:48,834 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 14:34:53,022 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 14:35:09,167 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 14:35:09,421 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 14:35:18,498 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:35:24,814 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:35:25,148 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 14:35:28,991 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 14:37:07,090 - INFO - Session ended cleanly: default
+2026-12-29 14:39:37,542 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 14:39:37,545 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 14:39:42,259 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 14:39:58,493 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 14:39:58,678 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 14:46:45,814 - INFO - Session ended cleanly: default
+2026-12-29 14:47:47,798 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 14:47:47,798 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 14:47:52,375 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 15:28:47,730 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 15:28:47,731 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 15:28:53,339 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 15:31:37,140 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 15:31:37,525 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 15:32:06,811 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:32:08,399 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-29 15:32:08,850 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 15:32:12,970 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:33:20,193 - INFO - Session ended cleanly: default
+2026-12-29 15:34:38,548 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 15:34:38,550 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 15:34:44,523 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 15:35:09,041 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 15:35:09,301 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 15:39:49,302 - INFO - Session ended cleanly: default
+2026-12-29 15:40:13,316 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 15:40:13,554 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 15:40:34,428 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:40:40,211 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:40:40,723 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 15:40:44,753 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:40:49,347 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 15:43:30,668 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:43:31,136 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 15:43:31,480 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-29 15:43:36,599 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:44:24,269 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 15:48:18,116 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:48:21,223 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:48:22,141 - INFO - UDFs Detected in SQL: U_GProp, U_Brand
+2026-12-29 15:48:25,653 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:51:38,030 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:51:41,954 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:51:44,636 - INFO - UDFs Detected in SQL: U_GProp, U_Brand
+2026-12-29 15:51:49,962 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:55:29,640 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:55:32,255 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 15:55:32,376 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 15:59:16,921 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 15:59:16,926 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 15:59:21,273 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 16:00:03,505 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:00:03,871 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:00:41,273 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:00:41,779 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:02:15,362 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:03:02,398 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:03:08,556 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:03:09,107 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-29 16:03:12,853 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:04:32,316 - INFO - Session ended cleanly: default
+2026-12-29 16:06:33,465 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 16:06:33,467 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 16:06:37,759 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 16:06:52,941 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:06:53,174 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:08:20,452 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:08:25,424 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:08:25,821 - INFO - UDFs Detected in SQL: U_Brand, U_GProp
+2026-12-29 16:08:31,899 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:09:01,648 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:09:11,433 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:16:59,439 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 16:16:59,441 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 16:17:06,712 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 16:17:22,575 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:17:23,132 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:17:28,720 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:17:29,259 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:17:41,706 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:17:42,053 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:17:59,220 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:18:08,344 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:20:39,847 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:20:40,354 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:20:56,278 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:21:01,879 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:21:02,347 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 16:21:06,315 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:24:19,751 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:24:19,986 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:25:05,527 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:25:09,050 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:25:12,377 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:25:12,906 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 16:25:17,301 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:27:42,826 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 16:30:47,485 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 16:30:57,857 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 16:31:11,824 - INFO - file_cache is only supported with oauth2client<4.0.0
+2026-12-29 16:40:15,916 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 16:40:15,918 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 16:40:21,462 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 16:40:38,471 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 16:40:38,805 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 16:41:05,433 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:41:20,074 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 16:41:21,922 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 16:41:25,288 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:03:30,049 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 17:03:30,052 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 17:03:37,270 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 17:03:48,832 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 17:03:49,423 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 17:04:09,070 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:04:15,723 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:04:16,238 - INFO - UDFs Detected in SQL: U_NLC, U_GProp
+2026-12-29 17:04:21,456 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:08:51,518 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 17:08:51,520 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 17:09:04,305 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 17:09:14,561 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 17:09:15,061 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 17:09:38,696 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:09:46,173 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:09:46,791 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 17:09:50,064 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 17:12:30,466 - INFO - Session ended cleanly: default
+2026-12-29 18:12:13,510 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 18:12:13,511 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 18:12:22,076 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 18:12:34,276 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 18:12:34,505 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 18:13:01,255 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:13:06,332 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:13:09,243 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:14:48,865 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:14:53,620 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:14:56,237 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:16:39,280 - INFO - Session ended cleanly: default
+2026-12-29 18:45:04,462 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 18:45:04,464 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 18:45:14,755 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 18:45:23,800 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 18:45:24,242 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 18:45:49,697 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:45:55,938 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:45:59,931 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:50:07,621 - INFO - Session ended cleanly: default
+2026-12-29 18:54:02,513 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 18:54:02,516 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 18:54:16,790 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 18:54:29,589 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 18:54:30,201 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 18:54:45,086 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:54:51,188 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 18:54:54,155 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:03:51,506 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:04:00,307 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:04:04,533 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:11:43,933 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:11:48,717 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:11:51,347 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:18:55,889 - INFO - Session ended cleanly: default
+2026-12-29 19:19:38,357 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 19:19:38,360 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 19:19:43,020 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 19:20:07,980 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 19:20:08,260 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 19:23:09,452 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 19:23:09,457 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 19:23:14,019 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 19:24:02,230 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 19:24:02,232 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 19:24:07,439 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 19:24:19,338 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 19:24:19,536 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 19:24:36,864 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:24:43,278 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:24:43,768 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 19:24:47,695 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:26:38,094 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 19:26:38,098 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 19:26:42,734 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 19:27:17,974 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 19:27:18,219 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 19:30:07,657 - INFO - Session ended cleanly: default
+2026-12-29 19:35:39,104 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 19:35:39,105 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 19:35:46,272 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 19:35:57,670 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 19:35:58,047 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 19:36:42,388 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:36:48,794 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:36:49,865 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 19:36:53,598 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:36:54,054 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-12-29 19:36:54,056 - ERROR - System Error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.6: user messages must have non-empty content'}, 'request_id': 'req_011CiW9PdJjoA12kYo2RQJxE'}
+2026-12-29 19:37:12,102 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:37:17,619 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 19:37:17,820 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 19:37:21,557 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 20:56:28,909 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 20:56:28,911 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 20:56:38,674 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 20:56:42,866 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 20:56:43,173 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 20:58:12,906 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 20:58:17,990 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 20:58:18,515 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 20:58:20,861 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:08:16,020 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 21:08:16,023 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 21:08:22,392 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 21:08:40,801 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 21:08:41,099 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 21:09:01,370 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:09:07,003 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:09:07,521 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 21:09:09,764 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:20:36,807 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 21:20:36,809 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 21:20:56,253 - INFO - Starting background RAM dictionary fetch...
+2026-12-29 21:20:56,256 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-29 21:21:02,031 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-29 21:21:10,366 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-29 21:21:10,612 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-29 21:22:18,263 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:22:18,971 - INFO - UDFs Detected in SQL: U_DelWC, U_Brand
+2026-12-29 21:22:19,380 - INFO - UDFs Detected in SQL: U_GProp, U_DelWC
+2026-12-29 21:22:21,736 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:23:36,486 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:23:39,902 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:26:08,861 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:26:11,520 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:27:14,189 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:27:14,607 - INFO - UDFs Detected in SQL: U_Brand
+2026-12-29 21:27:15,018 - INFO - UDFs Detected in SQL: U_GProp
+2026-12-29 21:27:17,774 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-29 21:27:18,258 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-12-29 21:27:18,262 - ERROR - System Error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.12: user messages must have non-empty content'}, 'request_id': 'req_011CiWHouySov4tgNivaZy8t'}
+2026-12-29 21:28:28,818 - INFO - Session ended cleanly: default
+2026-12-30 11:35:11,757 - INFO - Starting background RAM dictionary fetch...
+2026-12-30 11:35:11,759 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-30 11:35:16,523 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-30 11:36:17,301 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-30 11:36:17,535 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-30 12:06:40,956 - INFO - Session ended cleanly: default
+2026-12-30 12:43:26,157 - INFO - Starting background RAM dictionary fetch...
+2026-12-30 12:43:26,160 - INFO - Refreshing SAP Entity Dictionary in background...
+2026-12-30 12:43:31,453 - INFO - SAP Entity Dictionary updated successfully.
+2026-12-30 12:43:45,238 - INFO - list_dashboards(u_id=10, ws_id=1) -> 0 dashboard(s)
+2026-12-30 12:43:45,531 - INFO - list_dashboards(u_id=10, ws_id=2) -> 1 dashboard(s)
+2026-12-30 12:44:00,678 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-30 12:44:04,012 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-30 12:44:09,317 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
